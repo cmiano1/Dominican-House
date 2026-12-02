@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Water for the house at Los Mogotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cal:#f4f7f3;--paper:#ffffff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--tierra:#d6bf9b;--roca:#a9b3b0;--dry:#9aa7ad;--rule:#c9d3d1;--mut:#44565d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;padding-bottom:84px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.say,.tab,.pin,.chip,.mode button{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:2.6rem;line-height:.95;margin:0;color:var(--agua);font-weight:700;letter-spacing:-.01em}
+h2{font-size:2rem;line-height:1;margin:44px 0 6px;color:var(--agua);font-weight:700;scroll-margin-top:12px}
+h3{font-size:1.45rem;line-height:1.05;margin:30px 0 8px;font-weight:700}
+p{margin:8px 0}
+a{color:var(--tubo)}
+.lede{font-size:1.05rem;color:var(--mut);margin:8px 0 0}
+.hero{background:var(--paper);border-bottom:3px solid var(--agua);padding:22px 0 10px}
+.hero svg{margin-top:10px}
+svg{display:block;width:100%;height:auto}
+.stations{list-style:none;padding:0;margin:6px 0 0}
+.stations li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule)}
+.pin{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--casa);border:2px solid var(--ink);font-weight:700;font-size:1.05rem;line-height:1}
+.chip{font-size:.95rem;font-weight:600;padding:1px 9px;border-radius:4px;border:2px solid var(--ink);white-space:nowrap}
+.chip.bad{background:var(--truper);border-color:var(--truper);color:#fff}
+.chip.off{background:var(--ink);color:#fff}
+.chip.ok{background:#fff}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:12px 14px;margin:12px 0}
+.box.alert{border-color:var(--truper);border-left-width:10px}
+.box.alert p:first-child>b:first-child{color:var(--truper)}.box>p:first-child{margin-top:0}.box>p:last-child{margin-bottom:0}
+.fig{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:10px;margin:12px 0}
+.keys{list-style:none;padding:0;margin:8px 0 0}
+.keys li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--rule);align-items:start}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--rule);vertical-align:top}
+tr:first-child th{border-top:0;background:var(--agua);color:#fff;font-weight:700}
+.say{display:block;background:var(--casa);color:var(--ink);font-size:1.5rem;line-height:1.08;font-weight:700;padding:8px 10px 9px;border-radius:3px;margin:6px 0}
+.say.long{font-size:1.25rem}
+.item{background:var(--paper);border:2px solid var(--ink);border-radius:6px;margin:10px 0;padding:10px 12px 12px;display:grid;grid-template-columns:40px 1fr;gap:4px 8px}
+.item input{appearance:none;width:32px;height:32px;border:2.5px solid var(--ink);border-radius:5px;background:#fff;margin:2px 0 0;cursor:pointer;display:grid;place-items:center}
+.item input:checked{background:var(--agua)}
+.item input:checked::after{content:"";width:9px;height:17px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.item input:focus-visible,.tab:focus-visible,.mode button:focus-visible,a:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+.item .en{font-weight:700}
+.item .row{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start;margin-top:4px}
+.item .ph{width:116px;height:116px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.item .why{font-size:.95rem;color:var(--mut)}
+.item .fotos{display:inline-block;margin-top:6px;font-weight:700;font-size:.98rem}
+.item.done{opacity:.5}
+.item.done .say{background:var(--rule)}
+.grp{font-size:1rem;color:var(--mut);margin:0 0 4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.mode button{font-size:1.2rem;font-weight:700;padding:10px 6px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--agua);color:#fff}
+.modetxt{margin:8px 2px 2px;min-height:3.2em}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{color:#fff;text-decoration:none;text-align:center;font-size:1.2rem;font-weight:600;padding:13px 2px 15px;border-left:1px solid rgba(255,255,255,.25)}
+.tab:first-child{border-left:0}
+img{max-width:100%;height:auto;display:block;border-radius:3px}
+figcaption,.cap{font-size:.93rem;color:var(--mut);margin-top:6px}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.src{font-size:.9rem;color:var(--mut);margin-top:30px}
+/* drawing language */
+.k{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.kt{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round}
+.pv{fill:#fff;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.wa{fill:var(--wat)}.so{fill:var(--tierra)}.ro{fill:var(--roca);stroke:var(--ink);stroke-width:2}.ye{fill:var(--casa);stroke:var(--ink);stroke-width:2.5}.or{fill:var(--truper)}.tk{fill:#2b3438}.ag{fill:var(--agua)}
+.fl{stroke:var(--tubo);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dr{stroke:var(--dry);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.po{stroke:var(--ink);stroke-width:11;fill:none;stroke-linecap:butt}.pi{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:butt}
+.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 14px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.lb{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.seg{stroke:var(--tubo);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+[data-mode=direct] .tout,[data-mode=tank] .byp{stroke:var(--dry)}
+.vo{fill:var(--tubo);stroke:var(--ink);stroke-width:2}.vc{fill:var(--truper);stroke:var(--ink);stroke-width:2}
+[data-mode=direct] #v3,[data-mode=tank] #v2{fill:var(--truper)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg{transition:none}}
+
+.hero .tag{display:inline-block;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.lever{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:10px 12px}
+.lever b{display:block;font:700 1.35rem/1.05 "Barlow Condensed",sans-serif;color:var(--agua);margin-bottom:4px}
+.cause{background:var(--paper);border:2px solid var(--ink);border-radius:6px;margin:10px 0;overflow:hidden}
+.cause h4{font:700 1.3rem/1.1 "Barlow Condensed",sans-serif;margin:0;padding:10px 12px;background:var(--agua);color:#fff}
+.cause dl{margin:0;display:grid;grid-template-columns:76px 1fr}
+.cause dt,.cause dd{margin:0;padding:8px 10px;border-top:1px solid var(--rule)}
+.cause dt{font-weight:700;color:var(--mut);font-size:.92rem;padding-right:0}
+.cause dd .chip{margin-left:4px;font-size:.85rem}
+.chip.p1{background:var(--agua);border-color:var(--agua);color:#fff}.chip.p2{background:#fff}.chip.p3{background:#fff;border-style:dashed}
+.st{background:var(--paper);border:2px solid var(--ink);border-radius:6px;margin:10px 0;padding:10px;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:start}
+.st h4{font:700 1.3rem/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st p{margin:4px 0;font-size:.97rem}
+.st .unk{color:var(--mut)}
+.zoom{all:unset;display:block;cursor:zoom-in;position:relative;border-radius:4px;line-height:0}
+.zoom:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+.zoom img{width:100%;border:1px solid var(--rule)}
+.zoom::after{content:"";position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='5.5'/%3E%3Cpath d='M15 15l5 5M8 10.5h5M10.5 8v5'/%3E%3C/svg%3E") center/16px no-repeat}
+.st .zoom img{height:118px;object-fit:cover}
+.fig .zoom img{border:0}
+.item .zoom{width:116px}
+.phases{list-style:none;padding:0;margin:12px 0;counter-reset:ph}
+.phase{background:var(--paper);border:2px solid var(--ink);border-radius:6px;margin:0 0 12px;overflow:hidden}
+.phase h4{margin:0;padding:10px 12px;font:700 1.45rem/1.05 "Barlow Condensed",sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:2px solid var(--ink)}
+.phase h4 small{font:400 .95rem "Atkinson Hyperlegible",sans-serif}
+.phase.now h4{background:var(--agua);color:#fff}
+.phase.later{border-style:dashed}.phase.later h4{border-bottom-style:dashed}
+.phase dl{margin:0;display:grid;grid-template-columns:86px 1fr}
+.phase dt,.phase dd{margin:0;padding:8px 10px;border-top:1px solid var(--rule)}
+.phase dt{font-weight:700;color:var(--mut);font-size:.92rem;padding-right:0}
+.phase dl>:nth-child(-n+2){border-top:0}
+dialog{border:0;padding:0;background:#fff;border-radius:8px;max-width:min(94vw,860px);width:94vw;max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgba(16,36,43,.86)}
+dialog img{width:100%;max-height:72vh;object-fit:contain;border-radius:0;background:#fff}
+dialog .cap2{padding:10px 14px 14px}
+dialog .cap2 b{display:block;font:700 1.8rem/1.05 "Barlow Condensed",sans-serif}
+dialog .x{position:sticky;top:0;float:right;margin:8px;z-index:2;font:700 1.1rem "Barlow Condensed",sans-serif;padding:8px 14px;border:2px solid var(--ink);border-radius:5px;background:var(--casa);cursor:pointer}
+.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:1.1rem}
+.tabs{grid-template-columns:repeat(5,1fr) 50px}
+.lang{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--paper);margin:0 0 14px}
+.lang button{font:700 1.15rem/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:8px 18px 9px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--agua);color:#fff}
+.lang button:focus-visible,.tab.lg:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+.tab.lg{border:0;border-left:1px solid rgba(255,255,255,.25);background:var(--ink);cursor:pointer;padding:6px 0 8px;display:grid;gap:2px;align-content:center;justify-items:center;font-size:.95rem;line-height:1}
+.tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
+.tab.lg span.on{background:var(--casa);color:var(--ink)}
+.tab{white-space:nowrap;overflow:hidden}
+html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
+@media (max-width:360px){.two{grid-template-columns:1fr}.tab,html:lang(es) a.tab{font-size:.86rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div>
+<h1>Water for the house at Los Mogotes</h1>
+<p class="lede">A plan to bring steady, clean, pressurized water from the stream to the taps. This page shows what is there now, why it falls short, and what changes in three phases.</p>
+<span class="chip p1 tag">Now: phase 1 of 3, the stopgap</span>
+<svg viewBox="0 0 380 270" role="img" aria-label="Side view of the hillside: stream pool at the top, pipe running downhill past a leak and the tinaco to the house">
+<path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222V270H0Z"/>
+<path d="M78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 58L28 60" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round"/>
+<path class="wa" d="M31 64L40 76H70L76 64Z"/>
+<rect class="ro" x="72" y="54" width="9" height="24" rx="2"/>
+<path class="fl" style="stroke-width:5" d="M60 73L84 68L110 81L150 125L200 147L250 163L290 181L318 211L336 214"/>
+<g stroke="#d9480f" stroke-width="3" stroke-linecap="round"><path d="M139 113L133 99M141 112L143 96M143 114L152 102"/></g>
+<rect class="tk" x="268" y="146" width="30" height="34" rx="5"/><rect class="tk" x="277" y="141" width="12" height="6" rx="2"/>
+<path d="M266 144L300 182M300 144L266 182" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+<path class="ag" d="M322 180L350 160L378 180Z"/><rect class="ye" x="328" y="180" width="46" height="42"/>
+<g fill="#1e6fd9" stroke="#10242b" stroke-width="1.5"><rect x="334" y="198" width="6" height="14" rx="2"/><rect x="343" y="198" width="6" height="14" rx="2"/><rect x="352" y="198" width="6" height="14" rx="2"/></g>
+<g class="pn"><circle cx="52" cy="38" r="12"/><text x="52" y="43">1</text><circle cx="108" cy="58" r="12"/><text x="108" y="63">2</text><circle cx="168" cy="104" r="12"/><text x="168" y="109">3</text><circle cx="283" cy="122" r="12"/><text x="283" y="127">4</text><circle cx="350" cy="140" r="12"/><text x="350" y="145">5</text></g>
+<text class="lb" x="76" y="34">about 1,190 ft up</text><text class="lb" x="374" y="250" text-anchor="end">about 1,035 ft up</text>
+<text class="lb" x="150" y="210" text-anchor="middle">about 1,600 ft of pipe</text>
+</svg>
+<ul class="stations">
+<li><span class="pin">1</span><span>Intake in the stream</span><span class="chip bad">clogs</span></li>
+<li><span class="pin">2</span><span>Upper line, 3 in stepping down</span><span class="chip ok">working</span></li>
+<li><span class="pin">3</span><span>Leak in the small pipe</span><span class="chip bad">fix first</span></li>
+<li><span class="pin">4</span><span>Tinaco</span><span class="chip off">offline</span></li>
+<li><span class="pin">5</span><span>Filters and house</span><span class="chip ok">working</span></li>
+</ul>
+</div></header>
+<main class="wrap">
+
+<h2 id="why">Why change it</h2>
+<p>The house needs two things from this line. Today it gets neither reliably.</p>
+<div class="two">
+<div class="lever"><b>Pressure</b>Comes from height or from a pump. The stream sits about 150 ft above the house, so the height is there. A leak and a long thin pipe waste it.</div>
+<div class="lever"><b>Steadiness</b>Comes from stored water. With the tinaco offline, the house lives on whatever the stream gives in that minute.</div>
+</div>
+<p>Every complaint about the water traces back to one of those two, or to what the stream carries in.</p>
+<div class="cause"><h4>Weak taps, worse when two are open</h4><dl>
+<dt>Because</dt><dd>A hole near the top of the line dumps water on the ground, and the last 1,000 ft runs in pipe about 1 in wide.</dd>
+<dt>The fix</dt><dd>Seal the leak <span class="chip p1">phase 1</span><br>Measure, then bigger pipe or the pump <span class="chip p2">phase 2</span></dd></dl></div>
+<div class="cause"><h4>Filters clog fast and get bypassed</h4><dl>
+<dt>Because</dt><dd>Leaves and silt enter at the intake, and a carbon cartridge sits first in line, taking all the dirt.</dd>
+<dt>The fix</dt><dd>Gravel screen at the intake, sediment cartridge first <span class="chip p1">phase 1</span></dd></dl></div>
+<div class="cause"><h4>Water runs short in the dry months</h4><dl>
+<dt>Because</dt><dd>The stream is small and drops from December to April. Nothing is stored for when it runs low.</dd>
+<dt>The fix</dt><dd>Tinaco back in service <span class="chip p1">phase 1</span></dd></dl></div>
+<div class="cause"><h4>The water isn't safe to drink</h4><dl>
+<dt>Because</dt><dd>Cattle graze above the intake. Carbon filters improve taste. They do not kill bacteria or parasites.</dd>
+<dt>The fix</dt><dd>Chlorine in the tinaco or a UV lamp <span class="chip p3">phase 3</span><br>Until then, drink bottled or boiled water.</dd></dl></div>
+
+<h2 id="system">The system today</h2>
+<p>Five parts in a line, each feeding the next. Tap any photo to enlarge it.</p>
+<div class="fig"><button type="button" class="zoom" data-full="system_map.jpg" data-cap="Where each part sits" data-sub="Satellite view. Dots are from phone GPS, good to about 100 to 150 ft."><img src="system_map.jpg" alt="Where each part sits"></button><p class="cap">Dots come from your phone's photo GPS, which wandered under the trees. The blue line joins the photo stops; the real pipe route will differ.</p></div>
+<div class="st"><button type="button" class="zoom" data-full="site/intake.jpg" data-cap="1. Intake" data-sub="Dec 1, 2026. Drilled 3 in pipe lying in the pool."><img src="site/intake.jpg" alt="1. Intake"></button><div><h4><span class="pin">1</span>Intake <span class="chip bad">clogs</span></h4><p>A 3 in pipe with half-inch holes, lying in a pool that is nearly dry. Leaves plug the holes and sand gets in.</p><p class="unk">Not known: how much the stream gives in February and March.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/pool2025.jpg" data-cap="The pool in January 2025" data-sub="The small dam holding a full pool."><img src="site/pool2025.jpg" alt="The pool in January 2025"></button><div><h4>The same pool, January 2025</h4><p>The small rock-and-concrete dam held a full pool then. It still stands and can be patched to pool again.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/upper.jpg" data-cap="2. Upper line" data-sub="Tees and a closed valve near the top of the line."><img src="site/upper.jpg" alt="2. Upper line"></button><div><h4><span class="pin">2</span>Upper line <span class="chip ok">working</span></h4><p>3 in pipe stepping down to 2 in, then 1 1/2 in. Tees, a capped cleanout, one closed valve.</p><p class="unk">Not known: what the second pipe alongside feeds.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/leak.jpg" data-cap="3. The leak" data-sub="Dec 1, 2026. Jet from a hole in the small pipe."><img src="site/leak.jpg" alt="3. The leak"></button><div><h4><span class="pin">3</span>Leak <span class="chip bad">fix first</span></h4><p>A hole on top of the small pipe, about 410 ft below the intake, throwing a jet 3 to 6 ft high.</p><p class="unk">Not known: whether that pipe is 3/4 in or 1 in. Measure before buying.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/tinaco.jpg" data-cap="4. Tinaco outlet" data-sub="Dec 1, 2026. The fitting tore out of the wall."><img src="site/tinaco.jpg" alt="4. Tinaco outlet"></button><div><h4><span class="pin">4</span>Tinaco <span class="chip off">offline</span></h4><p>Empty. The outlet fitting tore out, leaving a ragged hole. All its pipework has been removed.</p><p class="unk">Not known: whether the plastic is still sound. The thumb test answers it.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/filters.jpg" data-cap="5. Filter station" data-sub="Brass pre-filter at right, three housings, bypass loop above."><img src="site/filters.jpg" alt="5. Filter station"></button><div><h4><span class="pin">5</span>Filters and house <span class="chip ok">working</span></h4><p>A brass pre-filter, then three housings holding carbon cartridges, on the outside wall. Everything in the house and yard shares this one line.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/house.jpg" data-cap="The house" data-sub="Front of the house, December 2026."><img src="site/house.jpg" alt="The house"></button><div><h4>The house</h4><p>Where the line ends. Three bathrooms, the kitchen, an outdoor shower, the yard hose and the sprinklers all draw from this one pipe.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-full="site/pump2024.jpg" data-cap="Truper pump, August 2024" data-sub="Truper HIDR-1/2X24: 1/2 HP pump on a 24 L tank. Removed since."><img src="site/pump2024.jpg" alt="Truper pump, August 2024"></button><div><h4>Truper pump <span class="chip off">removed</span></h4><p>A 1/2 HP pump on a 24 L pressure tank, installed in August 2024 and taken out since. It was fed through a garden hose, which likely starved it. It returns in phase 2.</p></div></div>
+<div class="fig"><button type="button" class="zoom" data-full="profile.png" data-cap="Height along the line" data-sub="Intake roughly 110 to 150 ft above the house."><img src="profile.png" alt="Height along the line"></button><p class="cap">Height along the line. The intake sits roughly 110 to 150 ft above the house, worth about 45 to 65 psi with the taps closed. The terrain data is coarse, so a gauge reading at the house is what settles it.</p></div>
+<h3>The stream it all depends on</h3>
+<div class="fig"><button type="button" class="zoom" data-full="catchment.jpg" data-cap="Land that drains to the intake" data-sub="About 110 acres, mostly forest."><img src="catchment.jpg" alt="Land that drains to the intake"></button><p class="cap">The outlined area is the land that drains to your intake, worked out from terrain data. Blue dots are where the terrain says water runs.</p></div>
+<ul>
+<li><b>It is a small headwater stream.</b> About 110 acres drain to the intake, on a steep slope that climbs to a ridge near 2,850 ft, under a mile to the west.</li>
+<li><b>Rain soaking through that slope feeds it,</b> coming out as seeps and small springs. The data can't confirm one single mountain spring. A walk upstream would.</li>
+<li><b>A catchment this small swings with the seasons.</b> Villa Altagracia averages about 2,150 mm of rain a year and 72% falls from May to November. December to April brings about half the monthly rain, so low water now is the normal pattern. February and March are usually the leanest.</li>
+<li><b>Upstream is mostly forest,</b> which holds water and keeps it cleaner. The open pasture sits right around and just above the intake.</li>
+<li><b>Is it a good source?</b> For washing, bathing and the yard, yes, and it's above the houses. For drinking, no. Cattle on the stream carry bacteria and parasites that carbon filters don't remove. Keeping animals out of the last few hundred feet above the intake is the cheapest improvement.</li>
+<li><b>What I couldn't find:</b> any flow records for this stream. It isn't on public maps. Your photos from January and March 2025 show a full pool. One photo of the pool each month builds the record nobody else has.</li>
+</ul>
+
+<h2 id="plan">The plan</h2>
+<p>Three phases. Each one stands on the one before it, and each ends with a measurement that decides the next.</p>
+<ol class="phases">
+<li class="phase now"><h4>Phase 1: Stopgap <small>this week</small></h4><dl>
+<dt>Work</dt><dd>Seal the leak. Build the gravel intake and patch the dam. Repair the tinaco and connect it on a bypass. Put a sediment cartridge first in the filters.</dd>
+<dt>For the house</dt><dd>Stronger taps. A full tank standing by for dry or muddy days. Two valve positions to learn.</dd>
+<dt>It worked if</dt><dd>The gauge at a hose tap reads 30 psi or more with two taps open, and filters last weeks between changes.</dd></dl></li>
+<li class="phase"><h4>Phase 2: Pressure <small>next push</small></h4><dl>
+<dt>Work</dt><dd>Bring back the Truper pump after the tinaco, fed by 1 in pipe. Give the sprinklers and yard hose their own branch ahead of the pump.</dd>
+<dt>For the house</dt><dd>Full pressure even when running from the tank. The pump needs power and a breaker. Yard water stops wearing out the filters.</dd>
+<dt>It worked if</dt><dd>Two showers can run at once from the tank.</dd></dl></li>
+<li class="phase later"><h4>Phase 3: Drinking water <small>later</small></h4><dl>
+<dt>Work</dt><dd>Add chlorine dosing in the tinaco or a UV lamp after the filters. Keep cattle out of the last few hundred feet above the intake.</dd>
+<dt>For the house</dt><dd>Tap water that is safe to drink.</dd>
+<dt>It worked if</dt><dd>A lab test of the tap water comes back clean.</dd></dl></li>
+</ol>
+<h3>After phase 1</h3>
+<div class="fig"><svg viewBox="0 0 380 270" role="img" aria-label="Side view after phase 1: no leak, tinaco full and connected">
+<path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222V270H0Z"/>
+<path d="M78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 58L28 60" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round"/>
+<path class="wa" d="M31 64L40 76H70L76 64Z"/>
+<rect class="ro" x="72" y="54" width="9" height="24" rx="2"/><rect x="50" y="66" width="14" height="12" fill="#fff" stroke="#10242b" stroke-width="2"/>
+<path class="fl" style="stroke-width:5" d="M60 73L84 68L110 81L150 125L200 147L250 163L290 181L318 211L336 214"/>
+
+<rect class="tk" x="268" y="146" width="30" height="34" rx="5"/><rect class="tk" x="277" y="141" width="12" height="6" rx="2"/>
+<rect x="273" y="158" width="20" height="18" rx="2" fill="#bfe0f5"/>
+<path class="ag" d="M322 180L350 160L378 180Z"/><rect class="ye" x="328" y="180" width="46" height="42"/>
+<g fill="#1e6fd9" stroke="#10242b" stroke-width="1.5"><rect x="334" y="198" width="6" height="14" rx="2"/><rect x="343" y="198" width="6" height="14" rx="2"/><rect x="352" y="198" width="6" height="14" rx="2"/></g>
+<g class="pn"><circle cx="52" cy="38" r="12"/><text x="52" y="43">1</text><circle cx="108" cy="58" r="12"/><text x="108" y="63">2</text><circle cx="168" cy="104" r="12"/><text x="168" y="109">3</text><circle cx="283" cy="122" r="12"/><text x="283" y="127">4</text><circle cx="350" cy="140" r="12"/><text x="350" y="145">5</text></g>
+<text class="lb" x="76" y="34">about 1,190 ft up</text><text class="lb" x="374" y="250" text-anchor="end">about 1,035 ft up</text>
+<text class="lb" x="150" y="210" text-anchor="middle">about 1,600 ft of pipe</text>
+</svg><p class="cap">Same hillside, three changes: a gravel screen in the pool, no leak, and a full tinaco connected beside the line.</p></div>
+<h3>Numbers that decide what comes next</h3>
+<table>
+<tr><th>Measure</th><th>What it tells us</th></tr>
+<tr><td>Gauge at a hose tap, all taps closed</td><td>The true height of the stream above the house. Every 10 psi is about 23 ft.</td></tr>
+<tr><td>Same gauge, two taps open</td><td>Rule of thumb: above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, so go bigger or lean on the pump.</td></tr>
+<tr><td>Seconds to fill a 5 gallon bucket at the tinaco</td><td>Under 2.5 minutes means the line can keep the tank full with room to spare.</td></tr>
+<tr><td>Thumb pressed hard beside the torn hole</td><td>Flexes: repair the tank. Cracks or flakes: replace it.</td></tr>
+</table>
+<h3>Who does what</h3>
+<table>
+<tr><th>Who</th><th>Part in this</th></tr>
+<tr><td>You</td><td>Decide, buy the parts, take the measurements, keep the record.</td></tr>
+<tr><td>Groundskeeper</td><td>Builds it. Afterward looks after the intake and the tank.</td></tr>
+<tr><td>Everyone at the house</td><td>Knows the two valve positions and when to switch. Does not drink from the tap yet.</td></tr>
+</table>
+<h3>What changes day to day</h3>
+<table>
+<tr><th>When</th><th>Do this</th></tr>
+<tr><td>Stream low or muddy</td><td>Switch to tinaco mode: close V2, open V3.</td></tr>
+<tr><td>After heavy rain</td><td>Stir the top gravel at the intake. Flush the brass pre-filter.</td></tr>
+<tr><td>Taps go weak</td><td>Check the filters first. Then walk the line for leaks.</td></tr>
+<tr><td>Every month</td><td>One photo of the pool. One gauge reading.</td></tr>
+<tr><td>Every three months</td><td>Open the tinaco drain and flush the mud.</td></tr>
+</table>
+<h3>What could trip us up</h3>
+<ul>
+<li><b>The height is an estimate.</b> Terrain data is coarse. If the gauge reads above 85 psi with taps closed, tell me before going further: the thin-wall pipe and the filter housings have limits.</li>
+<li><b>The tinaco gives only about 6 psi</b> without the pump. That is why phase 1 keeps the direct route as the everyday mode.</li>
+<li><b>Sun-rotted plastic.</b> If the tank fails the thumb test, phase 1 needs a new tank, which is a bigger purchase.</li>
+<li><b>Part names vary.</b> The Spanish names here are the common ones. The photos are the backup.</li>
+</ul>
+<h2 id="buy">Buy list</h2>
+<div class="box alert"><p><b>Get three numbers before you leave the house.</b></p>
+<ol>
+<li>The pipe size at the leak. Measure straight across the outside, or cut off a ring and bring it.</li>
+<li>Steps from the tinaco to the filters. One store length of pipe (19 ft) is about 7 steps.</li>
+<li>The widest part of the torn hole in the tinaco. The repair fitting has to cover it.</li>
+</ol></div>
+<table>
+<tr><th>Outside width</th><th>Ask for</th></tr>
+<tr><td>27 mm, just over 1 in</td><td>3/4 in, "de tres cuartos"</td></tr>
+<tr><td>33 mm, 1 5/16 in</td><td>1 in, "de una pulgada"</td></tr>
+<tr><td>48 mm, 1 7/8 in</td><td>1 1/2 in, "de pulgada y media"</td></tr>
+<tr><td>60 mm, 2 3/8 in</td><td>2 in, "de dos pulgadas"</td></tr>
+<tr><td>89 mm, 3 1/2 in</td><td>3 in, "de tres pulgadas"</td></tr>
+</table>
+<p class="cap">Your tape showed the leaking pipe at about 1 in across, which could be 3/4 in pipe. The list says 1 in. Swap in the size you measure.</p>
+
+<h3>To open with at the counter</h3>
+<span class="say long">Buenos días. Tengo una tubería de PVC de presión que baja agua de un arroyo y tiene un hoyo. Quiero repararla, mejorar la toma en el arroyo y conectar un tinaco.</span>
+<p class="cap">Yellow is what to say. Part names change from shop to shop, so each item has a photo. Tap it to enlarge and show the clerk. "Ver fotos" opens more. Tick the box when it's in the basket; it stays ticked on this phone.</p>
+
+<div id="lists"></div>
+
+<h2 id="build">How it goes together</h2>
+
+<h3>Two ways to run it</h3>
+<div class="fig" id="schem" data-mode="direct">
+<div class="mode"><button type="button" data-m="direct" aria-pressed="true">Direct from the hill</button><button type="button" data-m="tank" aria-pressed="false">From the tinaco</button></div>
+<svg viewBox="0 0 360 420" role="img" aria-label="Piping diagram with a three-valve bypass around the tinaco">
+<path class="seg" d="M180 14V62"/>
+<path class="seg" d="M180 62H78V92M78 124V150"/>
+<path class="seg byp" d="M180 62H292V176M292 208V306H180"/>
+<path class="seg tout" d="M78 262V276M78 308V306H180" />
+<path class="seg" d="M180 306V332M180 372V396"/>
+<rect class="tk" x="34" y="150" width="88" height="112" rx="10"/><rect x="42" y="176" width="72" height="78" rx="4" class="wa"/><text class="lb" x="78" y="170" text-anchor="middle" style="fill:#fff">Tinaco</text>
+<path id="v1" class="vo" d="M64 94h28l-28 28h28z"/><path id="v2" class="vo" d="M278 178h28l-28 28h28z"/><path id="v3" class="vo" d="M64 278h28l-28 28h28z"/>
+<text class="lb" x="100" y="113">V1</text><text class="lb" x="252" y="197">V2</text><text class="lb" x="100" y="297">V3</text>
+<circle class="ag" cx="180" cy="62" r="8"/><circle class="ag" cx="180" cy="306" r="8"/>
+<rect class="pv" x="104" y="332" width="152" height="40" rx="5"/><text class="lb" x="180" y="358" text-anchor="middle">Pre-filter and filters</text>
+<text class="lb" x="192" y="26">from the hill</text><text class="lb" x="192" y="408">to the house</text>
+</svg>
+<p class="modetxt" id="modetxt"></p>
+</div>
+<div class="box alert"><p><b>Know this before you build.</b> The tinaco sits about 15 ft above the filters. That is roughly 6 psi: a slow shower, and maybe not enough to push through three carbon filters. The hillside gives roughly 45 to 65 psi when the line is sound. Without a pump, sending everything through the tinaco would make pressure worse than today. The bypass lets you keep hill pressure and still have a full tank standing by.</p></div>
+
+<h3>Fixing the leak</h3>
+<div class="fig">
+<svg viewBox="0 0 360 96" role="img" aria-label="Three steps: cut out the damage, glue two couplings and a new piece, wait">
+<g><path class="po" d="M6 40H110"/><path class="pi" d="M6 40H110"/><circle class="or" cx="58" cy="35" r="5"/><path class="k" style="stroke:#d9480f" d="M40 22V58M76 22V58" stroke-dasharray="5 4"/></g>
+<g><path class="po" d="M128 40H150M210 40H232"/><path class="pi" d="M128 40H150M210 40H232"/><path class="po" d="M166 40H194"/><path class="pi" d="M166 40H194"/><rect class="pv" x="146" y="29" width="22" height="22" rx="3"/><rect class="pv" x="192" y="29" width="22" height="22" rx="3"/></g>
+<g><path class="po" d="M250 40H354"/><path class="pi" d="M250 40H354"/><rect class="pv" x="276" y="29" width="22" height="22" rx="3"/><rect class="pv" x="308" y="29" width="22" height="22" rx="3"/></g>
+<g class="pn"><circle cx="58" cy="80" r="11"/><text x="58" y="85">1</text><circle cx="180" cy="80" r="11"/><text x="180" y="85">2</text><circle cx="303" cy="80" r="11"/><text x="303" y="85">3</text></g>
+</svg>
+<ul class="keys">
+<li><span class="pin">1</span><span>Stop the flow by lifting the intake out of the water. Cut out the damaged piece with square cuts and sand off the burrs.</span></li>
+<li><span class="pin">2</span><span>Wipe the ends clean and dry. Glue a coupling on each end, then the new piece between them. Push fully in and give a quarter turn.</span></li>
+<li><span class="pin">3</span><span>Wait at least 2 hours before letting water back in. Overnight is better. If the pipe won't dry, use the compression coupling: rubber rings, no glue.</span></li>
+</ul>
+</div>
+
+<h3>An intake for a stream that rises and falls</h3>
+<div class="fig">
+<svg viewBox="0 0 360 210" role="img" aria-label="Cross-section of the stream: a gravel-filled bucket buried in the pool behind the dam, pipe leaving through the dam">
+<path class="so" d="M0 118H250V150H268V210H0Z"/><path class="so" d="M268 150H360V210H268Z"/>
+<path class="wa" d="M0 104H250V118H0Z"/>
+<g fill="#8a6f47"><circle cx="20" cy="132" r="3"/><circle cx="44" cy="150" r="3"/><circle cx="70" cy="130" r="3"/><circle cx="92" cy="160" r="3"/><circle cx="30" cy="176" r="3"/><circle cx="76" cy="188" r="3"/><circle cx="226" cy="136" r="3"/><circle cx="232" cy="176" r="3"/><circle cx="300" cy="180" r="3"/><circle cx="330" cy="166" r="3"/></g>
+<rect class="ro" x="250" y="78" width="18" height="76" rx="3"/>
+<path class="fl" d="M196 152H360"/>
+<path class="pv" d="M112 96L124 190H200L212 96Z"/><rect class="tk" x="104" y="86" width="116" height="12" rx="3"/>
+<g fill="#10242b"><circle cx="120" cy="116" r="2.2"/><circle cx="123" cy="140" r="2.2"/><circle cx="126" cy="166" r="2.2"/><circle cx="204" cy="116" r="2.2"/><circle cx="201" cy="140" r="2.2"/><circle cx="198" cy="172" r="2.2"/></g>
+<g class="kt"><circle cx="140" cy="112" r="6"/><circle cx="158" cy="120" r="7"/><circle cx="178" cy="110" r="6"/><circle cx="194" cy="124" r="5"/><circle cx="142" cy="130" r="5"/><circle cx="144" cy="176" r="6"/><circle cx="162" cy="180" r="5"/><circle cx="180" cy="176" r="6"/></g>
+<rect class="pv" x="136" y="141" width="62" height="22" rx="3" stroke-dasharray="5 3"/><rect class="tk" x="128" y="138" width="9" height="28" rx="2"/>
+<g class="kt" style="stroke:#1e6fd9;stroke-width:2.5"><path d="M56 140H100M94 135l7 5-7 5"/><path d="M60 168H104M98 163l7 5-7 5"/></g>
+<g class="pn"><circle cx="162" cy="70" r="11"/><text x="162" y="75">1</text><circle cx="96" cy="112" r="11"/><text x="96" y="117">2</text><circle cx="166" cy="198" r="11"/><text x="166" y="203">3</text><circle cx="259" cy="62" r="11"/><text x="259" y="67">4</text><circle cx="320" cy="134" r="11"/><text x="320" y="139">5</text></g>
+</svg>
+<ul class="keys">
+<li><span class="pin">1</span><span>Lid on. It keeps leaves out, and lifting it is how you service the screen.</span></li>
+<li><span class="pin">2</span><span>Bucket with 1/4 in holes, dug into the deepest spot of the pool. A stream that looks dry still moves water through its gravel bed, shown by the arrows. A buried screen keeps collecting it. A pipe lying on top does not.</span></li>
+<li><span class="pin">3</span><span>Your drilled 3 in pipe, wrapped in plastic mesh with its open end capped, packed in washed gravel. The gravel filters; the mesh is the backup.</span></li>
+<li><span class="pin">4</span><span>Patch the little dam so it pools again. Cement mixed with stream sand, pressed into the gaps.</span></li>
+<li><span class="pin">5</span><span>Pipe to the line. After heavy rain, lift the lid and stir the top gravel. That is the whole cleaning job.</span></li>
+</ul>
+</div>
+<p class="cap">No screen can make water. When the stream gives less than the house uses, stored water is the only answer, and that is the tinaco's job.</p>
+
+<h3>The tinaco, and why you're right about the low hole</h3>
+<div class="fig">
+<svg viewBox="0 0 360 270" role="img" aria-label="Cutaway of the tinaco: inlet with float valve, overflow, new outlet above the floor, drain at the old hole">
+<rect class="tk" x="106" y="46" width="158" height="196" rx="16"/><rect class="tk" x="160" y="34" width="50" height="14" rx="4"/>
+<rect x="116" y="58" width="138" height="174" rx="8" fill="#eaf4fa"/><rect class="wa" x="116" y="94" width="138" height="122"/><path class="so" d="M116 216h138v8a8 8 0 0 1-8 8H124a8 8 0 0 1-8-8z"/>
+<path class="fl" d="M18 82H116"/><path class="k" d="M116 82L148 96"/><circle class="ye" cx="158" cy="99" r="10"/>
+<path class="dr" d="M254 76H332V108"/>
+<rect class="pv" x="248" y="182" width="10" height="24" rx="2"/><path class="fl" d="M258 194H296"/><path class="vo" d="M296 180h26l-26 28h26z"/><path class="fl" d="M322 194H352"/>
+<path class="dr" d="M116 224H74"/><rect class="or" x="60" y="213" width="14" height="22" rx="3" stroke="#10242b" stroke-width="2"/>
+<g class="kt" style="stroke-width:2"><path d="M232 194V232M226 194h12M226 232h12"/></g>
+<g class="pn"><circle cx="60" cy="58" r="11"/><text x="60" y="63">1</text><circle cx="300" cy="54" r="11"/><text x="300" y="59">2</text><circle cx="309" cy="160" r="11"/><text x="309" y="165">3</text><circle cx="212" cy="204" r="11"/><text x="212" y="209">4</text><circle cx="40" cy="224" r="11"/><text x="40" y="229">5</text></g>
+</svg>
+<ul class="keys">
+<li><span class="pin">1</span><span>Water comes in at the top through a float valve, which shuts when the tank is full.</span></li>
+<li><span class="pin">2</span><span>Overflow near the top, pointed away from the base, with mesh over the end.</span></li>
+<li><span class="pin">3</span><span>New outlet with a valve and a union right at the tank. Rest the pipe on blocks or bury it. Rigid pipe hanging off the fitting is what tore the old one out.</span></li>
+<li><span class="pin">4</span><span>Drill the new outlet about 4 in (10 cm) above the floor. Mud settles below it and stays there.</span></li>
+<li><span class="pin">5</span><span>Don't fight the torn hole, demote it. A larger tank fitting with a plug turns it into the drain you open every few months to flush the mud.</span></li>
+</ul>
+</div>
+<p>Your instinct is correct: an outlet at the very bottom drinks whatever settles. Tinacos are molded that way because they're made for clean city water.</p>
+<div class="fig">
+<svg viewBox="0 0 360 100" role="img" aria-label="Tank fitting parts: body with flange, rubber gasket, tank wall, nut">
+<rect class="pv" x="40" y="22" width="14" height="50" rx="3"/><rect class="pv" x="54" y="32" width="70" height="30"/><path class="kt" d="M64 32V62M72 32V62M80 32V62M88 32V62M96 32V62M104 32V62M112 32V62"/>
+<rect x="150" y="22" width="9" height="50" rx="4" fill="#10242b"/>
+<rect class="tk" x="196" y="6" width="12" height="84"/><rect x="196" y="34" width="12" height="26" fill="#eaf4fa"/>
+<path class="pv" d="M250 22h34l10 25-10 25h-34l-10-25z"/><circle class="kt" cx="267" cy="47" r="12"/>
+<g class="pn"><circle cx="47" cy="88" r="10"/><text x="47" y="93">a</text><circle cx="154" cy="88" r="10"/><text x="154" y="93">b</text><circle cx="230" cy="88" r="10"/><text x="230" y="93">c</text><circle cx="300" cy="88" r="10"/><text x="300" y="93">d</text></g>
+</svg>
+<p class="cap">How a tank fitting seals: threaded body with a flange (a), rubber gasket (b), through the tank wall (c), nut (d). The gasket does the sealing. Hand-tight plus a quarter turn. No glue and no silicone, because nothing sticks to this plastic.</p>
+</div>
+<ul>
+<li><b>Is the tank still good?</b> Press hard with your thumb near the tear. Plastic that flexes is fine. Plastic that cracks or flakes is sun-rotted, and no fitting will hold.</li>
+<li><b>If no fitting covers the tear,</b> sandwich it: inner-tube rubber and a flat plastic plate inside, the same outside, four stainless bolts through, polyurethane sealant between.</li>
+<li>Scrub it, rinse with a cup of bleach in a few buckets of water, and sit it on flat, firm ground with nothing sharp underneath.</li>
+</ul>
+
+<h3>Order of work</h3>
+<ol>
+<li>Fix the leak. Biggest gain for the least money.</li>
+<li>Screw the gauge onto a hose tap at the house. Write down two readings: all taps closed, then two taps open.</li>
+<li>Build the intake bucket and patch the dam.</li>
+<li>Tinaco: clean, drain fitting, new outlet, float valve, overflow.</li>
+<li>Bypass valves and the pipe down to the filters.</li>
+</ol>
+
+
+<p class="src">Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (<a href="https://agricultura.gob.do/wp-content/uploads/2019/11/NORMAL-de-PRECIPITACIONES-por-EPOCA-de-LLUVIAS-en-76-estaciones-de-ONAMET.pdf">table</a>). Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the owner's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (innovacentro.com.do, ferremix.com.do, ferreteriacima.com.do, ferreteriamayol.com.do, aguapurard.com, lancopaints.com, promart.pe, megaferreterias.com, distribuidoraeleden.com, ventasyofertas.com.pe, ferreflex.mx, fibrac.com.py, kleintools.com, sikacenterimpermilo.com.mx, bladenptfe.com, amazon.com, ebay.com) and belong to them. Prepared Dec 2, 2026.</p>
+</main>
+<dialog id="lb" aria-label="Enlarged photo"><button type="button" class="x">Close</button><img src="" alt=""><div class="cap2"><b></b><span></span></div></dialog>
+<nav class="tabs" aria-label="Sections"><a class="tab" href="#why">Why</a><a class="tab" href="#system">System</a><a class="tab" href="#plan">Plan</a><a class="tab" href="#buy">Buy</a><a class="tab" href="#build">Build</a><button type="button" class="tab lg" aria-label="Español / English"><span data-l="en">EN</span><span data-l="es">ES</span></button></nav>
+<script>
+const L=[
+["Fix the leak","Buy all of this. It is the main job.",[
+["a1","cpl","PVC coupling, pressure type, 1 in","Copling de PVC de presión, de una pulgada","x3","Two for the repair, one spare. Also called cople or unión lisa.","copling PVC presión 1 pulgada"],
+["a2","pipe","PVC pressure pipe, 1 in, one length","Un tubo PVC de presión de una pulgada","x1","19 ft. The leak needs one foot; the rest gets used at the tinaco.","tubo PVC presión 1 pulgada SCH 40"],
+["a3","glue","PVC cement, small can","Pegamento de PVC","x1","Also sold as cemento PVC. Buy a fresh can; old cement goes thick and won't bond.","pegamento cemento PVC lata"],
+["a4","saw","Hacksaw or a new blade","Una segueta, o una hoja de segueta","x1","Plus a sheet of sandpaper: una lija.","segueta arco hoja"],
+["a5","cmp","Compression coupling, 1 in, as a backup","Unión de compresión de una pulgada, de las que no llevan pegamento","x1","For a pipe you can't get dry. Rubber rings seal it.","unión de compresión PVC tubería reparación"],
+["a6","uni","Union, 1 in, optional","Unión universal de PVC de una pulgada","x1","Lets you open the line later without cutting.","unión universal PVC 1 pulgada"]]],
+["Better intake","Cheap, and it attacks the clogging.",[
+["b1","bkt","5 gallon bucket with lid","Una cubeta de cinco galones con tapa","x1","Any clean plastic bucket. Skip it if you have one.","cubeta plástica 5 galones con tapa"],
+["b2","mesh","Fine plastic mesh, about 1 yard","Malla plástica fina, de mosquitero","x1","Plastic or fiberglass. Steel mesh rusts away in a season.","malla mosquitero plástica fibra de vidrio"],
+["b3","tie","Black zip ties, one bag","Una funda de tie wraps negros","x1","Black ones survive the sun. They hold the mesh on.","tie wraps negros cintillos plásticos"],
+["b4","cap","PVC cap, 3 in","Un tapón de PVC de tres pulgadas","x1","Closes the open end of the drilled pipe so water has to pass the holes.","tapón PVC 3 pulgadas"],
+["b5","bit","Drill bit, 1/4 in","Una broca de un cuarto","x1","For the bucket holes. Skip it if the groundskeeper has one.","broca 1/4 metal"],
+["b6","bag","Bag of cement","Una funda de cemento gris","x1","To patch the little dam so it pools again.","funda de cemento gris"]]],
+["Tinaco repair and hookup","Buy if the tank passes the thumb test. This group can wait a few days.",[
+["c1","bulk","Tank fitting, 1 in","Adaptador de tanque de una pulgada","x2","Also called conector or flange para tinaco. One for the new outlet, one for the overflow.","adaptador de tanque PVC tinaco 1 pulgada"],
+["c2","bulk","Tank fitting big enough to cover the tear","Un adaptador de tanque más grande, de pulgada y media o de dos","x1","For the old hole. Ask for a threaded plug that fits it: un tapón roscado.","adaptador de tanque PVC 2 pulgadas"],
+["c3","hole","Hole saw to match the 1 in tank fitting","Una sierra copa del tamaño de este adaptador","x1","Hold the fitting's threaded neck against it in the store. It should just pass through.","sierra copa para taladro"],
+["c4","flt","Float valve","Una válvula de flotador para tinaco","x1","Often just called la boya. Shuts the inflow when the tank is full.","válvula de flotador tinaco boya"],
+["c5","vlv","PVC ball valve, 1 in","Llave de bola de PVC de una pulgada","x4","Also llave de paso. Three for the bypass, one at the tank outlet.","llave de bola PVC 1 pulgada"],
+["c6","tee","PVC tee, 1 in","Tee de PVC de una pulgada","x2","The two junctions in the diagram.","tee PVC presión 1 pulgada"],
+["c7","adp","Male threaded adapter, 1 in","Adaptador macho de PVC de una pulgada","x6","Joins glued pipe to anything threaded: tank fittings, valves, filters.","adaptador macho PVC 1 pulgada"],
+["c8","elb","Elbows, 1 in","Codos de PVC de una pulgada, de noventa","x6","Add two at 45 degrees if the route bends gently: codos de 45.","codo PVC 90 presión 1 pulgada"],
+["c9","uni","Union, 1 in","Unión universal de PVC de una pulgada","x2","One at the tank, one before the filters.","unión universal PVC 1 pulgada"],
+["c10","tef","Thread tape","Teflón","x3","Wrap every threaded joint 6 to 8 turns.","cinta teflón plomería"],
+["c11","seal","Polyurethane sealant, as a backup","Sikaflex, o un sellador de poliuretano","x1","Only for the bolted patch, if no fitting covers the tear.","sellador de poliuretano Sikaflex cartucho"]]],
+["Pipe from the tinaco to the filters","How many depends on your step count.",[
+["d1","pipe","PVC pressure pipe, 1 in","Tubos de PVC de presión de una pulgada","steps / 7, plus 1","Don't reuse garden hose here. It strangles the flow and would starve the pump later.","tubo PVC presión 1 pulgada SCH 40"],
+["d2","cpl","PVC coupling, 1 in","Coplings de PVC de una pulgada","1 per pipe","One joint per length.","copling PVC presión 1 pulgada"],
+["d3","adp","Adapter for the pre-filter inlet","Un adaptador para conectar a esto","x1","Show the clerk your photo of the brass pre-filter. Thread sizes vary.","adaptador hembra PVC rosca filtro"]]],
+["Small things that pay for themselves","",[
+["e1","gau","Water pressure gauge, 0 to 100 psi, that screws onto a hose tap","Un manómetro de agua de cero a cien libras, para enroscar en una llave de manguera","x1","Gives the real hillside pressure. That number decides pipe or pump later.","manómetro presión de agua rosca manguera"],
+["e2","cart","Sediment cartridge, 10 in, 5 micron","Cartucho de sedimento de diez pulgadas, de cinco micras","x2","Goes in the first housing so the carbon ones stop clogging. May need a water-filter shop.","cartucho sedimento polipropileno 10 pulgadas 5 micras"]]]];
+const ES=/*ES*/{}/*ES*/;
+const LES=/*LES*/{g:[],i:{}}/*LES*/;
+const MT={en:{direct:'V2 open, V3 closed, V1 open. The house gets full hill pressure. The tinaco still fills through V1 and stands ready.',tank:'V2 closed, V1 and V3 open. The house runs on stored water when the stream is low or muddy. Expect only about 6 psi.'},
+es:{direct:'V2 abierta, V3 cerrada, V1 abierta. La casa recibe toda la presión de la loma. El tinaco se sigue llenando por la V1 y queda listo.',tank:'V2 cerrada, V1 y V3 abiertas. La casa usa el agua guardada cuando el arroyo está bajito o sucio. Cuenta con solo unas 6 libras de presión.'}};
+const UI={en:{bought:'Bought',big:'Enlarge photo',title:'Water for the house at Los Mogotes'},es:{bought:'Comprado',big:'Agrandar la foto',title:'Agua para la casa en Los Mogotes'}};
+const IMG_ES={'system_map.jpg':'system_map_es.jpg','profile.png':'profile_es.png','catchment.jpg':'catchment_es.jpg'};
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+const SEL='h1,h2,h3,h4,p,li,.lever,dt,dd,th,td,.tag,.mode button,dialog .x,a.tab,text.lb',ATTRS=['alt','aria-label','data-cap','data-sub'];
+const TX=[...document.querySelectorAll(SEL)].filter(e=>!e.closest('#lists')&&e.id!=='modetxt'&&!e.querySelector(SEL)).map(e=>({e,en:e.innerHTML,k:hsh(e.innerHTML)}));
+const AT=[];document.querySelectorAll('['+ATTRS.join('],[')+']').forEach(e=>{if(e.closest('#lists,.lang,.lg'))return;for(const a of ATTRS)if(e.hasAttribute(a)){const v=e.getAttribute(a);if(v)AT.push({e,a,en:v,k:hsh(v)})}});
+const IM=[...document.querySelectorAll('img[src],.zoom[data-full]')].map(e=>{const a=e.tagName==='IMG'?'src':'data-full',v=e.getAttribute(a);return IMG_ES[v]?{e,a,en:v}:null}).filter(Boolean);
+window.__dump=()=>{const seen=new Set(),o=[];for(const t of TX.concat(AT))if(!seen.has(t.k)){seen.add(t.k);o.push([t.k,t.en])}return o};
+let lang='en';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('wsg_lang')||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
+if(lang!=='es')lang='en';
+let st={};try{st=JSON.parse(localStorage.getItem('wsg')||'{}')}catch(e){}
+const root=document.getElementById('lists');
+function renderLists(){
+ const es=lang==='es';root.textContent='';
+ L.forEach(([title,sub,items],gi)=>{
+  const G=es&&LES.g[gi]||[title,sub];
+  const h=document.createElement('h3');h.textContent=G[0];root.appendChild(h);
+  if(G[1]){const p=document.createElement('p');p.className='grp';p.textContent=G[1];root.appendChild(p)}
+  for(const [id,ic,en,say,q,why,g] of items){
+   const X=es&&LES.i[id]||[en,why,q],nm=X[0],wy=X[1],qq=X[2]||q;
+   const d=document.createElement('div');d.className='item'+(st[id]?' done':'');
+   d.innerHTML='<input type="checkbox"'+(st[id]?' checked':'')+'><div><span class="en"></span> <span class="chip ok"></span><span class="say" lang="es"></span><div class="row"><button type="button" class="zoom" data-full="parts_lg/'+ic+'.jpg"><img class="ph" src="parts/'+ic+'.jpg" width="240" height="240"></button><div><span class="why"></span><br><a class="fotos" target="_blank" rel="noopener" lang="es">Ver fotos</a></div></div></div>';
+   d.querySelector('input').setAttribute('aria-label',UI[lang].bought);d.querySelector('img').alt=UI[lang].big;
+   d.querySelector('.en').textContent=nm;d.querySelector('.chip').textContent=qq;const s=d.querySelector('.say');s.textContent=say;if(say.length>52)s.classList.add('long');
+   d.querySelector('.why').textContent=wy;const z=d.querySelector('.zoom');z.dataset.cap=say;z.dataset.sub=nm+', '+qq;d.querySelector('.fotos').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(g);
+   d.querySelector('input').addEventListener('change',e=>{st[id]=e.target.checked;d.classList.toggle('done',e.target.checked);try{localStorage.setItem('wsg',JSON.stringify(st))}catch(x){}});
+   root.appendChild(d)}})}
+const sch=document.getElementById('schem'),mt=document.getElementById('modetxt');
+function setMode(m){sch.dataset.mode=m;mt.textContent=MT[lang][m];sch.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+sch.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+function setLang(l,save){
+ lang=l==='es'?'es':'en';const es=lang==='es';
+ if(save)try{localStorage.setItem('wsg_lang',lang)}catch(e){}
+ document.documentElement.lang=es?'es-DO':'en';document.title=UI[lang].title;
+ for(const t of TX)t.e.innerHTML=es&&ES[t.k]!==undefined?ES[t.k]:t.en;
+ for(const t of AT)t.e.setAttribute(t.a,es&&ES[t.k]!==undefined?ES[t.k]:t.en);
+ for(const t of IM)t.e.setAttribute(t.a,es?IMG_ES[t.en]:t.en);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ document.querySelectorAll('.lg span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));
+ renderLists();setMode(sch.dataset.mode||'direct')}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+document.querySelector('.lg').addEventListener('click',()=>setLang(lang==='es'?'en':'es',true));
+setLang(lang,false);
+
+const dlg=document.getElementById('lb'),dimg=dlg.querySelector('img'),dcap=dlg.querySelector('b'),dsub=dlg.querySelector('span');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){dimg.src=z.dataset.full;dimg.alt=z.dataset.cap||'';dcap.textContent=z.dataset.cap||'';dsub.textContent=z.dataset.sub||'';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+</script>
+</body>
+</html>
