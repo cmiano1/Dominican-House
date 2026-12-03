@@ -1,0 +1,866 @@
+[
+[
+"rhbab9",
+"Water for the house at Los Mogotes"
+],
+[
+"o1mlu6",
+"A plan to bring steady, clean, pressurized water from the stream to the taps. This page shows what is there now, why it falls short, and what changes in three phases."
+],
+[
+"q9be08",
+"Now: phase 1 of 3, the stopgap"
+],
+[
+"17u9z1y",
+"about 1,190 ft up"
+],
+[
+"949tf8",
+"about 1,035 ft up"
+],
+[
+"h984eo",
+"about 1,600 ft of pipe"
+],
+[
+"1gsts6b",
+"<span class=\"pin\">1</span><span>Intake in the stream</span><span class=\"chip bad\">clogs</span>"
+],
+[
+"1eggt1o",
+"<span class=\"pin\">2</span><span>Upper line, 3 in stepping down</span><span class=\"chip ok\">working</span>"
+],
+[
+"38gx5k",
+"<span class=\"pin\">3</span><span>Leak in the small pipe</span><span class=\"chip bad\">fix first</span>"
+],
+[
+"qang8z",
+"<span class=\"pin\">4</span><span>Tinaco</span><span class=\"chip off\">offline</span>"
+],
+[
+"1iiw9hv",
+"<span class=\"pin\">5</span><span>Filters and house</span><span class=\"chip ok\">working</span>"
+],
+[
+"3mgwww",
+"Why change it"
+],
+[
+"1d53adg",
+"The house needs two things from this line. Today it gets neither reliably."
+],
+[
+"1u996pk",
+"<b>Pressure</b>Comes from height or from a pump. The stream sits about 150 ft above the house, so the height is there. A leak and a long thin pipe waste it."
+],
+[
+"v15s50",
+"<b>Steadiness</b>Comes from stored water. With the tinaco offline, the house lives on whatever the stream gives in that minute."
+],
+[
+"2c2ev3",
+"Every complaint about the water traces back to one of those two, or to what the stream carries in."
+],
+[
+"1wdk3p3",
+"Weak taps, worse when two are open"
+],
+[
+"1lgelvh",
+"Because"
+],
+[
+"1vn48ht",
+"A hole near the top of the line dumps water on the ground, and the last 1,000 ft runs in pipe about 1 in wide."
+],
+[
+"hnyn7x",
+"The fix"
+],
+[
+"1dr5q9b",
+"Leak repair <span class=\"chip p1\">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class=\"chip p2\">phase 2</span>"
+],
+[
+"6vub9b",
+"Filters clog fast and get bypassed"
+],
+[
+"kirbjx",
+"Leaves and silt enter at the intake, and a carbon cartridge sits first in line, taking all the dirt."
+],
+[
+"1kqjfvj",
+"Gravel screen at the intake, sediment cartridge first <span class=\"chip p1\">phase 1</span>"
+],
+[
+"4yqsu8",
+"Water runs short in the dry months"
+],
+[
+"1f25988",
+"The stream is small and drops from December to April. Nothing is stored for when it runs low."
+],
+[
+"jqjqu9",
+"Tinaco back in service <span class=\"chip p1\">phase 1</span>"
+],
+[
+"11k6p6w",
+"The water isn't safe to drink"
+],
+[
+"13k52aa",
+"Cattle graze above the intake. Carbon filters improve taste. They do not kill bacteria or parasites."
+],
+[
+"z9096r",
+"Chlorine in the tinaco or a UV lamp <span class=\"chip p3\">phase 3</span><br>Until then, the house drinks bottled or boiled water."
+],
+[
+"m0nujw",
+"The system today"
+],
+[
+"lvoq4p",
+"Five parts in a line, each feeding the next. Any photo enlarges with a tap."
+],
+[
+"10ie549",
+"Dots come from phone photo GPS, which wandered under the trees. The blue line joins the photo stops; the real pipe route will differ."
+],
+[
+"1wjr76g",
+"<span class=\"pin\">1</span>Intake <span class=\"chip bad\">clogs</span>"
+],
+[
+"1pe6cpm",
+"A 3 in pipe with half-inch holes, lying in a pool that is nearly dry. Leaves plug the holes and sand gets in."
+],
+[
+"1p0g97q",
+"Not known: how much the stream gives in February and March."
+],
+[
+"1qjh845",
+"The same pool, January 2025"
+],
+[
+"tuuznu",
+"The small rock-and-concrete dam held a full pool then. It still stands and can be patched to pool again."
+],
+[
+"1kauv0t",
+"<span class=\"pin\">2</span>Upper line <span class=\"chip ok\">working</span>"
+],
+[
+"drjjm0",
+"3 in pipe stepping down to 2 in, then 1 1/2 in. Tees, a capped cleanout, one closed valve."
+],
+[
+"1p8h747",
+"Not known: what the second pipe alongside feeds."
+],
+[
+"1iv988i",
+"<span class=\"pin\">3</span>Leak <span class=\"chip bad\">fix first</span>"
+],
+[
+"1yv1jnh",
+"A hole on top of the small pipe, about 410 ft below the intake, throwing a jet 3 to 6 ft high."
+],
+[
+"eazbpd",
+"Not known: whether that pipe is 3/4 in or 1 in. It gets measured before anything is bought."
+],
+[
+"13tnu58",
+"<span class=\"pin\">4</span>Tinaco <span class=\"chip off\">offline</span>"
+],
+[
+"g5ydoq",
+"Empty. The outlet fitting tore out, leaving a ragged hole. All its pipework has been removed."
+],
+[
+"x8zgvj",
+"Not known: whether the plastic is still sound. The thumb test answers it."
+],
+[
+"x8v64s",
+"<span class=\"pin\">5</span>Filters and house <span class=\"chip ok\">working</span>"
+],
+[
+"1ox2a3j",
+"A brass pre-filter, then three housings holding carbon cartridges, on the outside wall. Everything in the house and yard shares this one line."
+],
+[
+"1nk524q",
+"The house"
+],
+[
+"hxv9a0",
+"Where the line ends. Three bathrooms, the kitchen, an outdoor shower, the yard hose and the sprinklers all draw from this one pipe."
+],
+[
+"1j0ig3c",
+"Truper pump <span class=\"chip off\">removed</span>"
+],
+[
+"1lc5urt",
+"A 1/2 HP pump on a 24 L pressure tank, installed in August 2024 and taken out since. It was fed through a garden hose, which likely starved it. It returns in phase 2."
+],
+[
+"1824thy",
+"Height along the line. The intake sits roughly 110 to 150 ft above the house, worth about 45 to 65 psi with the taps closed. The terrain data is coarse, so a gauge reading at the house is what settles it."
+],
+[
+"eilroo",
+"The stream it all depends on"
+],
+[
+"1w9cvpy",
+"The outlined area is the land that drains to the intake, worked out from terrain data. Blue dots are where the terrain says water runs."
+],
+[
+"1w74pnl",
+"<b>It is a small headwater stream.</b> About 110 acres drain to the intake, on a steep slope that climbs to a ridge near 2,850 ft, under a mile to the west."
+],
+[
+"s47rzk",
+"<b>Rain soaking through that slope feeds it,</b> coming out as seeps and small springs. The data can't confirm one single mountain spring. A walk upstream would."
+],
+[
+"1vy6nft",
+"<b>A catchment this small swings with the seasons.</b> Villa Altagracia averages about 2,150 mm of rain a year and 72% falls from May to November. December to April brings about half the monthly rain, so low water now is the normal pattern. February and March are usually the leanest."
+],
+[
+"1xo9wya",
+"<b>Upstream is mostly forest,</b> which holds water and keeps it cleaner. The open pasture sits right around and just above the intake."
+],
+[
+"1ngt5ft",
+"<b>Is it a good source?</b> For washing, bathing and the yard, yes, and it's above the houses. For drinking, no. Cattle on the stream carry bacteria and parasites that carbon filters don't remove. Keeping animals out of the last few hundred feet above the intake is the cheapest improvement."
+],
+[
+"aeyu54",
+"<b>What is missing:</b> any flow records for this stream. It isn't on public maps. The family's photos from January and March 2025 show a full pool. One photo of the pool each month builds the record nobody else has."
+],
+[
+"eq2lrl",
+"The plan"
+],
+[
+"10nf26k",
+"Three phases. Each one stands on the one before it, and each ends with a measurement that decides the next."
+],
+[
+"1tx0n6g",
+"Phase 1: Stopgap <small>this week</small>"
+],
+[
+"yk6214",
+"Work"
+],
+[
+"11xd11g",
+"The leak gets sealed. A gravel intake goes in and the dam gets patched. The tinaco is repaired and connected on a bypass. A sediment cartridge goes first in the filters."
+],
+[
+"1dpxbm9",
+"For the house"
+],
+[
+"8apk5s",
+"Stronger taps. A full tank standing by for dry or muddy days. Two valve positions to learn."
+],
+[
+"7t19lp",
+"It worked if"
+],
+[
+"vlp9mv",
+"The gauge at a hose tap reads 30 psi or more with two taps open, and filters last weeks between changes."
+],
+[
+"10p8w5r",
+"Phase 2: Pressure <small>next push</small>"
+],
+[
+"1blgpun",
+"The Truper pump returns after the tinaco, fed by 1 in pipe. The sprinklers and yard hose get their own branch ahead of the pump."
+],
+[
+"24te6x",
+"Full pressure even when running from the tank. The pump needs power and a breaker. Yard water stops wearing out the filters."
+],
+[
+"13bvkxo",
+"Two showers can run at once from the tank."
+],
+[
+"xnrpjd",
+"Phase 3: Drinking water <small>later</small>"
+],
+[
+"yu044m",
+"Chlorine dosing goes in the tinaco, or a UV lamp after the filters. Cattle stay out of the last few hundred feet above the intake."
+],
+[
+"1743wg2",
+"Tap water that is safe to drink."
+],
+[
+"ogvtu4",
+"A lab test of the tap water comes back clean."
+],
+[
+"bod049",
+"After phase 1"
+],
+[
+"144eugh",
+"Same hillside, three changes: a gravel screen in the pool, no leak, and a full tinaco connected beside the line."
+],
+[
+"1w7vdga",
+"Numbers that decide what comes next"
+],
+[
+"88wgmv",
+"Measure"
+],
+[
+"mh780a",
+"What it shows"
+],
+[
+"uhfab3",
+"Gauge at a hose tap, all taps closed"
+],
+[
+"16r3ml",
+"The true height of the stream above the house. Every 10 psi is about 23 ft."
+],
+[
+"9yt9g",
+"Same gauge, two taps open"
+],
+[
+"juck7p",
+"Rule of thumb: above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump."
+],
+[
+"28z2mb",
+"Seconds to fill a 5 gallon bucket at the tinaco"
+],
+[
+"1a6qbdk",
+"Under 2.5 minutes means the line can keep the tank full with room to spare."
+],
+[
+"1rpml76",
+"Thumb pressed hard beside the torn hole"
+],
+[
+"fo6vsv",
+"Flexes: the tank can be repaired. Cracks or flakes: it needs replacing."
+],
+[
+"1y0e94i",
+"Who does what"
+],
+[
+"376uhf",
+"Who"
+],
+[
+"1q4arnv",
+"Part in this"
+],
+[
+"4exlki",
+"Project lead"
+],
+[
+"1ysfu74",
+"Decides, buys the parts, takes the measurements, keeps the record."
+],
+[
+"1n6jgeb",
+"Groundskeeper"
+],
+[
+"1chv86y",
+"Builds it. Afterward looks after the intake and the tank."
+],
+[
+"f5ur1o",
+"Everyone at the house"
+],
+[
+"o4d63y",
+"Knows the two valve positions and when to switch. Does not drink from the tap yet."
+],
+[
+"146pws1",
+"What changes day to day"
+],
+[
+"yk5vtj",
+"When"
+],
+[
+"1twr65u",
+"What gets done"
+],
+[
+"176d5wn",
+"Stream low or muddy"
+],
+[
+"bt7ysr",
+"The house switches to tinaco mode: V2 closed, V3 open."
+],
+[
+"h4sd32",
+"After heavy rain"
+],
+[
+"f5ihfi",
+"The top gravel at the intake gets stirred and the brass pre-filter flushed."
+],
+[
+"13tdtff",
+"Taps go weak"
+],
+[
+"hdz6zo",
+"The filters get checked first. Then the line gets walked for leaks."
+],
+[
+"16lt6ty",
+"Every month"
+],
+[
+"kkt37m",
+"One photo of the pool. One gauge reading."
+],
+[
+"1aq4cbl",
+"Every three months"
+],
+[
+"1p3silw",
+"The tinaco drain is opened and the mud flushed out."
+],
+[
+"1xeyoss",
+"What could trip the project up"
+],
+[
+"1y768nj",
+"<b>The height is an estimate.</b> Terrain data is coarse. If the gauge reads above 85 psi with taps closed, work stops there until the plan is checked: the thin-wall pipe and the filter housings have limits."
+],
+[
+"1unvqmg",
+"<b>The tinaco gives only about 6 psi</b> without the pump. That is why phase 1 keeps the direct route as the everyday mode."
+],
+[
+"jiak48",
+"<b>Sun-rotted plastic.</b> If the tank fails the thumb test, phase 1 needs a new tank, which is a bigger purchase."
+],
+[
+"2qhcja",
+"<b>Part names vary.</b> The Spanish names here are the common ones. The photos are the backup."
+],
+[
+"1crx0ep",
+"Buy list"
+],
+[
+"1fs1eun",
+"<b>Three numbers are needed before the trip to the store.</b>"
+],
+[
+"1npc03y",
+"The pipe size at the leak, measured straight across the outside. A ring cut from the pipe and taken along works too."
+],
+[
+"1qzci86",
+"Steps from the tinaco to the filters. One store length of pipe (19 ft) is about 7 steps."
+],
+[
+"1bzwpf8",
+"The widest part of the torn hole in the tinaco. The repair fitting has to cover it."
+],
+[
+"l3qxeq",
+"Outside width"
+],
+[
+"10ibl7",
+"Sold as"
+],
+[
+"9pl0ri",
+"27 mm, just over 1 in"
+],
+[
+"y0m84q",
+"3/4 in, \"de tres cuartos\""
+],
+[
+"qxfeh0",
+"33 mm, 1 5/16 in"
+],
+[
+"town60",
+"1 in, \"de una pulgada\""
+],
+[
+"1qw4n7h",
+"48 mm, 1 7/8 in"
+],
+[
+"1i7mvtb",
+"1 1/2 in, \"de pulgada y media\""
+],
+[
+"dww8k4",
+"60 mm, 2 3/8 in"
+],
+[
+"1q2wmwu",
+"2 in, \"de dos pulgadas\""
+],
+[
+"wm31zs",
+"89 mm, 3 1/2 in"
+],
+[
+"c365rr",
+"3 in, \"de tres pulgadas\""
+],
+[
+"1o456jw",
+"The tape showed the leaking pipe at about 1 in across, which could be 3/4 in pipe. The list says 1 in. The measured size replaces it."
+],
+[
+"1kvljbn",
+"Opening line at the counter"
+],
+[
+"1hbzx8a",
+"Yellow is what to say. Part names change from shop to shop, so each item has a photo that enlarges with a tap, ready to show the clerk. \"Ver fotos\" opens more. A ticked box marks an item as bought and stays ticked on this phone."
+],
+[
+"1fkj0u8",
+"How it goes together"
+],
+[
+"12h5qd4",
+"Two ways to run it"
+],
+[
+"jbg7b2",
+"Direct from the hill"
+],
+[
+"18tkm3c",
+"From the tinaco"
+],
+[
+"1moe8eb",
+"Tinaco"
+],
+[
+"3hnrg",
+"V1"
+],
+[
+"3hnrh",
+"V2"
+],
+[
+"3hnri",
+"V3"
+],
+[
+"1rzm20b",
+"Pre-filter and filters"
+],
+[
+"ezwpz7",
+"from the hill"
+],
+[
+"m2e2q5",
+"to the house"
+],
+[
+"1x0a0c",
+"<b>One limit to know before building.</b> The tinaco sits about 15 ft above the filters. That is roughly 6 psi: a slow shower, and maybe not enough to push through three carbon filters. The hillside gives roughly 45 to 65 psi when the line is sound. Without a pump, sending everything through the tinaco would make pressure worse than today. The bypass keeps hill pressure and still leaves a full tank standing by."
+],
+[
+"14yh3rc",
+"Fixing the leak"
+],
+[
+"1suu7sa",
+"<span class=\"pin\">1</span><span>The flow is stopped by lifting the intake out of the water. The damaged piece is cut out with square cuts and the burrs sanded off.</span>"
+],
+[
+"t3xs96",
+"<span class=\"pin\">2</span><span>The ends are wiped clean and dry. A coupling is glued on each end, then the new piece between them, pushed fully in and given a quarter turn.</span>"
+],
+[
+"161qci8",
+"<span class=\"pin\">3</span><span>The joint sets for at least 2 hours before water goes back in. Overnight is better. A pipe that won't dry gets the compression coupling instead: rubber rings, no glue.</span>"
+],
+[
+"3gd5fk",
+"An intake for a stream that rises and falls"
+],
+[
+"1ran85r",
+"<span class=\"pin\">1</span><span>Lid on. It keeps leaves out, and lifting it gives access to service the screen.</span>"
+],
+[
+"1viw33l",
+"<span class=\"pin\">2</span><span>Bucket with 1/4 in holes, dug into the deepest spot of the pool. A stream that looks dry still moves water through its gravel bed, shown by the arrows. A buried screen keeps collecting it. A pipe lying on top does not.</span>"
+],
+[
+"zky1js",
+"<span class=\"pin\">3</span><span>The existing drilled 3 in pipe, wrapped in plastic mesh with its open end capped, packed in washed gravel. The gravel filters; the mesh is the backup.</span>"
+],
+[
+"190ovi0",
+"<span class=\"pin\">4</span><span>The little dam is patched so it pools again: cement mixed with stream sand, pressed into the gaps.</span>"
+],
+[
+"2l82b4",
+"<span class=\"pin\">5</span><span>Pipe to the line. After heavy rain the lid comes off and the top gravel gets stirred. That is the whole cleaning job.</span>"
+],
+[
+"1l0idb8",
+"No screen can make water. When the stream gives less than the house uses, stored water is the only answer, and that is the tinaco's job."
+],
+[
+"571r7o",
+"The tinaco, and why the low hole is a problem"
+],
+[
+"11508ee",
+"<span class=\"pin\">1</span><span>Water comes in at the top through a float valve, which shuts when the tank is full.</span>"
+],
+[
+"mwwk6h",
+"<span class=\"pin\">2</span><span>Overflow near the top, pointed away from the base, with mesh over the end.</span>"
+],
+[
+"y9eef",
+"<span class=\"pin\">3</span><span>New outlet with a valve and a union right at the tank. The pipe rests on blocks or gets buried. Rigid pipe hanging off the fitting is what tore the old one out.</span>"
+],
+[
+"sislq4",
+"<span class=\"pin\">4</span><span>The new outlet is drilled about 4 in (10 cm) above the floor. Mud settles below it and stays there.</span>"
+],
+[
+"1dtftzi",
+"<span class=\"pin\">5</span><span>The torn hole isn't fought, it's demoted. A larger tank fitting with a plug turns it into the drain that gets opened every few months to flush the mud.</span>"
+],
+[
+"i4gn3y",
+"The worry about the low outlet is well founded: an outlet at the very bottom drinks whatever settles. Tinacos are molded that way because they're made for clean city water."
+],
+[
+"vgexuc",
+"How a tank fitting seals: threaded body with a flange (a), rubber gasket (b), through the tank wall (c), nut (d). The gasket does the sealing. Hand-tight plus a quarter turn. No glue and no silicone, because nothing sticks to this plastic."
+],
+[
+"1tmv6vz",
+"<b>Is the tank still good?</b> A thumb pressed hard near the tear gives the answer. Plastic that flexes is fine. Plastic that cracks or flakes is sun-rotted, and no fitting will hold."
+],
+[
+"x9i1gf",
+"<b>If no fitting covers the tear,</b> the fix is a sandwich: inner-tube rubber and a flat plastic plate inside, the same outside, four stainless bolts through, polyurethane sealant between."
+],
+[
+"9hwznn",
+"The tank gets scrubbed, rinsed with a cup of bleach in a few buckets of water, and set on flat, firm ground with nothing sharp underneath."
+],
+[
+"92ampl",
+"Order of work"
+],
+[
+"98ritq",
+"Leak repair. Biggest gain for the least money."
+],
+[
+"6qt0sm",
+"Gauge on a hose tap at the house. Two readings written down: all taps closed, then two taps open."
+],
+[
+"1y9cv8r",
+"Intake bucket built and dam patched."
+],
+[
+"1m1wugg",
+"Tinaco: clean, drain fitting, new outlet, float valve, overflow."
+],
+[
+"1xvlxv1",
+"Bypass valves and the pipe down to the filters."
+],
+[
+"51a7jp",
+"Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (<a href=\"https://agricultura.gob.do/wp-content/uploads/2019/11/NORMAL-de-PRECIPITACIONES-por-EPOCA-de-LLUVIAS-en-76-estaciones-de-ONAMET.pdf\">table</a>). Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (innovacentro.com.do, ferremix.com.do, ferreteriacima.com.do, ferreteriamayol.com.do, aguapurard.com, lancopaints.com, promart.pe, megaferreterias.com, distribuidoraeleden.com, ventasyofertas.com.pe, ferreflex.mx, fibrac.com.py, kleintools.com, sikacenterimpermilo.com.mx, bladenptfe.com, amazon.com, ebay.com) and belong to them. Prepared Dec 2, 2026."
+],
+[
+"3lk8qj",
+"Close"
+],
+[
+"376uhp",
+"Why"
+],
+[
+"1mciezu",
+"System"
+],
+[
+"yk0kz4",
+"Plan"
+],
+[
+"376d6d",
+"Buy"
+],
+[
+"3l1m0l",
+"Build"
+],
+[
+"1852ala",
+"Side view of the hillside: stream pool at the top, pipe running downhill past a leak and the tinaco to the house"
+],
+[
+"mprbij",
+"Where each part sits"
+],
+[
+"1rbjrlw",
+"Satellite view. Dots are from phone GPS, good to about 100 to 150 ft."
+],
+[
+"xhrwg",
+"1. Intake"
+],
+[
+"1hzzsbl",
+"Dec 1, 2026. Drilled 3 in pipe lying in the pool."
+],
+[
+"15lma1m",
+"The pool in January 2025"
+],
+[
+"1cys382",
+"The small dam holding a full pool."
+],
+[
+"y294gp",
+"2. Upper line"
+],
+[
+"hbbx9k",
+"Tees and a closed valve near the top of the line."
+],
+[
+"zfhzyc",
+"3. The leak"
+],
+[
+"4c98dv",
+"Dec 1, 2026. Jet from a hole in the small pipe."
+],
+[
+"5gparm",
+"4. Tinaco outlet"
+],
+[
+"r7srqa",
+"Dec 1, 2026. The fitting tore out of the wall."
+],
+[
+"1x2thrk",
+"5. Filter station"
+],
+[
+"18ietf8",
+"Brass pre-filter at right, three housings, bypass loop above."
+],
+[
+"geg0lf",
+"Front of the house, December 2026."
+],
+[
+"142tbqu",
+"Truper pump, August 2024"
+],
+[
+"bg2f67",
+"Truper HIDR-1/2X24: 1/2 HP pump on a 24 L tank. Removed since."
+],
+[
+"13296hk",
+"Height along the line"
+],
+[
+"hgil3k",
+"Intake roughly 110 to 150 ft above the house."
+],
+[
+"iqjrpy",
+"Land that drains to the intake"
+],
+[
+"7fd9lh",
+"About 110 acres, mostly forest."
+],
+[
+"41wcw",
+"Side view after phase 1: no leak, tinaco full and connected"
+],
+[
+"1az9anv",
+"Piping diagram with a three-valve bypass around the tinaco"
+],
+[
+"lkvkuu",
+"Three steps: cut out the damage, glue two couplings and a new piece, wait"
+],
+[
+"h6o6mg",
+"Cross-section of the stream: a gravel-filled bucket buried in the pool behind the dam, pipe leaving through the dam"
+],
+[
+"1oilb6f",
+"Cutaway of the tinaco: inlet with float valve, overflow, new outlet above the floor, drain at the old hole"
+],
+[
+"mcy8ql",
+"Tank fitting parts: body with flange, rubber gasket, tank wall, nut"
+],
+[
+"14ymrch",
+"Enlarged photo"
+],
+[
+"ri8d4d",
+"Sections"
+]
+]

@@ -130,6 +130,8 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;z-index:2;font:700 1.1rem
 .tab.lg span.on{background:var(--casa);color:var(--ink)}
 .tab{white-space:nowrap;overflow:hidden}
 html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
+.go{display:inline-block;margin:12px 0 2px;padding:9px 14px 10px;background:var(--casa);color:var(--ink);border:2px solid var(--ink);border-radius:5px;font:700 1.25rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
 @media (max-width:360px){.two{grid-template-columns:1fr}.tab,html:lang(es) a.tab{font-size:.86rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
 </style>
 </head>
@@ -139,6 +141,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <h1>Water for the house at Los Mogotes</h1>
 <p class="lede">A plan to bring steady, clean, pressurized water from the stream to the taps. This page shows what is there now, why it falls short, and what changes in three phases.</p>
 <span class="chip p1 tag">Now: phase 1 of 3, the stopgap</span>
+<p><a class="go" href="https://cmiano1.github.io/Dominican-House/water/work.html">Work guide: the five jobs, step by step</a></p>
 <svg viewBox="0 0 380 270" role="img" aria-label="Side view of the hillside: stream pool at the top, pipe running downhill past a leak and the tinaco to the house">
 <path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222V270H0Z"/>
 <path d="M78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -214,7 +217,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <li class="phase now"><h4>Phase 1: Stopgap <small>this week</small></h4><dl>
 <dt>Work</dt><dd>The leak gets sealed. A gravel intake goes in and the dam gets patched. The tinaco is repaired and connected on a bypass. A sediment cartridge goes first in the filters.</dd>
 <dt>For the house</dt><dd>Stronger taps. A full tank standing by for dry or muddy days. Two valve positions to learn.</dd>
-<dt>It worked if</dt><dd>The gauge at a hose tap reads 30 psi or more with two taps open, and filters last weeks between changes.</dd></dl></li>
+<dt>It worked if</dt><dd>The gauge ahead of the filters reads 30 psi or more with two taps open, and filters last weeks between changes.</dd></dl></li>
 <li class="phase"><h4>Phase 2: Pressure <small>next push</small></h4><dl>
 <dt>Work</dt><dd>The Truper pump returns after the tinaco, fed by 1 in pipe. The sprinklers and yard hose get their own branch ahead of the pump.</dd>
 <dt>For the house</dt><dd>Full pressure even when running from the tank. The pump needs power and a breaker. Yard water stops wearing out the filters.</dd>
@@ -244,7 +247,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <h3>Numbers that decide what comes next</h3>
 <table>
 <tr><th>Measure</th><th>What it shows</th></tr>
-<tr><td>Gauge at a hose tap, all taps closed</td><td>The true height of the stream above the house. Every 10 psi is about 23 ft.</td></tr>
+<tr><td>Gauge ahead of the filters, all taps closed</td><td>The true height of the stream above the house. Every 10 psi is about 23 ft.</td></tr>
 <tr><td>Same gauge, two taps open</td><td>Rule of thumb: above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump.</td></tr>
 <tr><td>Seconds to fill a 5 gallon bucket at the tinaco</td><td>Under 2.5 minutes means the line can keep the tank full with room to spare.</td></tr>
 <tr><td>Thumb pressed hard beside the torn hole</td><td>Flexes: the tank can be repaired. Cracks or flakes: it needs replacing.</td></tr>
@@ -293,9 +296,12 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <span class="say long">Buenos días. Tengo una tubería de PVC de presión que baja agua de un arroyo y tiene un hoyo. Quiero repararla, mejorar la toma en el arroyo y conectar un tinaco.</span>
 <p class="cap">Yellow is what to say. Part names change from shop to shop, so each item has a photo that enlarges with a tap, ready to show the clerk. "Ver fotos" opens more. A ticked box marks an item as bought and stays ticked on this phone.</p>
 
+<div class="box"><p><b>After the Dec 3 trip.</b> The bucket and a hose-thread gauge were not found. Clear silicone was bought in place of the polyurethane sealant. The gauge now goes in the line ahead of the filters, which needs three small pieces, listed in the last group.</p></div>
+
 <div id="lists"></div>
 
 <h2 id="build">How it goes together</h2>
+<div class="box"><p>This section is the overview. The <a href="https://cmiano1.github.io/Dominican-House/water/work.html">work guide</a> takes each job step by step, with a check after every step.</p></div>
 
 <h3>Two ways to run it</h3>
 <div class="fig" id="schem" data-mode="direct">
@@ -390,21 +396,21 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 </div>
 <ul>
 <li><b>Is the tank still good?</b> A thumb pressed hard near the tear gives the answer. Plastic that flexes is fine. Plastic that cracks or flakes is sun-rotted, and no fitting will hold.</li>
-<li><b>If no fitting covers the tear,</b> the fix is a sandwich: inner-tube rubber and a flat plastic plate inside, the same outside, four stainless bolts through, polyurethane sealant between.</li>
+<li><b>If no fitting covers the tear,</b> the fix is a sandwich: inner-tube rubber and a flat plastic plate inside, the same outside, four stainless bolts through, sealant between. The clear silicone bought on Dec 3 does that job, because the bolts do the holding.</li>
 <li>The tank gets scrubbed, rinsed with a cup of bleach in a few buckets of water, and set on flat, firm ground with nothing sharp underneath.</li>
 </ul>
 
 <h3>Order of work</h3>
 <ol>
 <li>Leak repair. Biggest gain for the least money.</li>
-<li>Gauge on a hose tap at the house. Two readings written down: all taps closed, then two taps open.</li>
+<li>Gauge mounted in the line ahead of the filters, once it is bought. Two readings written down: all taps closed, then two taps open.</li>
 <li>Intake bucket built and dam patched.</li>
 <li>Tinaco: clean, drain fitting, new outlet, float valve, overflow.</li>
 <li>Bypass valves and the pipe down to the filters.</li>
 </ol>
 
 
-<p class="src">Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (<a href="https://agricultura.gob.do/wp-content/uploads/2019/11/NORMAL-de-PRECIPITACIONES-por-EPOCA-de-LLUVIAS-en-76-estaciones-de-ONAMET.pdf">table</a>). Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (innovacentro.com.do, ferremix.com.do, ferreteriacima.com.do, ferreteriamayol.com.do, aguapurard.com, lancopaints.com, promart.pe, megaferreterias.com, distribuidoraeleden.com, ventasyofertas.com.pe, ferreflex.mx, fibrac.com.py, kleintools.com, sikacenterimpermilo.com.mx, bladenptfe.com, amazon.com, ebay.com) and belong to them. Prepared Dec 2, 2026.</p>
+<p class="src">Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (<a href="https://agricultura.gob.do/wp-content/uploads/2019/11/NORMAL-de-PRECIPITACIONES-por-EPOCA-de-LLUVIAS-en-76-estaciones-de-ONAMET.pdf">table</a>). Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (innovacentro.com.do, ferremix.com.do, ferreteriacima.com.do, ferreteriamayol.com.do, aguapurard.com, lancopaints.com, promart.pe, megaferreterias.com, distribuidoraeleden.com, ventasyofertas.com.pe, ferreflex.mx, fibrac.com.py, kleintools.com, sikacenterimpermilo.com.mx, bladenptfe.com, amazon.com, ebay.com) and belong to them. Prepared Dec 2, 2026. Updated Dec 3.</p>
 </main>
 <dialog id="lb" aria-label="Enlarged photo"><button type="button" class="x">Close</button><img src="" alt=""><div class="cap2"><b></b><span></span></div></dialog>
 <nav class="tabs" aria-label="Sections"><a class="tab" href="#why">Why</a><a class="tab" href="#system">System</a><a class="tab" href="#plan">Plan</a><a class="tab" href="#buy">Buy</a><a class="tab" href="#build">Build</a><button type="button" class="tab lg" aria-label="Español / English"><span data-l="en">EN</span><span data-l="es">ES</span></button></nav>
@@ -418,7 +424,7 @@ const L=[
 ["a5","cmp","Compression coupling, 1 in, as a backup","Unión de compresión de una pulgada, de las que no llevan pegamento","x1","For a pipe that won't dry. Rubber rings seal it.","unión de compresión PVC tubería reparación"],
 ["a6","uni","Union, 1 in, optional","Unión universal de PVC de una pulgada","x1","Lets the line be opened later without cutting.","unión universal PVC 1 pulgada"]]],
 ["Better intake","Cheap, and it attacks the clogging.",[
-["b1","bkt","5 gallon bucket with lid","Una cubeta de cinco galones con tapa","x1","Any clean plastic bucket. Not needed if the house already has one.","cubeta plástica 5 galones con tapa"],
+["b1","bkt","5 gallon bucket with lid","Una cubeta de cinco galones con tapa","x1","Any clean plastic bucket. Still to find: a paint shop or a colmado often has empties.","cubeta plástica 5 galones con tapa"],
 ["b2","mesh","Fine plastic mesh, about 1 yard","Malla plástica fina, de mosquitero","x1","Plastic or fiberglass. Steel mesh rusts away in a season.","malla mosquitero plástica fibra de vidrio"],
 ["b3","tie","Black zip ties, one bag","Una funda de tie wraps negros","x1","Black ones survive the sun. They hold the mesh on.","tie wraps negros cintillos plásticos"],
 ["b4","cap","PVC cap, 3 in","Un tapón de PVC de tres pulgadas","x1","Closes the open end of the drilled pipe so water has to pass the holes.","tapón PVC 3 pulgadas"],
@@ -435,13 +441,15 @@ const L=[
 ["c8","elb","Elbows, 1 in","Codos de PVC de una pulgada, de noventa","x6","Two more at 45 degrees if the route bends gently: codos de 45.","codo PVC 90 presión 1 pulgada"],
 ["c9","uni","Union, 1 in","Unión universal de PVC de una pulgada","x2","One at the tank, one before the filters.","unión universal PVC 1 pulgada"],
 ["c10","tef","Thread tape","Teflón","x3","Every threaded joint gets 6 to 8 turns.","cinta teflón plomería"],
-["c11","seal","Polyurethane sealant, as a backup","Sikaflex, o un sellador de poliuretano","x1","Only for the bolted patch, if no fitting covers the tear.","sellador de poliuretano Sikaflex cartucho"]]],
+["c11","sil","Clear silicone sealant, bought in place of polyurethane","Un silicón transparente, o Sikaflex","x1","Bought Dec 3. Only for the bolted patch, if no fitting covers the tear. It works as a gasket under bolts, not as glue.","sellador de silicona transparente cartucho"]]],
 ["Pipe from the tinaco to the filters","The number depends on the step count.",[
 ["d1","pipe","PVC pressure pipe, 1 in","Tubos de PVC de presión de una pulgada","steps / 7, plus 1","Garden hose is not reused here. It strangles the flow and would starve the pump later.","tubo PVC presión 1 pulgada SCH 40"],
 ["d2","cpl","PVC coupling, 1 in","Coplings de PVC de una pulgada","1 per pipe","One joint per length.","copling PVC presión 1 pulgada"],
 ["d3","adp","Adapter for the pre-filter inlet","Un adaptador para conectar a esto","x1","The clerk needs to see the photo of the brass pre-filter. Thread sizes vary.","adaptador hembra PVC rosca filtro"]]],
 ["Small things that pay for themselves","",[
-["e1","gau","Water pressure gauge, 0 to 100 psi, that screws onto a hose tap","Un manómetro de agua de cero a cien libras, para enroscar en una llave de manguera","x1","Gives the real hillside pressure. That number decides pipe or pump later.","manómetro presión de agua rosca manguera"],
+["e1","gau2","Water pressure gauge, 150 psi, with a 1/4 in thread","Un manómetro de agua de 150 libras, con rosca de un cuarto","x1","The Brown one seen on Dec 3. It gets mounted in the line ahead of the filters with the pieces below.","manómetro agua 150 psi 1/4 NPT"],
+["e3","gmt","Reducing bushing, 1 in down to 1/4 in","Un bushing reductor de una pulgada a un cuarto, galvanizado o de bronce","x1","Often sold as two pieces: 1 in to 1/2, then 1/2 to 1/4. The gauge gets threaded into it at the counter to check the fit.","bushing reductor galvanizado 1 pulgada a 1/4"],
+["e4","gmt","Female threaded adapter, 1 in, and one more tee","Un adaptador hembra de PVC de una pulgada, y una tee de una pulgada","x1 each","The tee goes in the line just before the filters. The adapter is glued to its side opening and takes the bushing.","adaptador hembra PVC 1 pulgada rosca"],
 ["e2","cart","Sediment cartridge, 10 in, 5 micron","Cartucho de sedimento de diez pulgadas, de cinco micras","x2","Goes in the first housing so the carbon ones stop clogging. May need a water-filter shop.","cartucho sedimento polipropileno 10 pulgadas 5 micras"]]]];
 const ES=/*ES*/{}/*ES*/;
 const LES=/*LES*/{g:[],i:{}}/*LES*/;

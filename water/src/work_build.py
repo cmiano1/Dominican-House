@@ -1,0 +1,551 @@
+# Build ../work.html (the step-by-step work guide) from work_content.py.
+#   python3 work_build.py
+# One self-contained page: both languages are in the HTML and CSS shows one of them.
+import os, sys, html
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, H)
+from work_content import *
+
+def T(p):
+    """Bilingual inline text."""
+    if isinstance(p, str): return p
+    return '<span class="l-en">%s</span><span class="l-es" lang="es">%s</span>' % p
+def A(p):
+    """Attribute pair for JS-swapped attributes."""
+    return 'data-en="%s" data-es="%s"' % (html.escape(p[0], True), html.escape(p[1], True))
+def tx(x, y, p, anchor=None, cls='lb', style=None):
+    a = ' text-anchor="%s"' % anchor if anchor else ''
+    st = ' style="%s"' % style if style else ''
+    if isinstance(p, str):
+        return '<text class="%s" x="%s" y="%s"%s%s>%s</text>' % (cls, x, y, a, st, p)
+    return ''.join('<text class="%s l-%s" x="%s" y="%s"%s%s>%s</text>' % (cls, l, x, y, a, st, t) for l, t in zip(('en', 'es'), p))
+def pins(items):
+    return '<g class="pn">' + ''.join('<circle cx="%s" cy="%s" r="11"/><text x="%s" y="%s">%s</text>' % (x, y, x, y + 5, c) for x, y, c in items) + '</g>'
+def keys(items):
+    return '<ul class="keys">' + ''.join('<li><span class="pin">%s</span><span>%s</span></li>' % (c, T(t)) for c, t in items) + '</ul>'
+def fig(svg, cap=None, key=None):
+    return '<figure class="fig">%s%s%s</figure>' % (svg, keys(key) if key else '', '<figcaption>%s</figcaption>' % T(cap) if cap else '')
+def aria(p):
+    return 'role="img" aria-label="%s"' % html.escape(p[0], True)
+
+# ---------------------------------------------------------------- figures
+TERRAIN = '''<path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222V270H0Z"/>
+<path d="M78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 58L28 60" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round"/>
+<path class="wa" d="M31 64L40 76H70L76 64Z"/>
+<rect class="ro" x="72" y="54" width="9" height="24" rx="2"/>
+<path class="fl" style="stroke-width:5" d="M60 73L84 68L110 81L150 125L200 147L250 163L290 181L318 211L336 214"/>
+<g stroke="#d9480f" stroke-width="3" stroke-linecap="round"><path d="M139 113L133 99M141 112L143 96M143 114L152 102"/></g>
+<rect class="tk" x="268" y="146" width="30" height="34" rx="5"/><rect class="tk" x="277" y="141" width="12" height="6" rx="2"/>
+<path class="ag" d="M322 180L350 160L378 180Z"/><rect class="ye" x="328" y="180" width="46" height="42"/>
+<g fill="#1e6fd9" stroke="#10242b" stroke-width="1.5"><rect x="334" y="198" width="6" height="14" rx="2"/><rect x="343" y="198" width="6" height="14" rx="2"/><rect x="352" y="198" width="6" height="14" rx="2"/></g>'''
+
+F = {}
+F['map'] = fig('<svg viewBox="0 0 380 270" %s>%s<path class="kt" d="M306 199V226"/>%s%s%s%s</svg>' % (
+    aria(("Side view of the hillside with the five jobs marked where they happen", "")), TERRAIN,
+    pins([(52, 38, 2), (168, 100, 1), (283, 120, 3), (306, 238, 4), (351, 140, 5)]),
+    tx(76, 34, ("stream", "arroyo")), tx(194, 96, ("leak", "bote de agua")), tx(351, 250, ("house", "casa"), 'middle')),
+    cap=("Where each job happens. The numbers are the order of the work, not the order along the pipe.", "Dónde se hace cada trabajo. Los números son el orden del trabajo, no el orden a lo largo del tubo."))
+
+F['joint'] = fig('''<svg viewBox="0 0 360 150" %s>
+<path class="po" d="M10 44H128"/><path class="pi" d="M10 44H128"/><rect x="98" y="36" width="30" height="16" fill="#1e6fd9" opacity=".45"/>
+<rect class="pv" x="150" y="31" width="60" height="26" rx="3"/><path class="kt" d="M180 31V57"/>
+<path class="k" style="stroke:#d9480f;stroke-width:3" d="M98 30V58"/>
+<path class="po" d="M228 44H350"/><path class="pi" d="M228 44H350"/><rect class="pv" x="254" y="31" width="60" height="26" rx="3"/><path class="k" style="stroke:#d9480f;stroke-width:3" d="M254 26V62"/>
+<path class="kt" style="stroke-width:2" d="M330 22a14 14 0 0 1 12 22M342 44l-7-2M342 44l2-7"/>
+%s%s%s%s
+<g transform="translate(0,84)"><circle class="pv" cx="46" cy="32" r="22"/><circle class="kt" cx="46" cy="32" r="13"/>
+<path class="k" style="stroke:#1e6fd9;stroke-width:3" d="M46 2a30 30 0 0 1 30 30M76 32l-8-7M76 32l6-9"/>
+<rect class="pv" x="96" y="16" width="26" height="32"/><rect class="pv" x="122" y="20" width="70" height="24"/><path class="kt" d="M130 20l-6 24M140 20l-6 24M150 20l-6 24M160 20l-6 24M170 20l-6 24M180 20l-6 24M190 20l-6 24"/>
+<path d="M126 20h52v24h-52z" fill="#fff" opacity=".7" stroke="#10242b" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+%s%s
+<g class="pn"><circle cx="16" cy="16" r="10"/><text x="16" y="21">a</text><circle cx="16" cy="92" r="10"/><text x="16" y="97">b</text></g>
+</svg>''' % (aria(("Glued joint with a depth mark and a quarter turn, and thread tape wound clockwise", "")),
+    tx(98, 20, ("mark", "marca"), 'middle'), tx(113, 76, ("cement", "pegamento"), 'middle'), tx(254, 20, ("mark at the edge", "marca en el borde"), 'middle'), tx(354, 76, ("1/4 turn", "1/4 de vuelta"), 'end'),
+    tx(210, 104, ("6 to 8 turns,", "6 a 8 vueltas,")), tx(210, 122, ("clockwise, seen", "como el reloj,")) + tx(210, 140, ("from the end", "visto de punta"))),
+    key=[('a', ("Glued joint. Cement up to the mark, pushed in with a quarter turn until the mark meets the edge, held for 30 seconds.", "Unión pegada. Pegamento hasta la marca, se empuja con un cuarto de vuelta hasta que la marca llegue al borde, y se aguanta 30 segundos.")),
+         ('b', ("Threaded joint. Tape wound the same way the piece screws in, so tightening does not unwind it.", "Unión de rosca. El teflón se enrolla para el mismo lado que enrosca la pieza, para que al apretar no se desenrolle."))])
+
+F['leak3'] = fig('''<svg viewBox="0 0 360 96" %s>
+<g><path class="po" d="M6 40H110"/><path class="pi" d="M6 40H110"/><circle class="or" cx="58" cy="35" r="5"/><path class="k" style="stroke:#d9480f" d="M40 22V58M76 22V58" stroke-dasharray="5 4"/></g>
+<g><path class="po" d="M128 40H150M210 40H232"/><path class="pi" d="M128 40H150M210 40H232"/><path class="po" d="M166 40H194"/><path class="pi" d="M166 40H194"/><rect class="pv" x="146" y="29" width="22" height="22" rx="3"/><rect class="pv" x="192" y="29" width="22" height="22" rx="3"/></g>
+<g><path class="po" d="M250 40H354"/><path class="pi" d="M250 40H354"/><rect class="pv" x="276" y="29" width="22" height="22" rx="3"/><rect class="pv" x="308" y="29" width="22" height="22" rx="3"/></g>
+%s</svg>''' % (aria(("The repair in three pictures: damage cut out, two couplings and a new piece, finished", "")), pins([(58, 80, 'a'), (180, 80, 'b'), (303, 80, 'c')])),
+    key=[('a', ("The damaged piece comes out between two square cuts.", "El pedazo dañado sale entre dos cortes derechos.")),
+         ('b', ("A coupling on each old end, and a new piece between them.", "Un copling en cada punta vieja y un pedazo nuevo entre los dos.")),
+         ('c', ("Four glued joints, left to rest before the water returns.", "Cuatro uniones pegadas, que descansan antes de que vuelva el agua."))])
+
+F['fit'] = fig('''<svg viewBox="0 0 360 150" %s>
+<path class="po" d="M6 44H110M250 44H354"/><path class="pi" d="M6 44H110M250 44H354"/>
+<path class="kt" style="stroke-width:2" d="M110 20V30M250 20V30M112 25H248M112 25l8-5M112 25l8 5M248 25l-8-5M248 25l-8 5"/>
+%s
+<path class="po" d="M6 108H110M250 108H354"/><path class="pi" d="M6 108H110M250 108H354"/>
+<path class="po" d="M116 108H244"/><path class="pi" d="M116 108H244"/>
+<rect class="pv" x="96" y="96" width="34" height="24" rx="3"/><rect class="pv" x="230" y="96" width="34" height="24" rx="3"/>
+<path class="kt" d="M113 96V120M247 96V120"/>
+<path class="k" style="stroke:#d9480f;stroke-width:3" d="M96 92V126M130 92V126M230 92V126M264 92V126"/>
+%s%s</svg>''' % (aria(("Measuring the gap and the dry fit with four marks", "")),
+    tx(180, 16, ("gap", "hueco"), 'middle'),
+    tx(180, 78, ("new piece = gap minus 1/4 in (5 mm)", "pedazo nuevo = hueco menos 1/4 (5 mm)"), 'middle'),
+    tx(180, 146, ("four marks, one at each coupling edge", "cuatro marcas, una en cada borde de copling"), 'middle')),
+    cap=("Top: the gap between the cut ends. Bottom: the dry fit, with a marker line at each coupling edge. During gluing, a joint is home when its mark is back at the edge.", "Arriba: el hueco entre las puntas cortadas. Abajo: la prueba en seco, con una raya de marcador en el borde de cada copling. Al pegar, una unión llegó al fondo cuando su marca vuelve al borde."))
+
+F['intake'] = fig('''<svg viewBox="0 0 360 210" %s>
+<path class="so" d="M0 118H250V150H268V210H0Z"/><path class="so" d="M268 150H360V210H268Z"/>
+<path class="wa" d="M0 104H250V118H0Z"/>
+<g fill="#8a6f47"><circle cx="20" cy="132" r="3"/><circle cx="44" cy="150" r="3"/><circle cx="70" cy="130" r="3"/><circle cx="92" cy="160" r="3"/><circle cx="30" cy="176" r="3"/><circle cx="76" cy="188" r="3"/><circle cx="226" cy="136" r="3"/><circle cx="232" cy="176" r="3"/><circle cx="300" cy="180" r="3"/><circle cx="330" cy="166" r="3"/></g>
+<rect class="ro" x="250" y="78" width="18" height="76" rx="3"/>
+<path class="fl" d="M196 152H360"/>
+<path class="pv" d="M112 96L124 190H200L212 96Z"/><rect class="tk" x="104" y="86" width="116" height="12" rx="3"/>
+<g fill="#10242b"><circle cx="120" cy="116" r="2.2"/><circle cx="123" cy="140" r="2.2"/><circle cx="126" cy="166" r="2.2"/><circle cx="204" cy="116" r="2.2"/><circle cx="201" cy="140" r="2.2"/><circle cx="198" cy="172" r="2.2"/></g>
+<g class="kt"><circle cx="140" cy="112" r="6"/><circle cx="158" cy="120" r="7"/><circle cx="178" cy="110" r="6"/><circle cx="194" cy="124" r="5"/><circle cx="142" cy="130" r="5"/><circle cx="144" cy="176" r="6"/><circle cx="162" cy="180" r="5"/><circle cx="180" cy="176" r="6"/></g>
+<rect class="pv" x="136" y="141" width="62" height="22" rx="3" stroke-dasharray="5 3"/><rect class="tk" x="128" y="138" width="9" height="28" rx="2"/>
+<g class="kt" style="stroke:#1e6fd9;stroke-width:2.5"><path d="M56 140H100M94 135l7 5-7 5"/><path d="M60 168H104M98 163l7 5-7 5"/></g>
+%s</svg>''' % (aria(("Cross-section of the stream: a gravel-filled bucket buried in the pool behind the dam", "")), pins([(162, 70, 'a'), (96, 112, 'b'), (166, 198, 'c'), (259, 62, 'd'), (320, 134, 'e')])),
+    key=[('a', ("Lid, with a rock on it.", "Tapa, con una piedra encima.")),
+         ('b', ("Bucket with 1/4 in holes, three quarters buried. The arrows are water moving through the stream bed.", "Cubeta con hoyos de 1/4, enterrada tres cuartas partes. Las flechas son el agua que corre por dentro del fondo del arroyo.")),
+         ('c', ("The drilled 3 in pipe, capped and wrapped in mesh, packed in washed gravel.", "El tubo de 3 pulgadas con hoyos, tapado y forrado con malla, rodeado de gravilla lavada.")),
+         ('d', ("The dam, patched so the pool fills.", "La represita, remendada para que el charco se llene.")),
+         ('e', ("Pipe to the line, downhill all the way.", "Tubo hacia la línea, bajando todo el camino."))])
+
+F['tank'] = fig('''<svg viewBox="0 0 360 270" %s>
+<rect class="tk" x="106" y="46" width="158" height="196" rx="16"/><rect class="tk" x="160" y="34" width="50" height="14" rx="4"/>
+<rect x="116" y="58" width="138" height="174" rx="8" fill="#eaf4fa"/><rect class="wa" x="116" y="94" width="138" height="122"/><path class="so" d="M116 216h138v8a8 8 0 0 1-8 8H124a8 8 0 0 1-8-8z"/>
+<path class="fl" d="M18 82H116"/><path class="k" d="M116 82L148 96"/><circle class="ye" cx="158" cy="99" r="10"/>
+<path class="dr" d="M254 76H332V108"/>
+<rect class="pv" x="248" y="182" width="10" height="24" rx="2"/><path class="fl" d="M258 194H296"/><path class="vo" d="M296 180h26l-26 28h26z"/><path class="fl" d="M322 194H352"/>
+<path class="dr" d="M116 224H74"/><rect class="or" x="60" y="213" width="14" height="22" rx="3" stroke="#10242b" stroke-width="2"/>
+<g class="kt" style="stroke-width:2"><path d="M232 194V232M226 194h12M226 232h12"/></g>
+%s</svg>''' % (aria(("Cutaway of the tinaco: float valve inlet, overflow, new outlet above the floor, drain at the old hole", "")), pins([(60, 58, 'a'), (300, 54, 'b'), (309, 160, 'c'), (212, 204, 'd'), (40, 224, 'e')])),
+    key=[('a', ("Inlet at the top, through the float valve.", "Entrada por arriba, por la boya.")),
+         ('b', ("Overflow, level with the float valve, pointing away from the base.", "Rebose, a la altura de la boya, apuntando lejos de la base.")),
+         ('c', ("New outlet with the tank valve and a union, resting on a block.", "Salida nueva con la llave del tinaco y una unión universal, apoyada en un block.")),
+         ('d', ("4 in (10 cm) from the floor to the outlet. The mud stays below it.", "4 pulgadas (10 cm) del fondo a la salida. El lodo se queda por debajo.")),
+         ('e', ("The old hole, now the drain, closed with a threaded plug.", "El hoyo viejo, ahora el desagüe, cerrado con un tapón de rosca."))])
+
+F['fitting'] = fig('''<svg viewBox="0 0 360 100" %s>
+<rect class="pv" x="40" y="22" width="14" height="50" rx="3"/><rect class="pv" x="54" y="32" width="70" height="30"/><path class="kt" d="M64 32V62M72 32V62M80 32V62M88 32V62M96 32V62M104 32V62M112 32V62"/>
+<rect x="150" y="22" width="9" height="50" rx="4" fill="#10242b"/>
+<rect class="tk" x="196" y="6" width="12" height="84"/><rect x="196" y="34" width="12" height="26" fill="#eaf4fa"/>
+<path class="pv" d="M250 22h34l10 25-10 25h-34l-10-25z"/><circle class="kt" cx="267" cy="47" r="12"/>
+%s</svg>''' % (aria(("Tank fitting parts in order: body with flange, gasket, tank wall, nut", "")), pins([(47, 88, 'a'), (154, 88, 'b'), (230, 88, 'c'), (300, 88, 'd')])),
+    cap=("How a tank fitting seals, from inside to outside: body with its flange (a), rubber gasket (b), tank wall (c), nut (d). The gasket does the sealing. Hand tight plus a quarter turn, with no glue and no silicone.",
+         "Cómo sella un adaptador de tanque, de adentro hacia afuera: cuerpo con su pestaña (a), junta de goma (b), pared del tinaco (c) y tuerca (d). La que sella es la goma. A mano y un cuarto de vuelta más, sin pegamento y sin silicón."))
+
+F['schem'] = '''<figure class="fig" id="schem" data-mode="direct">
+<div class="mode"><button type="button" data-m="direct" aria-pressed="true">%s</button><button type="button" data-m="tank" aria-pressed="false">%s</button></div>
+<svg viewBox="0 0 360 420" %s>
+<path class="seg" d="M180 14V62"/>
+<path class="seg" d="M180 62H78V92M78 124V150"/>
+<path class="seg byp" d="M180 62H292V176M292 208V306H180"/>
+<path class="seg tout" d="M78 262V276M78 308V306H180"/>
+<path class="seg" d="M180 306V332M180 372V396"/>
+<rect class="tk" x="34" y="150" width="88" height="112" rx="10"/><rect x="42" y="176" width="72" height="78" rx="4" class="wa"/>%s
+<path id="v1" class="vo" d="M64 94h28l-28 28h28z"/><path id="v2" class="vo" d="M278 178h28l-28 28h28z"/><path id="v3" class="vo" d="M64 278h28l-28 28h28z"/>
+<text class="lb" x="100" y="113">V1</text><text class="lb" x="252" y="197">V2</text><text class="lb" x="100" y="297">V3</text>
+<circle class="ag" cx="180" cy="62" r="11"/><circle class="ag" cx="180" cy="306" r="11"/>
+<text class="lb" x="180" y="67" text-anchor="middle" style="fill:#fff">A</text><text class="lb" x="180" y="311" text-anchor="middle" style="fill:#fff">B</text>
+<rect class="pv" x="104" y="332" width="152" height="40" rx="5"/>%s%s%s
+</svg>
+<p class="modetxt"><span class="m-direct">%s</span><span class="m-tank">%s</span></p>
+</figure>''' % (T(("Direct from the hill", "Directo de la loma")), T(("From the tinaco", "Desde el tinaco")),
+    aria(("Piping diagram: tee A, valve V2 and tee B in line, with the tinaco on a side loop through V1 and V3", "")),
+    tx(78, 170, "Tinaco", 'middle', style='fill:#fff'),
+    tx(180, 358, ("Pre-filter and filters", "Prefiltro y filtros"), 'middle'),
+    tx(192, 26, ("from the hill", "de la loma")), tx(192, 408, ("to the house", "a la casa")),
+    T(("V2 open, V3 closed, V1 open. The house gets the full pressure of the hill. The tinaco still fills through V1 and stands ready.", "V2 abierta, V3 cerrada, V1 abierta. La casa recibe toda la presión de la loma. El tinaco se sigue llenando por la V1 y queda listo.")),
+    T(("V2 closed, V1 and V3 open. The house runs on stored water when the stream is low. Pressure is only about 6 psi.", "V2 cerrada, V1 y V3 abiertas. La casa usa el agua guardada cuando el arroyo está bajito. La presión es de solo unas 6 libras.")))
+
+F['filters'] = fig('''<svg viewBox="0 0 360 120" %s>
+<path class="fl" d="M352 40H14"/>
+<path class="k" style="stroke:#1e6fd9;stroke-width:3" d="M40 16H14M14 16l9-6M14 16l9 6"/>
+<rect class="ye" x="296" y="28" width="30" height="24" rx="3"/>
+<g stroke="#10242b" stroke-width="2.5"><rect x="226" y="30" width="34" height="62" rx="6" fill="#fff"/><rect x="150" y="30" width="34" height="62" rx="6" fill="#1e6fd9"/><rect x="74" y="30" width="34" height="62" rx="6" fill="#1e6fd9"/></g>
+<g class="pn"><circle cx="243" cy="60" r="11"/><text x="243" y="65">1</text><circle cx="167" cy="60" r="11"/><text x="167" y="65">2</text><circle cx="91" cy="60" r="11"/><text x="91" y="65">3</text></g>
+%s%s%s%s%s</svg>''' % (aria(("Filter order, right to left: brass pre-filter, sediment, carbon, carbon", "")),
+    tx(311, 20, ("pre-filter", "prefiltro"), 'middle'), tx(243, 110, ("sediment", "sedimento"), 'middle'), tx(167, 110, ("carbon", "carbón"), 'middle'), tx(91, 110, ("carbon", "carbón"), 'middle'), tx(44, 21, ("to the house", "a la casa"))),
+    cap=("Water runs from right to left. The sediment cartridge goes in housing 1, next to the brass pre-filter.", "El agua corre de derecha a izquierda. El cartucho de sedimento va en el vaso 1, al lado del prefiltro de bronce."))
+
+GAUGE_SVG = '''<path class="po" d="M10 150H350"/><path class="pi" d="M10 150H350"/>
+<rect class="pv" x="146" y="137" width="68" height="26" rx="3"/><rect class="pv" x="166" y="118" width="28" height="22"/>
+<rect class="pv" x="160" y="92" width="40" height="28" rx="2"/><path class="kt" d="M160 100H200M160 106H200M160 112H200"/>
+<rect class="ro" x="166" y="74" width="28" height="18"/>
+<rect class="ye" x="175" y="60" width="10" height="14"/>
+<circle cx="180" cy="34" r="27" fill="#fff" stroke="#10242b" stroke-width="3"/><path class="kt" d="M180 34L196 22"/><circle cx="180" cy="34" r="3" fill="#10242b"/>
+<path class="k" style="stroke:#1e6fd9;stroke-width:3" d="M300 180H340M340 180l-9-6M340 180l-9 6"/>'''
+F['gauge'] = fig('<svg viewBox="0 0 360 190" %s>%s%s%s%s</svg>' % (aria(("Gauge mounted in the line: tee, female adapter, bushing, gauge", "")), GAUGE_SVG,
+    pins([(122, 150, 'a'), (232, 106, 'b'), (232, 80, 'c'), (232, 34, 'd')]),
+    '<path class="kt" d="M200 106H221M194 82H221M207 34H221"/>', tx(292, 185, ("to the filters", "a los filtros"), 'end')),
+    key=[('a', ("One more 1 in tee, glued into the line just before the pre-filter.", "Una tee más de 1 pulgada, pegada en la línea justo antes del prefiltro.")),
+         ('b', ("Female threaded adapter, 1 in, glued onto the side opening of the tee.", "Adaptador hembra con rosca, de 1 pulgada, pegado en la boca del lado de la tee.")),
+         ('c', ("Reducing bushing, 1 in down to 1/4 in, often in two pieces. Teflón.", "Bushing reductor, de 1 pulgada a 1/4, muchas veces en dos piezas. Con teflón.")),
+         ('d', ("The gauge, 1/4 in thread. Teflón.", "El manómetro, con rosca de 1/4. Con teflón."))])
+
+# ---------------------------------------------------------------- page pieces
+LBL = dict(why=("Why", "Por qué"), ok=("Right when", "Está bien si"), warn=("Careful", "Ojo"), done=("Done", "Hecho"))
+
+def chips(cs):
+    return '<p class="chips">' + ''.join('<span class="chip %s">%s</span>' % (c or 'ok', T(t)) for t, c in cs) + '</p>'
+
+def photo(src, cap, sub, cls='ph1'):
+    return '<figure class="fig %s"><button type="button" class="zoom" data-full="%s" %s %s><img src="%s" alt="%s"></button><figcaption><b>%s</b> %s</figcaption></figure>' % (
+        cls, src, A(cap).replace('data-en', 'data-cap-en').replace('data-es', 'data-cap-es'), A(sub).replace('data-en', 'data-sub-en').replace('data-es', 'data-sub-es'), src, html.escape(cap[0], True), T(cap), T(sub))
+
+def partcard(code, qty, flag):
+    en, es, say = PARTS[code]
+    q = T(qty) if not isinstance(qty, str) else qty
+    fl = '<span class="chip %s">%s</span>' % ('bad' if flag in (MISSING, NEXTTRIP) else 'p3', T(flag)) if flag else ''
+    return ('<li class="pt"><button type="button" class="zoom" data-full="parts_lg/%s.jpg" data-cap-en="%s" data-cap-es="%s" data-sub-en="%s" data-sub-es="%s"><img src="parts/%s.jpg" width="240" height="240" alt="%s"></button>'
+            '<span class="nm">%s</span><span class="qt">%s</span>%s</li>') % (
+        code, html.escape(say, True), html.escape(say, True), html.escape(en, True), html.escape(es, True), code, html.escape(en, True), T((en, es)), q, fl)
+
+def gate(job):
+    rows = ''.join('<li><label><input type="checkbox" data-k="%s-g%d"><span>%s</span></label></li>' % (job['id'], i + 1, T(g)) for i, g in enumerate(job['gate']))
+    return '<div class="box gate"><h3>%s</h3><ul class="chk">%s</ul></div>' % (T(("Before starting", "Antes de empezar")), rows)
+
+def card_table():
+    rows = ''.join('<tr><td>%s</td><td><b>%s</b><br>%s</td></tr>' % (T(a), T(b), T(c)) for a, b, c in CARD)
+    return '<table class="cardt"><tr><th>%s</th><th>%s</th></tr>%s</table><p class="never">%s</p>' % (T(("When", "Cuándo")), T(("Valves", "Llaves")), rows, T(CARD_NEVER))
+
+def routines_table():
+    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (T(a), T(b)) for a, b in ROUTINES)
+    return '<table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("When", "Cuándo")), T(("What gets done", "Qué se hace")), rows)
+
+def step(job, i, s):
+    k = '%s-s%d' % (job['id'], i)
+    o = ['<li class="stp" id="%s"><div class="sh"><span class="pin">%d</span><h4>%s</h4><label class="tick"><input type="checkbox" data-k="%s" data-step="%s"><span>%s</span></label></div>' % (k, i, T(s['t']), k, job['id'], T(LBL['done']))]
+    o.append('<p class="how">%s</p>' % T(s['how']))
+    if s.get('fig'): o.append(F[s['fig']])
+    if s.get('card'): o.append(card_table())
+    if s.get('routines'): o.append(routines_table())
+    rows = []
+    for key in ('why', 'ok', 'warn'):
+        if s.get(key): rows.append('<dt class="%s">%s</dt><dd>%s</dd>' % (key, T(LBL[key]), T(s[key])))
+    if rows: o.append('<dl class="wy">%s</dl>' % ''.join(rows))
+    o.append('</li>')
+    return ''.join(o)
+
+ORDER = ['start'] + [j['id'] for j in JOBS]
+NAMES = {'start': ("Start", "Inicio")}
+NAMES.update({j['id']: j['tab'] for j in JOBS})
+
+def pager(pid):
+    i = ORDER.index(pid); o = ['<nav class="pager">']
+    if i > 0: o.append('<a class="pv2" href="#%s">&larr; %s</a>' % (ORDER[i - 1], T(NAMES[ORDER[i - 1]])))
+    else: o.append('<span></span>')
+    if i < len(ORDER) - 1: o.append('<a class="nx" href="#%s">%s &rarr;</a>' % (ORDER[i + 1], T(NAMES[ORDER[i + 1]])))
+    else: o.append('<a class="nx" href="%s">%s &rarr;</a>' % (MAIN + '#plan', T(("The plan: phase 2", "El plan: fase 2"))))
+    o.append('</nav>'); return ''.join(o)
+
+def job_section(job):
+    o = ['<section class="pg" id="%s">' % job['id']]
+    o.append('<h2><span class="pin big">%d</span>%s</h2>' % (job['n'], T((job['title'][0].split(': ', 1)[1], job['title'][1].split(': ', 1)[1]))))
+    o.append(chips(job['chips']))
+    o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("Why this job.", "Por qué este trabajo.")), T(job['why'])))
+    if job['photos']:
+        o.append('<div class="phs n%d">%s</div>' % (len(job['photos']), ''.join(photo(*p) for p in job['photos'])))
+    o.append(gate(job))
+    o.append('<h3>%s</h3><ul class="parts">%s</ul><p class="cap">%s %s</p>' % (T(("Parts for this job", "Piezas para este trabajo")), ''.join(partcard(*p) for p in job['parts']), T(job['tools']), T(("Any photo enlarges with a tap.", "Cualquier foto se agranda al tocarla."))))
+    if job.get('rule'): o.append('<div class="box alert"><p><b>%s</b></p></div>' % T(job['rule']))
+    for f in job['figs']: o.append(F[f])
+    o.append('<h3>%s</h3><ol class="steps">%s</ol>' % (T(("The steps", "Los pasos")), ''.join(step(job, i + 1, s) for i, s in enumerate(job['steps']))))
+    if job.get('note'): o.append('<div class="box"><h3>%s</h3><p>%s</p></div>' % (T(job['note'][0]), T(job['note'][1])))
+    o.append('<div class="box donebox"><h3>%s</h3><p>%s</p></div>' % (T(("The job is done when", "El trabajo está terminado cuando")), T(job['done'])))
+    if job['wrong']:
+        o.append('<h3>%s</h3><table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("If something goes wrong", "Si algo sale mal")), T(("What shows up", "Lo que aparece")), T(("What gets done", "Qué se hace")),
+            ''.join('<tr><td>%s</td><td>%s</td></tr>' % (T(a), T(b)) for a, b in job['wrong'])))
+    if job['id'] == 'test':
+        o.append(RECORD); o.append(NOTDRINK)
+    o.append(pager(job['id'])); o.append('</section>')
+    return ''.join(o)
+
+REC_FIELDS = [('date', ("Date phase 1 was finished", "Fecha en que se terminó la fase 1"), 'date'),
+              ('b1', ("Bucket size and seconds, one tap", "Tamaño de la cubeta y segundos, con una pluma"), 'text'),
+              ('b2', ("Seconds with a second tap open", "Segundos con una segunda pluma abierta"), 'text'),
+              ('p0', ("Gauge, all taps closed (psi)", "Manómetro, plumas cerradas (libras)"), 'text'),
+              ('p2', ("Gauge, two taps open (psi)", "Manómetro, dos plumas abiertas (libras)"), 'text'),
+              ('nt', ("Notes", "Notas"), 'text')]
+RECORD = '<h3 id="record">%s</h3><div class="box rec">%s<p class="cap">%s</p></div>' % (T(("The record", "El registro")),
+    ''.join('<label for="rec-%s">%s</label><input id="rec-%s" type="%s" autocomplete="off">' % (k, T(l), k, t) for k, l, t in REC_FIELDS),
+    T(("These numbers stay on this phone. A screenshot of this box passes them on.", "Estos números se quedan en este celular. Una captura de pantalla de este cuadro sirve para pasarlos.")))
+NOTDRINK = '<div class="box alert"><p><b>%s</b> %s</p></div>' % (T(("Still not drinking water.", "Todavía no es agua de beber.")),
+    T(("Nothing in phase 1 makes the water safe to drink. Cattle graze above the intake, and carbon filters do not kill germs. The house keeps drinking bottled or boiled water until phase 3.", "Nada de la fase 1 deja el agua buena para beber. Arriba de la toma pastan vacas, y los filtros de carbón no matan microbios. La casa sigue bebiendo agua de botellón o hervida hasta la fase 3.")))
+
+JOBDESC = {
+ 'leak': (("Stops the water lost on the hill. The biggest gain for the least money.", "Para el agua que se pierde en la loma. Lo que más rinde por menos dinero."), (("water off", "sin agua"), 'bad')),
+ 'intake': (("Keeps leaves and sand out of the line, and keeps collecting when the stream is low.", "No deja entrar hojas ni arena a la línea, y sigue recogiendo agua cuando el arroyo está bajito."), (("same outage", "mismo corte"), 'bad')),
+ 'tinaco': (("Puts stored water back. The tank is offline today, so nobody loses water while it is repaired.", "Devuelve el agua guardada. El tinaco hoy está fuera de servicio, así que nadie se queda sin agua mientras se arregla."), (("no outage", "sin corte"), 'ok')),
+ 'valves': (("Connects the tank beside the line, with three valves that choose where the house draws from.", "Conecta el tinaco al lado de la línea, con tres llaves que deciden de dónde coge agua la casa."), (("water off", "sin agua"), 'bad')),
+ 'test': (("Proves it works, writes the numbers down, and shows everyone the two valve positions.", "Comprueba que funciona, apunta los números y le enseña a todos las dos posiciones de las llaves."), (("water on", "con agua"), 'ok')),
+}
+
+def start_section():
+    o = ['<section class="pg" id="start">']
+    o.append('<h2>%s</h2><p>%s</p>' % (T(("Five jobs, in this order", "Cinco trabajos, en este orden")), T(("Each job ends with a check. The next job starts only when that check passes, because each one stands on the one before it.", "Cada trabajo termina con una revisión. El siguiente empieza solo cuando esa revisión pasa, porque cada uno se apoya en el anterior."))))
+    o.append(F['map'])
+    cards = []
+    for j in JOBS:
+        d, (ct, cc) = JOBDESC[j['id']]
+        cards.append('<li><a class="jc" href="#%s"><span class="pin big">%d</span><span class="jt"><b>%s</b><span class="chip %s">%s</span><span class="jd">%s</span><span class="prog" data-prog="%s"></span></span></a></li>' % (
+            j['id'], j['n'], T((j['title'][0].split(': ', 1)[1], j['title'][1].split(': ', 1)[1])), cc, T(ct), T(d), j['id']))
+    o.append('<ol class="jobs">%s</ol>' % ''.join(cards))
+
+    o.append('<h3>%s</h3><p>%s</p>' % (T(("The water goes off twice", "El agua se va dos veces")), T(("The house has no stored water yet, so every hour with the line open is an hour without water. The work is grouped so that this happens only twice.", "La casa todavía no tiene agua guardada, así que cada hora con la línea abierta es una hora sin agua. El trabajo está agrupado para que eso pase solo dos veces."))))
+    tl = [
+     ('bad', ("First outage, overnight", "Primer corte, de un día para otro"), ("Jobs 1 and 2 share it. The intake comes out of the pool, the leak is glued, and the intake is rebuilt while the glue rests. The water returns the next morning.", "Lo comparten los Trabajos 1 y 2. La toma se saca del charco, se pega el bote de agua y la toma se rehace mientras el pegamento descansa. El agua vuelve a la mañana siguiente.")),
+     ('ok', ("No outage", "Sin corte"), ("Job 3. The tinaco is not connected, so it gets repaired at any pace.", "Trabajo 3. El tinaco no está conectado, así que se arregla sin apuro.")),
+     ('bad', ("Second outage, half a day or overnight", "Segundo corte, medio día o una noche"), ("Job 4. Everything that can be glued ahead is glued ahead with the water on. The water goes off only to join the new pipework to the line.", "Trabajo 4. Todo lo que se pueda pegar antes se pega antes, con agua en la casa. El agua se corta solo para empatar la tubería nueva con la línea.")),
+     ('ok', ("After that", "Después de eso"), ("Job 5, with the water on. And from then on, closing two valves at the tinaco shuts off the house, with no climb to the stream.", "Trabajo 5, con agua. Y de ahí en adelante, cerrando dos llaves en el tinaco se le corta el agua a la casa, sin subir al arroyo.")),
+    ]
+    o.append('<ol class="tl">%s</ol>' % ''.join('<li class="%s"><b>%s</b><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in tl))
+
+    pre = [
+     ("Everyone at the house knows when the water goes off and about when it returns.", "Todos en la casa saben cuándo se va el agua y más o menos cuándo vuelve."),
+     ("Buckets and containers are full for flushing and washing. Drinking water stays bottled, as now.", "Las cubetas y los envases están llenos para los baños y para lavar. El agua de beber sigue siendo de botellón, como ahora."),
+     ("The sprinklers and the yard hose are shut.", "Los regadores y la manguera del patio están cerrados."),
+     ("The parts for the job are laid out and counted against the job's list.", "Las piezas del trabajo están puestas a la vista y contadas contra la lista del trabajo."),
+     ("The weather looks dry.", "El tiempo se ve seco."),
+    ]
+    o.append('<div class="box gate"><h3>%s</h3><ul class="chk">%s</ul></div>' % (T(("The day before each outage", "El día antes de cada corte de agua")),
+        ''.join('<li><label><input type="checkbox" data-k="start-g%d"><span>%s</span></label></li>' % (i + 1, T(g)) for i, g in enumerate(pre))))
+
+    o.append('<h3>%s</h3><table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("Who does what", "Quién hace qué")), T(("Who", "Quién")), T(("Part in the work", "Su parte en el trabajo")), ''.join('<tr><td>%s</td><td>%s</td></tr>' % (T(a), T(b)) for a, b in [
+        (("Project lead", "Quien dirige el proyecto"), ("Checks each job's finish line before the next job starts. Takes the photos and the measurements.", "Revisa la meta de cada trabajo antes de que empiece el siguiente. Toma las fotos y las medidas.")),
+        (("Groundskeeper", "El encargado"), ("Does the building, and says so when a check does not pass.", "Hace el trabajo, y avisa cuando una revisión no pasa.")),
+        (("Everyone at the house", "Todos en la casa"), ("Is told before each outage. Learns the two valve positions in Job 5.", "Reciben el aviso antes de cada corte. Aprenden las dos posiciones de las llaves en el Trabajo 5.")),
+    ])))
+
+    rules = [
+     (("Dry fit first.", "Primero en seco."), ("Every piece is put together without glue before the can is opened. Glue cannot be undone.", "Todo se arma sin pegamento antes de abrir la lata. Lo pegado no se despega.")),
+     (("Glued joints.", "Uniones pegadas."), ("Clean and dry. Cement on the pipe and inside the fitting. Pushed all the way in with a quarter turn, held for 30 seconds, then left alone for 2 hours before any water. Overnight is better.", "Limpias y secas. Pegamento en el tubo y dentro de la pieza. Se empuja hasta el fondo con un cuarto de vuelta, se aguanta 30 segundos y se deja quieta 2 horas antes de darle agua. De un día para otro es mejor.")),
+     (("Threaded joints.", "Uniones de rosca."), ("6 to 8 turns of teflón, wound the same way the piece screws in. Hand tight, then one more turn at most. Plastic threads crack when forced.", "De 6 a 8 vueltas de teflón, para el mismo lado que enrosca la pieza. A mano, y una vuelta más como mucho. Las roscas plásticas se rajan si se fuerzan.")),
+     (("Tank fittings.", "Adaptadores de tanque."), ("The rubber gasket does the sealing. Hand tight plus a quarter turn. No glue and no silicone.", "La que sella es la goma. A mano y un cuarto de vuelta más. Ni pegamento ni silicón.")),
+     (("Water back on slowly.", "El agua vuelve despacio."), ("One tap at the house stays open so the air can leave. Then every tap is closed, and each new joint gets a look and a dry finger.", "Una pluma de la casa se deja abierta para que salga el aire. Después se cierran todas, y cada unión nueva se mira y se toca con el dedo seco.")),
+     (("A photo before and after.", "Una foto antes y otra después."), ("It is the record of what was built and where.", "Es el registro de lo que se hizo y dónde.")),
+    ]
+    o.append('<h3>%s</h3><ol class="rules">%s</ol>' % (T(("Six rules for every job", "Seis reglas para todos los trabajos")), ''.join('<li><b>%s</b> %s</li>' % (T(a), T(b)) for a, b in rules)))
+    o.append(F['joint'])
+
+    miss = [
+     (("5 gallon bucket with lid", "Cubeta de 5 galones con tapa"), MISSING, ("Job 2, steps 1, 4, 6 and 7. The rest of Job 2 goes ahead without it.", "Trabajo 2, pasos 1, 4, 6 y 7. Lo demás del Trabajo 2 se hace sin ella.")),
+     (("Pressure gauge and its three mounting pieces", "Manómetro y sus tres piezas de montaje"), NEXTTRIP, ("Only the pressure readings in Job 5. Nothing else waits for it.", "Solo las lecturas de presión del Trabajo 5. Nada más depende de eso.")),
+     (("Polyurethane sealant", "Sellador de poliuretano"), ("replaced: clear silicone bought", "cambiado: se compró silicón transparente"), ("Nothing. It is needed only if the tinaco gets a bolted patch.", "Nada. Solo hace falta si el tinaco lleva parche con tornillos.")),
+    ]
+    o.append('<h3>%s</h3><p>%s</p><table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("Parts: what is still missing", "Piezas: lo que todavía falta")),
+        T(("The parts from the buy list are in hand, with three exceptions. Each job lists its own parts, to be counted before the job starts.", "Las piezas de la lista de compras ya están, con tres excepciones. Cada trabajo trae su propia lista, para contarlas antes de empezar.")),
+        T(("Item", "Pieza")), T(("What it holds up", "Qué detiene")),
+        ''.join('<tr><td>%s<br><span class="chip %s">%s</span></td><td>%s</td></tr>' % (T(a), 'bad' if b in (MISSING, NEXTTRIP) else 'p3', T(b), T(c)) for a, b, c in miss)))
+
+    hurt = [
+     ("PVC cement gives off fumes and catches fire. It is used in the open air, away from any flame, with the lid back on between joints.", "El pegamento de PVC suelta gases y coge fuego. Se usa al aire libre, lejos de cualquier candela, y la lata se tapa entre una unión y otra."),
+     ("Wet cement burns skin. Gloves on, hands washed after.", "El cemento mojado quema la piel. Se trabaja con guantes y se lavan las manos al terminar."),
+     ("Stream rocks are slick. Two people go to the intake.", "Las piedras del arroyo resbalan. A la toma van dos personas."),
+     ("Bleach is mixed with water only.", "El cloro se liga solo con agua."),
+     ("Nobody climbs inside the tinaco. It is laid on its side and the low fittings are reached through the opening.", "Nadie se mete dentro del tinaco. Se acuesta de lado y las piezas de abajo se alcanzan por la boca."),
+    ]
+    o.append('<div class="box alert"><h3>%s</h3><ul>%s</ul></div>' % (T(("What can hurt someone", "Lo que puede hacer daño")), ''.join('<li>%s</li>' % T(h) for h in hurt)))
+    o.append('<p class="cap">%s</p>' % T(("Signal is weak up the hill. Opening every tab of this page once at the house keeps the photos on the phone for the stream.", "Arriba en la loma hay poca señal. Si se abre cada pestaña de esta página una vez en la casa, las fotos se quedan guardadas en el celular para el arroyo.")))
+    o.append(pager('start')); o.append('</section>')
+    return ''.join(o)
+
+CSS = r''':root{--cal:#f4f7f3;--paper:#ffffff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--tierra:#d6bf9b;--roca:#a9b3b0;--dry:#9aa7ad;--rule:#c9d3d1;--mut:#44565d;color-scheme:light}
+/* same field-guide language as the plan page: heavy ink lines, one yellow, one orange for trouble; a column for one hand on a phone */
+*{box-sizing:border-box}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;padding-bottom:88px}
+html[data-l=en] .l-es,html[data-l=es] .l-en{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4,.tab,.pin,.chip,.mode button,.lang button,.pager a,.back,dt,.tick{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:2.3rem;line-height:.98;margin:0;color:var(--agua);font-weight:700;text-wrap:balance}
+h2{font-size:2.1rem;line-height:1;margin:22px 0 8px;color:var(--agua);font-weight:700;display:flex;gap:10px;align-items:center;text-wrap:balance}
+h3{font-size:1.45rem;line-height:1.05;margin:28px 0 8px;font-weight:700}
+h4{font-size:1.3rem;line-height:1.1;margin:0;font-weight:700}
+p{margin:8px 0}a{color:var(--tubo)}
+img{max-width:100%;height:auto;display:block;border-radius:3px}
+svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:var(--paper);border-bottom:3px solid var(--agua);padding:16px 0 14px}
+.lede{color:var(--mut);margin:8px 0 0}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.back{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--agua);border-bottom:2px solid var(--casa)}
+.lang{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{font-weight:700;font-size:1.1rem;line-height:1;padding:7px 16px 8px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--agua);color:#fff}
+:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+.pin{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--casa);border:2px solid var(--ink);font-weight:700;font-size:1.05rem;line-height:1;color:var(--ink)}
+.pin.big{width:40px;height:40px;font-size:1.5rem}
+.chip{display:inline-block;font-size:.95rem;font-weight:600;line-height:1.25;padding:1px 9px;border-radius:4px;border:2px solid var(--ink);background:#fff}
+.chip.bad{background:var(--truper);border-color:var(--truper);color:#fff}
+.chip.p3{border-style:dashed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:12px 14px;margin:14px 0}
+.box h3{margin:0 0 6px}.box>p:last-child,.box>ul:last-child{margin-bottom:0}
+.box.alert{border-color:var(--truper);border-left-width:10px}
+.box.alert b:first-child,.box.alert h3{color:var(--truper)}
+.box.donebox{border-color:var(--agua);border-left-width:10px}.box.donebox h3{color:var(--agua)}
+.fig{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:10px;margin:12px 0}
+figcaption,.cap{font-size:.93rem;color:var(--mut);margin-top:6px}
+.keys{list-style:none;padding:0;margin:8px 0 0}
+.keys li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--rule);align-items:start;margin:0}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:2px solid var(--ink)}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--rule);vertical-align:top}
+tr:first-child th{border-top:0;background:var(--agua);color:#fff;font-weight:700}
+/* drawing language */
+.k{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.kt{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round}
+.pv{fill:#fff;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.wa{fill:var(--wat)}.so{fill:var(--tierra)}.ro{fill:var(--roca);stroke:var(--ink);stroke-width:2}.ye{fill:var(--casa);stroke:var(--ink);stroke-width:2.5}.or{fill:var(--truper)}.tk{fill:#2b3438}.ag{fill:var(--agua)}
+.fl{stroke:var(--tubo);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dr{stroke:var(--dry);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.po{stroke:var(--ink);stroke-width:11;fill:none;stroke-linecap:butt}.pi{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:butt}
+.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 14px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.lb{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.seg{stroke:var(--tubo);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+[data-mode=direct] .tout,[data-mode=tank] .byp{stroke:var(--dry)}
+.vo{fill:var(--tubo);stroke:var(--ink);stroke-width:2}
+[data-mode=direct] #v3,[data-mode=tank] #v2{fill:var(--truper)}
+[data-mode=direct] .m-tank,[data-mode=tank] .m-direct{display:none}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.mode button{font-size:1.2rem;font-weight:700;padding:10px 6px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--agua);color:#fff}
+.modetxt{margin:8px 2px 2px;min-height:4.6em}
+/* photos */
+.zoom{all:unset;display:block;width:100%;cursor:zoom-in;position:relative;border-radius:4px;line-height:0;box-sizing:border-box}
+.zoom img{width:100%;border:1px solid var(--rule)}
+.zoom::after{content:"";position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='5.5'/%3E%3Cpath d='M15 15l5 5M8 10.5h5M10.5 8v5'/%3E%3C/svg%3E") center/16px no-repeat}
+.phs{display:grid;gap:10px;grid-template-columns:1fr}.phs.n2{grid-template-columns:1fr 1fr}.phs .fig{margin:0}
+.ph1 .zoom img{width:100%;height:240px;object-fit:cover}
+.whyj{font-size:1.05rem}
+/* start page */
+.jobs{list-style:none;padding:0;margin:12px 0}.jobs li{margin:0 0 8px}
+.jc{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.jt b{font:700 1.4rem/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin-right:8px;color:var(--agua)}
+.jd{display:block;margin-top:3px}.prog{display:block;font-size:.93rem;color:var(--mut);margin-top:2px}
+.tl{list-style:none;padding:0;margin:10px 0;border-left:6px solid var(--agua)}
+.tl li{margin:0;padding:8px 0 8px 14px;border-top:1px solid var(--rule)}.tl li:first-child{border-top:0}
+.tl b{display:block;font:700 1.25rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.tl li.bad b{color:var(--truper)}.tl li.ok b{color:var(--agua)}
+.rules{padding-left:26px}.rules li{margin:8px 0}.rules b{color:var(--agua)}
+/* gate */
+.chk{list-style:none;padding:0;margin:0}
+.chk li{margin:0;border-top:1px solid var(--rule)}.chk li:first-child{border-top:0}
+.chk label{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:9px 0;cursor:pointer}
+input[type=checkbox]{appearance:none;flex:none;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:5px;background:#fff;margin:0;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--agua)}
+input[type=checkbox]:checked::after{content:"";width:8px;height:16px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-2px)}
+/* parts */
+.parts{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px}
+.pt{margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.pt .zoom{width:100%}.pt img{aspect-ratio:1;object-fit:contain;background:#fff}
+.pt .nm{font-size:.9rem;line-height:1.2;font-weight:700}.pt .qt{font-size:.88rem;color:var(--mut);line-height:1.2}.pt .chip{font-size:.8rem;padding:0 6px}
+/* steps */
+.steps{list-style:none;padding:0;margin:10px 0}
+.stp{background:var(--paper);border:2px solid var(--ink);border-radius:6px;margin:0 0 12px;padding:0 12px 4px;scroll-margin-top:10px}
+.sh{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;margin:0 -12px;padding:9px 12px;border-bottom:2px solid var(--ink);background:#eef3f1;border-radius:4px 4px 0 0}
+.tick{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem;color:var(--mut);cursor:pointer}
+.stp.done .sh{background:var(--agua);color:#fff}.stp.done .tick{color:#fff}.stp.done input[type=checkbox]{border-color:#fff}
+.how{margin:10px 0}
+.stp .fig{border-width:1px;border-color:var(--rule);padding:8px}
+.wy{margin:8px 0;display:grid;grid-template-columns:84px 1fr}
+.wy dt,.wy dd{margin:0;padding:8px 0;border-top:1px solid var(--rule)}
+.wy dt{font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--mut);padding-right:8px}
+.wy dt.ok{color:var(--agua)}.wy dt.warn{color:var(--truper)}
+.wy dt.ok+dd{font-weight:700}
+.cardt td:first-child{width:38%}.never{font-weight:700;color:var(--truper)}
+.rec label{display:block;font-weight:700;margin-top:10px}.rec label:first-child{margin-top:0}
+.rec input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);margin-top:3px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 8px}
+.pager a{display:block;text-align:center;font-weight:700;font-size:1.25rem;padding:11px 8px;border:2px solid var(--ink);border-radius:5px;text-decoration:none;color:var(--ink);background:#fff}
+.pager a.nx{background:var(--casa)}
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(6,1fr) 46px}
+.tab{color:#fff;text-decoration:none;text-align:center;font-size:1rem;font-weight:600;line-height:1.1;padding:7px 1px 9px;border-left:1px solid rgba(255,255,255,.25);display:grid;gap:2px;justify-items:center;white-space:nowrap;overflow:hidden}
+.tab:first-child{border-left:0}
+.tab i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);font-size:.95rem;line-height:1}
+.tab[aria-current=page]{background:var(--casa);color:var(--ink)}.tab[aria-current=page] i{border-color:var(--ink)}
+.tab.lg{border:0;border-left:1px solid rgba(255,255,255,.25);background:var(--ink);cursor:pointer;padding:6px 0 8px;font-size:.95rem;align-content:center}
+.tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
+html[data-l=en] .tab.lg span[data-l=en],html[data-l=es] .tab.lg span[data-l=es]{background:var(--casa);color:var(--ink)}
+dialog{border:0;padding:0;background:#fff;border-radius:8px;max-width:min(94vw,860px);width:94vw;max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgba(16,36,43,.86)}
+dialog img{width:100%;max-height:72vh;object-fit:contain;border-radius:0;background:#fff}
+dialog .cap2{padding:10px 14px 14px}dialog .cap2 b{display:block;font:700 1.7rem/1.05 "Barlow Condensed",sans-serif}
+dialog .x{position:sticky;top:0;float:right;margin:8px;z-index:2;font:700 1.1rem "Barlow Condensed",sans-serif;padding:8px 14px;border:2px solid var(--ink);border-radius:5px;background:var(--casa);cursor:pointer}
+@media (max-width:380px){.phs.n2{grid-template-columns:1fr}.tab{font-size:.88rem}.wy{grid-template-columns:72px 1fr}}
+'''
+
+JS = r'''
+const PAGES=%s,TITLE=%s;
+const $$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+let lang='en';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('wsg_lang')||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
+function setLang(l,save){lang=l==='es'?'es':'en';root.dataset.l=lang;root.lang=lang==='es'?'es-DO':'en';document.title=TITLE[lang];
+ if(save)try{localStorage.setItem('wsg_lang',lang)}catch(e){}
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));prog()}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+document.querySelector('.lg').addEventListener('click',()=>setLang(lang==='es'?'en':'es',true));
+/* one job on screen at a time; the address keeps the place */
+function show(scroll){const h=(location.hash||'').slice(1);let pg=PAGES.indexOf(h)>=0?h:'';
+ if(!pg){const el=h&&document.getElementById(h),sec=el&&el.closest('.pg');pg=sec?sec.id:'start'}
+ PAGES.forEach(p=>{document.getElementById(p).hidden=p!==pg});
+ $$('a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(scroll&&(h===pg||!h))window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>show(true));
+/* ticks stay on this phone */
+let st={};try{st=JSON.parse(localStorage.getItem('wsgw')||'{}')}catch(e){}
+function prog(){$$('[data-prog]').forEach(e=>{const b=$$('input[data-step="'+e.dataset.prog+'"]'),n=b.filter(x=>x.checked).length;
+ e.textContent=n?(lang==='es'?n+' de '+b.length+' pasos hechos':n+' of '+b.length+' steps done'):(lang==='es'?b.length+' pasos':b.length+' steps')})}
+$$('input[data-k]').forEach(c=>{c.checked=!!st[c.dataset.k];const li=c.closest('.stp');if(li)li.classList.toggle('done',c.checked);
+ c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;if(li)li.classList.toggle('done',c.checked);try{localStorage.setItem('wsgw',JSON.stringify(st))}catch(e){}prog()})});
+let rec={};try{rec=JSON.parse(localStorage.getItem('wsgw_rec')||'{}')}catch(e){}
+$$('.rec input').forEach(i=>{if(rec[i.id])i.value=rec[i.id];i.addEventListener('input',()=>{rec[i.id]=i.value;try{localStorage.setItem('wsgw_rec',JSON.stringify(rec))}catch(e){}})});
+const sch=document.getElementById('schem');
+sch.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{sch.dataset.mode=b.dataset.m;sch.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const dlg=document.getElementById('lb'),dimg=dlg.querySelector('img'),dcap=dlg.querySelector('b'),dsub=dlg.querySelector('.s');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){const c=z.getAttribute('data-cap-'+lang)||'',s=z.getAttribute('data-sub-'+lang)||'';dimg.src=z.dataset.full;dimg.alt=c;dcap.textContent=c;dsub.textContent=s;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+setLang(lang,false);show(false);
+'''
+
+def build():
+    import json
+    tabs = ''.join('<a class="tab" href="#%s"><i>%s</i><span>%s</span></a>' % (p, '&#9776;' if p == 'start' else ORDER.index(p), T(NAMES[p])) for p in ORDER)
+    body = start_section() + ''.join(job_section(j) for j in JOBS)
+    page = '''<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>%s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+%s</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="toprow"><a class="back" href="%s">&larr; %s</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div></div>
+<h1>%s</h1>
+<p class="lede">%s</p>
+</div></header>
+<main class="wrap">
+%s
+</main>
+<dialog id="lb" aria-label="Enlarged photo"><button type="button" class="x">%s</button><img src="" alt=""><div class="cap2"><b></b><span class="s"></span></div></dialog>
+<nav class="tabs" aria-label="Jobs">%s<button type="button" class="tab lg" aria-label="Español / English"><span data-l="en">EN</span><span data-l="es">ES</span></button></nav>
+<script>%s</script>
+</body>
+</html>
+''' % (TITLE[0], CSS, MAIN, T(BACK), T(H1), T(LEDE), body, T(("Close", "Cerrar")), tabs, JS % (json.dumps(ORDER), json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
+    out = os.path.join(H, '..', 'work.html')
+    open(out, 'w', encoding='utf-8').write(page)
+    print('built work.html', len(page), 'bytes')
+
+    # the gauge-mount drawing as a picture for the buy list (Spanish labels, to show at the counter)
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="900" height="500"><style>%s text{font:700 15px Arial,sans-serif;fill:#10242b}</style><rect width="360" height="200" fill="#fff"/><g transform="translate(-40,6)">%s'
+           '<path class="kt" d="M200 106H232M194 82H232M207 34H232M146 150V176"/><text x="236" y="39">manómetro, rosca 1/4</text><text x="236" y="87">bushing de 1 a 1/4</text><text x="236" y="111">adaptador hembra 1"</text><text x="110" y="191">tee de 1"</text></g></svg>') % (
+        ':root{--ink:#10242b;--casa:#f2b632;--roca:#a9b3b0;--tubo:#1e6fd9}.k{stroke:#10242b;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.kt{stroke:#10242b;stroke-width:1.5;fill:none;stroke-linecap:round}.pv{fill:#fff;stroke:#10242b;stroke-width:2.5}.ro{fill:#a9b3b0;stroke:#10242b;stroke-width:2}.ye{fill:#f2b632;stroke:#10242b;stroke-width:2.5}.po{stroke:#10242b;stroke-width:11;fill:none}.pi{stroke:#fff;stroke-width:6;fill:none}', GAUGE_SVG.replace('<path class="k" style="stroke:#1e6fd9;stroke-width:3" d="M300 180H340M340 180l-9-6M340 180l-9 6"/>', ''))
+    open('/tmp/gmt.svg', 'w', encoding='utf-8').write(svg)
+
+if __name__ == '__main__':
+    build()

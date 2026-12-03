@@ -223,7 +223,7 @@ SRC_REPL = [
 (">table</a>", ">tabla</a>"),
 ("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
  "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
-(") and belong to them. Prepared Dec 2, 2026.", ") y son de ellos. Preparado el 2 de diciembre de 2026."),
+(") and belong to them. Prepared Dec 2, 2026. Updated Dec 3.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 3 de diciembre."),
 ]
 # Buy list: group titles, then per item [technical name, why, quantity override]
 LES = {"g": [
@@ -239,7 +239,7 @@ LES = {"g": [
 "a4": ["Sierra de arco para metal, o una hoja nueva", "Y una hoja de papel de lija: una lija."],
 "a5": ["Unión de compresión, 1 pulgada, de respaldo", "Para un tubo que no se deja secar. Sella con gomas."],
 "a6": ["Unión universal, 1 pulgada, opcional", "Deja abrir la línea más adelante sin cortar."],
-"b1": ["Cubeta plástica de 5 galones con tapa", "Cualquier cubeta plástica limpia. Si ya hay una en la casa, no hace falta."],
+"b1": ["Cubeta plástica de 5 galones con tapa", "Cualquier cubeta plástica limpia. Falta conseguirla: en una tienda de pintura o en un colmado casi siempre hay vacías."],
 "b2": ["Malla plástica fina, como una yarda", "Plástica o de fibra de vidrio. La de metal se pudre en una temporada."],
 "b3": ["Cintillos plásticos negros, una funda", "Los negros aguantan el sol. Sujetan la malla."],
 "b4": ["Tapón de PVC, 3 pulgadas", "Tapa la punta abierta del tubo con hoyos, para que el agua tenga que entrar por los hoyos."],
@@ -255,10 +255,31 @@ LES = {"g": [
 "c8": ["Codos de 90 grados, 1 pulgada", "Dos más de 45 si la ruta dobla suave: codos de 45."],
 "c9": ["Unión universal, 1 pulgada", "Una en el tinaco y otra antes de los filtros."],
 "c10": ["Cinta de teflón", "Cada rosca lleva de 6 a 8 vueltas."],
-"c11": ["Sellador de poliuretano, de respaldo", "Solo para el parche con tornillos, si ningún adaptador tapa la rotura."],
+"c11": ["Sellador de silicona transparente, comprado en lugar del de poliuretano", "Comprado el 3 de dic. Solo para el parche con tornillos, si ningún adaptador tapa la rotura. Sirve de junta debajo de los tornillos, no de pegamento."],
 "d1": ["Tubo de PVC de presión, 1 pulgada", "Aquí no se usa manguera de jardín. Ahoga el agua y después dejaría la bomba sin agua.", "pasos ÷ 7, más 1"],
 "d2": ["Acople liso de PVC, 1 pulgada", "Una unión por cada tubo.", "1 por tubo"],
 "d3": ["Adaptador para la entrada del prefiltro", "Al dependiente hay que enseñarle la foto del prefiltro de bronce. Las roscas cambian de tamaño."],
-"e1": ["Manómetro de agua, de 0 a 100 libras (psi), con rosca de manguera", "Da la presión real de la loma. Ese número decide después si es tubo o bomba."],
+"e1": ["Manómetro de agua de 150 libras (psi), con rosca de 1/4", "El de marca Brown que se vio el 3 de dic. Se monta en la línea antes de los filtros con las piezas de abajo."],
+"e3": ["Bushing reductor, de 1 pulgada a 1/4", "Muchas veces se arma con dos piezas: de 1 a 1/2 y de 1/2 a 1/4. En el mostrador se le enrosca el manómetro para probar que entra bien."],
+"e4": ["Adaptador hembra con rosca, 1 pulgada, y una tee más", "La tee va en la línea justo antes de los filtros. El adaptador se pega en la boca del lado y ahí se enrosca el bushing.", "x1 de cada uno"],
 "e2": ["Cartucho de sedimento, 10 pulgadas, 5 micras", "Va en el primer vaso para que los de carbón dejen de taparse. Puede que haya que buscarlo en una tienda de filtros de agua."],
 }}
+
+# Strings added or changed after the first build (Dec 3, 2026). Keyed by the English text; these win over the ordered list above.
+_W = 'https://cmiano1.github.io/Dominican-House/water/work.html'
+ES_NEW = {
+'<a class="go" href="%s">Work guide: the five jobs, step by step</a>' % _W:
+ '<a class="go" href="%s">Guía de trabajo: los cinco trabajos, paso a paso</a>' % _W,
+'This section is the overview. The <a href="%s">work guide</a> takes each job step by step, with a check after every step.' % _W:
+ 'Esta parte es el resumen. La <a href="%s">guía de trabajo</a> lleva cada trabajo paso a paso, con una revisión después de cada paso.' % _W,
+"The gauge ahead of the filters reads 30 psi or more with two taps open, and filters last weeks between changes.":
+ "El manómetro antes de los filtros marca 30 libras o más con dos plumas abiertas, y los filtros duran semanas entre un cambio y otro.",
+"Gauge ahead of the filters, all taps closed":
+ "Manómetro antes de los filtros, con todas las plumas cerradas",
+"Gauge mounted in the line ahead of the filters, once it is bought. Two readings written down: all taps closed, then two taps open.":
+ "Manómetro montado en la línea antes de los filtros, cuando se compre. Se apuntan dos lecturas: con todas las plumas cerradas y después con dos abiertas.",
+"<b>If no fitting covers the tear,</b> the fix is a sandwich: inner-tube rubber and a flat plastic plate inside, the same outside, four stainless bolts through, sealant between. The clear silicone bought on Dec 3 does that job, because the bolts do the holding.":
+ "<b>Si ningún adaptador tapa la rotura,</b> se le hace un sándwich: goma de tubo de neumático y una plaquita plana de plástico por dentro, lo mismo por fuera, cuatro tornillos de acero inoxidable atravesando y sellador en el medio. El silicón transparente que se compró el 3 de dic. sirve para eso, porque los que aguantan son los tornillos.",
+"<b>After the Dec 3 trip.</b> The bucket and a hose-thread gauge were not found. Clear silicone was bought in place of the polyurethane sealant. The gauge now goes in the line ahead of the filters, which needs three small pieces, listed in the last group.":
+ "<b>Después del viaje del 3 de dic.</b> No aparecieron la cubeta ni un manómetro con rosca de manguera. Se compró silicón transparente en lugar del sellador de poliuretano. El manómetro ahora va en la línea antes de los filtros, y para eso hacen falta tres piezas pequeñas que están en el último grupo.",
+}
