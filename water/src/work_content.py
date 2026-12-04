@@ -34,6 +34,7 @@ PARTS = {
  'tef': ("Thread tape", "Teflón", "Teflón"),
  'sil': ("Clear silicone", "Silicón transparente", "Un silicón transparente"),
  'gau2': ("Pressure gauge, 1/4 in thread", "Manómetro, rosca de 1/4", "Un manómetro de agua de 150 libras, con rosca de un cuarto"),
+ 'cap2': ("PVC caps, 1/2 in and 3/4 in", "Tapones de PVC, de 1/2 y de 3/4", "Un tapón de PVC de media pulgada y uno de tres cuartos, lisos, de los de pegar"),
  'cart': ("Sediment cartridge, 5 micron", "Cartucho de sedimento, 5 micras", "Cartucho de sedimento de diez pulgadas, de cinco micras"),
 }
 
@@ -42,6 +43,28 @@ NEXTTRIP = ("next store trip", "próximo viaje")
 BACKUP = ("backup", "respaldo")
 IFNEEDED = ("only if needed", "solo si hace falta")
 
+# ------------------------------------------------------------------ PROGRESS
+# What is published as done. Steps listed in DONE_STEPS show ticked on every phone (a tick changed on a phone still wins there).
+ASOF = ("Dec 4, 2026", "4 de dic. de 2026")
+DONE_STEPS = {'leak': [1, 2, 3, 4, 5, 6, 7, 8], 'intake': [3]}
+# job id: (chip class, chip text, what was done, what is left)
+STATUS = {
+ 'leak': ('dn', ("done Dec 4", "hecho el 4 de dic."),
+  [("The water was shut off at the blue-lever valve by the intake. Lifting the intake out of the pool was not needed.", "El agua se cortó en la llave de palanca azul que está junto a la toma. No hizo falta sacar la toma del charco."),
+   ("The hole was about 1/2 in (12 mm) across, on top of 1 in pipe.", "El hoyo tenía como 1/2 pulgada (12 mm) de ancho, arriba de un tubo de 1 pulgada."),
+   ("The damaged section was cut out and a new piece of 1 in pipe was glued in with two couplings.", "Se cortó el pedazo dañado y se pegó un pedazo nuevo de tubo de 1 pulgada con dos coplings."),
+   ("The water went back on the same afternoon, within the hour, sooner than the 2 hours of step 7. The joints held and the house has water.", "El agua volvió esa misma tarde, en menos de una hora, antes de las 2 horas del paso 7. Las uniones aguantaron y la casa tiene agua.")],
+  ("Left for the next trip up: a photo of the finished repair, and a dry finger around the four joints with all taps closed.", "Queda para la próxima subida: una foto del arreglo terminado, y pasar un dedo seco por las cuatro uniones con todas las plumas cerradas.")),
+ 'intake': ('prg', ("started Dec 4", "empezado el 4 de dic."),
+  [("The drilled inlet pipe has its cap and its mesh, held with three black zip ties (step 3).", "El tubo con hoyos de la toma ya tiene su tapón y su malla, amarrada con tres tie wraps negros (paso 3)."),
+   ("After rain, the pool held water again and the stream was running.", "Después de la lluvia, el charco volvió a tener agua y el arroyo estaba corriendo."),
+   ("Found: an open side stub just below the valve that lets water out. A branch is jammed in it for now.", "Se encontró un tubito abierto a un lado, un chin más abajo de la llave, por donde se bota el agua. Por ahora tiene una rama metida a presión.")],
+  ("Left: cap the side stub (next trip up, steps further down this page), find the bucket, wash the gravel, dig the bucket in and patch the dam.", "Queda: taparle la punta al tubito (próxima subida, los pasos están más abajo en esta página), conseguir la cubeta, lavar la gravilla, enterrar la cubeta y remendar la represita.")),
+ 'tinaco': ('', ("not started", "sin empezar"), [], None),
+ 'valves': ('', ("not started", "sin empezar"), [], None),
+ 'test': ('', ("not started", "sin empezar"), [], None),
+}
+
 JOBS = [
 # ------------------------------------------------------------------ 1 LEAK
 dict(id='leak', n=1, tab=("Leak", "Bote"),
@@ -49,19 +72,20 @@ dict(id='leak', n=1, tab=("Leak", "Bote"),
  chips=[(("about 2 hours of work", "unas 2 horas de trabajo"), ''), (("then 2 hours to overnight of waiting", "después, de 2 horas a una noche de espera"), ''), (("2 people", "2 personas"), ''), (("water off", "sin agua"), 'bad')],
  why=("A hole on top of the small pipe throws water onto the hill before it reaches the house. Until it is closed, nothing further down can be judged: not the pressure, not the pipe size, not the pump.",
       "Un hoyo arriba del tubo fino bota el agua en la loma antes de que llegue a la casa. Mientras no se tape, no se puede juzgar nada de lo que viene después: ni la presión, ni el grueso del tubo, ni la bomba."),
- photos=[('site/leak.jpg', ("The leak, Dec 1, 2026", "El bote de agua, 1 de dic. de 2026"), ("A jet from a hole on top of the small pipe, about 410 ft below the intake.", "Un chorro que sale de un hoyo arriba del tubo fino, unos 410 pies más abajo de la toma."))],
+ photos=[('site/leak.jpg', ("The leak, Dec 1, 2026", "El bote de agua, 1 de dic. de 2026"), ("A jet from a hole on top of the small pipe, about 410 ft below the intake.", "Un chorro que sale de un hoyo arriba del tubo fino, unos 410 pies más abajo de la toma.")),
+         ('site/hole.jpg', ("The hole, Dec 4, 2026", "El hoyo, 4 de dic. de 2026"), ("About 1/2 in across, on top of the 1 in pipe. Photographed dry, just before the repair.", "Como de 1/2 pulgada de ancho, arriba del tubo de 1 pulgada. Fotografiado seco, justo antes del arreglo."))],
  gate=[
   ("Everyone at the house knows the water is going off, and the containers are full.", "Todos en la casa saben que se va el agua, y los envases están llenos."),
-  ("The new pipe, held beside the leaking pipe, is the same thickness. If the old pipe is thinner (about 27 mm across), it is 3/4 in pipe, the couplings will not fit, and the job waits.", "El tubo nuevo, puesto al lado del tubo roto, tiene el mismo grueso. Si el viejo es más fino (unos 27 mm de ancho), es tubo de 3/4, los coplings no le sirven y el trabajo espera."),
+  ("The new pipe and the couplings are the same size as the old pipe. Checked Dec 4: the pipe at the leak is 1 in.", "El tubo nuevo y los coplings son de la misma medida que el tubo viejo. Revisado el 4 de dic.: el tubo en el bote es de 1 pulgada."),
   ("No rain is expected. PVC cement does not bond to a wet pipe.", "No se espera lluvia. El pegamento de PVC no pega en un tubo mojado."),
  ],
  parts=[('cpl', 'x3', None), ('pipe', ("1 ft piece", "un pedazo de 1 pie"), None), ('glue', 'x1', None), ('saw', 'x1', None), ('cmp', 'x1', BACKUP)],
  tools=("Also: a dry rag, a marker, a tape measure, a sheet of paper.", "Además: un trapo seco, un marcador, una cinta de medir y una hoja de papel."),
  figs=['leak3'],
  steps=[
-  dict(t=("Water off at the intake", "Se corta el agua en la toma"),
-   how=("The intake pipe is lifted out of the pool and propped on a rock, with its end clear of the water. At the house, the yard tap is opened and left open so the line can drain.",
-        "El tubo de la toma se saca del charco y se apoya en una piedra, con la punta fuera del agua. En la casa se abre la pluma del patio y se deja abierta para que la línea se vacíe."),
+  dict(t=("Water off at the valve by the intake", "Se corta el agua en la llave junto a la toma"),
+   how=("The ball valve with the blue lever, on the pipe just below the intake, is closed: lever across the pipe. At the house, the yard tap is opened and left open so the line can drain.",
+        "Se cierra la llave de bola de palanca azul que está en el tubo, un chin más abajo de la toma: palanca atravesada al tubo. En la casa se abre la pluma del patio y se deja abierta para que la línea se vacíe."),
    why=("PVC cement only bonds to dry pipe. Even a trickle ruins the joint.", "El pegamento de PVC solo pega en tubo seco. Hasta un hilito de agua daña la unión."),
    ok=("The jet at the leak drops to a dribble and then stops. With this much pipe, that can take 15 minutes or more.", "El chorro del bote baja a un goteo y después para. Con tanto tubo, eso puede tardar 15 minutos o más.")),
   dict(t=("The pipe is uncovered and cleaned", "Se destapa y se limpia el tubo"),
@@ -93,13 +117,13 @@ dict(id='leak', n=1, tab=("Leak", "Bote"),
    ok=("All four marks sit at the coupling edges. A thin bead of cement shows all the way around each joint.", "Las cuatro marcas quedan en el borde de los coplings. Se ve un cordoncito de pegamento en toda la vuelta de cada unión."),
    warn=("In the heat the cement sets in under a minute. Nothing is twisted or adjusted after the 30 seconds. Cement that has gone thick like jelly is not used.", "Con el calor el pegamento agarra en menos de un minuto. Después de los 30 segundos no se tuerce ni se acomoda nada. El pegamento que está espeso como gelatina no se usa.")),
   dict(t=("The repair rests", "El arreglo descansa"),
-   how=("Soil or flat rocks go under the repair so it does not hang. Nobody moves it for at least 2 hours. Overnight is better. Job 2 fills this time, since the intake is already out of the water.",
-        "Se le pone tierra o piedras planas debajo para que no quede colgando. Nadie lo mueve por lo menos en 2 horas. De un día para otro es mejor. Ese tiempo se aprovecha en el Trabajo 2, porque la toma ya está fuera del agua."),
+   how=("Soil or flat rocks go under the repair so it does not hang. Nobody moves it for at least 2 hours. Overnight is better. Work at the intake fills this time, since the line is already shut.",
+        "Se le pone tierra o piedras planas debajo para que no quede colgando. Nadie lo mueve por lo menos en 2 horas. De un día para otro es mejor. Ese tiempo se aprovecha trabajando en la toma, porque la línea ya está cerrada."),
    why=("The joint feels solid in minutes but reaches its strength slowly. Pressure too early pushes it apart.", "La unión se siente firme en minutos, pero coge su fuerza despacio. Si le llega presión antes de tiempo, se abre."),
    ok=("Two hours or more have passed, and the repair has not been stepped on or shifted.", "Han pasado 2 horas o más, y nadie ha pisado ni movido el arreglo.")),
   dict(t=("Water back, and the inspection", "Vuelve el agua y se revisa"),
-   how=("The intake goes back in the water. When Job 2 shares the outage, this is its step 6. The yard tap at the house is still open: air sputters out, then the flow steadies, and the tap is closed. With every tap closed the pipe is at its highest pressure, and that is when the repair is inspected.",
-        "La toma vuelve al agua. Cuando el Trabajo 2 se hace en el mismo corte, este es su paso 6. La pluma del patio sigue abierta: sale aire a escupidas, después el chorro se empareja y la pluma se cierra. Con todas las plumas cerradas el tubo tiene su presión más alta, y es en ese momento que se revisa el arreglo."),
+   how=("The valve by the intake is opened slowly. The yard tap at the house is still open: air sputters out, then the flow steadies, and the tap is closed. With every tap closed the pipe is at its highest pressure, and that is when the repair is inspected.",
+        "La llave junto a la toma se abre despacio. La pluma del patio sigue abierta: sale aire a escupidas, después el chorro se empareja y la pluma se cierra. Con todas las plumas cerradas el tubo tiene su presión más alta, y es en ese momento que se revisa el arreglo."),
    why=("A joint that holds with the taps closed holds in every other condition.", "Una unión que aguanta con las plumas cerradas aguanta en cualquier otra situación."),
    ok=("After 10 minutes with all taps closed, a dry finger run around each of the four joints stays dry.", "Después de 10 minutos con todas las plumas cerradas, un dedo seco pasado alrededor de cada una de las cuatro uniones sale seco.")),
  ],
@@ -115,13 +139,13 @@ dict(id='leak', n=1, tab=("Leak", "Bote"),
 # ------------------------------------------------------------------ 2 INTAKE
 dict(id='intake', n=2, tab=("Intake", "Toma"),
  title=("Job 2: The intake", "Trabajo 2: La toma"),
- chips=[(("half a day", "medio día"), ''), (("shares the first outage", "va en el primer corte de agua"), 'bad'), (("2 people", "2 personas"), ''), (("mortar needs a night to harden", "la mezcla necesita una noche"), '')],
+ chips=[(("half a day", "medio día"), ''), (("water off for part of it", "sin agua un rato"), 'bad'), (("2 people", "2 personas"), ''), (("mortar needs a night to harden", "la mezcla necesita una noche"), '')],
  why=("Today a pipe with half-inch holes lies in the pool. Leaves plug it, sand gets in, and when the pool drops it draws air. A buried bucket of gravel filters the water and keeps collecting what moves under the stream bed.",
       "Hoy hay un tubo con hoyos de media pulgada acostado en el charco. Las hojas lo tapan, se le mete arena y, cuando el charco baja, chupa aire. Una cubeta enterrada y llena de gravilla filtra el agua y sigue recogiendo la que corre por debajo del arroyo."),
  photos=[('site/intake.jpg', ("The intake, Dec 1, 2026", "La toma, 1 de dic. de 2026"), ("The drilled 3 in pipe lying in a pool that is nearly dry.", "El tubo de 3 pulgadas con hoyos, acostado en un charco casi seco.")),
-         ('site/pool2025.jpg', ("The same pool, January 2025", "El mismo charco, enero de 2025"), ("The small dam holding a full pool.", "La represita aguantando el charco lleno."))],
+         ('site/mesh.jpg', ("The inlet pipe, Dec 4, 2026", "El tubo de la toma, 4 de dic. de 2026"), ("Wrapped in mesh, tied with three black zip ties, end capped. The stream was running again after rain.", "Forrado con malla, amarrado con tres tie wraps negros y con la punta tapada. El arroyo volvió a correr después de la lluvia."))],
  gate=[
-  ("The intake is already out of the water (Job 1, step 1).", "La toma ya está fuera del agua (Trabajo 1, paso 1)."),
+  ("For the step that opens the line (step 6), the water is off at the valve by the intake and the house knows.", "Para el paso que abre la línea (paso 6), el agua está cortada en la llave junto a la toma y en la casa lo saben."),
   ("A 5 gallon bucket with a lid is in hand. Without it, steps 2, 3 and 5 are done now, the wrapped pipe is buried straight in washed gravel, and the bucket is added later.", "Hay una cubeta de 5 galones con tapa. Si no la hay, ahora se hacen los pasos 2, 3 y 5, el tubo forrado se entierra directo en gravilla lavada y la cubeta se pone después."),
   ("The drill and the 1/4 in bit are at the stream, or the bucket was drilled at the house.", "El taladro y la broca de 1/4 están en el arroyo, o la cubeta se perforó en la casa."),
  ],
@@ -156,8 +180,8 @@ dict(id='intake', n=2, tab=("Intake", "Toma"),
    ok=("The next day a thumbnail does not dent the mortar. When the pool fills, the water rises to the top of the dam before any gets through.", "Al otro día la uña no marca la mezcla. Cuando el charco se llena, el agua sube hasta arriba de la represita antes de que pase algo."),
    warn=("Wet cement burns skin, so gloves stay on. Water running over fresh mortar washes it out: a row of rocks turns the stream aside until the next day.", "El cemento mojado quema la piel, así que se trabaja con guantes. El agua corriendo sobre la mezcla fresca se la lleva: una hilera de piedras desvía el arroyo hasta el otro día.")),
   dict(t=("Bucket, pipe and gravel go in", "Entran la cubeta, el tubo y la gravilla"),
-   how=("This is the moment the water returns, so it waits until the leak repair has rested (Job 1, step 7). The bucket is set in the hole. The wrapped pipe passes through the side opening so that the drilled part lies inside, a hand-width above the bottom. The bucket is filled with washed gravel to the top, and more gravel is packed around the outside. The gap around the pipe is stuffed with a strip of mesh.",
-        "Este es el momento en que vuelve el agua, así que espera a que el arreglo del bote haya descansado (Trabajo 1, paso 7). La cubeta se asienta en el hoyo. El tubo forrado pasa por el hueco del lado para que la parte con hoyos quede adentro, a un ancho de mano del fondo. La cubeta se llena de gravilla lavada hasta arriba, y se aprieta más gravilla alrededor por fuera. El espacio alrededor del tubo se rellena con una tira de malla."),
+   how=("The bucket is set in the hole. The wrapped pipe passes through the side opening so that the drilled part lies inside, a hand-width above the bottom. The bucket is filled with washed gravel to the top, and more gravel is packed around the outside. The gap around the pipe is stuffed with a strip of mesh.",
+        "La cubeta se asienta en el hoyo. El tubo forrado pasa por el hueco del lado para que la parte con hoyos quede adentro, a un ancho de mano del fondo. La cubeta se llena de gravilla lavada hasta arriba, y se aprieta más gravilla alrededor por fuera. El espacio alrededor del tubo se rellena con una tira de malla."),
    why=("Gravel inside does the filtering. Gravel outside keeps the mud of the stream bed away from the holes.", "La gravilla de adentro es la que filtra. La de afuera aleja de los hoyos el lodo del fondo del arroyo."),
    ok=("No drilled part of the pipe is left uncovered outside the bucket. From the bucket to the dam, the pipe runs downhill the whole way.", "No queda ninguna parte con hoyos destapada fuera de la cubeta. De la cubeta a la represita el tubo va bajando todo el camino."),
    warn=("A hump in the pipe traps air and can stop the flow. Any drilled pipe that sticks out of the bucket is wrapped in mesh and buried in gravel too.", "Un lomo en el tubo atrapa aire y puede parar el agua. Si sobra tubo con hoyos fuera de la cubeta, esa parte también se forra con malla y se entierra en gravilla.")),
@@ -179,6 +203,7 @@ dict(id='intake', n=2, tab=("Intake", "Toma"),
   (("The dam still leaks", "La represita sigue botando agua"), ("A second layer of mortar goes on once the first is hard and the stream is low.", "Se le da otra capa de mezcla cuando la primera esté dura y el arroyo esté bajito.")),
   (("The water stays cloudy for days", "El agua sigue turbia por días"), ("The gravel was not washed enough. The lid comes off, the top gravel is stirred, and the line is flushed again through the filter bypass.", "La gravilla no se lavó lo suficiente. Se quita la tapa, se remueve la gravilla de arriba y la línea se vuelve a botar por el bypass de los filtros.")),
  ]),
+# ------------------------------------------------------------------ SIDE JOB: OPEN STUB (shown inside Job 2)
 # ------------------------------------------------------------------ 3 TINACO
 dict(id='tinaco', n=3, tab=("Tinaco", "Tinaco"),
  title=("Job 3: The tinaco", "Trabajo 3: El tinaco"),
@@ -378,6 +403,50 @@ dict(id='test', n=5, tab=("Test", "Prueba"),
  done=("The repair is dry and the tank is full. The taps run stronger in direct mode and the filters last weeks between changes. Everyone at the house can switch modes. Once the gauge is in: 30 psi or more with two taps open.",
        "El arreglo está seco y el tinaco lleno. Las plumas tienen más fuerza en directo y los filtros duran semanas entre un cambio y otro. Todos en la casa saben cambiar de modo. Cuando esté el manómetro: 30 libras o más con dos plumas abiertas."),
  wrong=[]),
+]
+
+SIDE = {'intake': dict(id='stub',
+ title=("Added Dec 4: cap the open side stub", "Añadido el 4 de dic.: taparle la punta al tubito abierto"),
+ chips=[(("next trip up", "próxima subida"), 'bad'), (("about 1 hour", "como 1 hora"), ''), (("water off", "sin agua"), 'bad')],
+ why=("Just below the valve, where the pipe crosses the stream bed, a short side branch steps down to a thin open tube. Water runs out of it all day, before the line even starts down the hill. When the house draws hard, an open tube this high can also pull air into the pipe. A branch jammed into it on Dec 4 is holding for now.",
+      "Un chin más abajo de la llave, donde el tubo cruza el arroyo, sale a un lado un ramalito que se va achicando hasta un tubito abierto. Por ahí se bota agua todo el día, antes de que la línea empiece a bajar la loma. Cuando la casa hala mucha agua, un tubo abierto tan arriba también le puede meter aire a la línea. La rama que se le metió a presión el 4 de dic. está aguantando por ahora."),
+ photos=[('site/crossing.jpg', ("Where the stub is, Dec 4, 2026", "Dónde está el tubito, 4 de dic. de 2026"), ("A: the open side stub. B: the blue-lever valve, the shutoff for work on the hill.", "A: el tubito abierto. B: la llave de palanca azul, con la que se corta el agua para trabajar en la loma.")),
+         ('site/stub.jpg', ("The stub, close up", "El tubito, de cerca"), ("The branch steps down through reducers to a thin tube. The mesh was over its open end.", "El ramal se va achicando con reducciones hasta un tubito. La malla estaba puesta sobre la punta abierta."))],
+ parts=[('cap2', ("one of each", "uno de cada uno"), NEXTTRIP), ('glue', 'x1', None), ('saw', 'x1', None)],
+ tools=("Also: a dry rag and a tape measure.", "Además: un trapo seco y una cinta de medir."),
+ steps=[
+  dict(t=("Water off at the valve", "Se corta el agua en la llave"),
+   how=("Everyone at the house is told. The blue-lever valve just above the stub is closed: lever across the pipe.",
+        "Se le avisa a todos en la casa. Se cierra la llave de palanca azul que está justo arriba del tubito: palanca atravesada al tubo."),
+   ok=("The dribble at the stub stops.", "El goteo del tubito para.")),
+  dict(t=("The branch and the mesh come off", "Se quitan la rama y la malla"),
+   how=("The branch is pulled out, the mesh is taken off, and the stub is left to drain. The open end is measured with a tape wrapped around the thin tube: about 2.6 in (6.7 cm) around is 1/2 in pipe, about 3.3 in (8.4 cm) is 3/4 in. If the end is a fitting with a socket and not bare tube, the tube is cut square just behind it.",
+        "Se saca la rama, se quita la malla y se deja que el tubito se vacíe. La punta se mide con una cinta enrollada alrededor del tubito: unas 2.6 pulgadas (6.7 cm) de vuelta es tubo de 1/2, unas 3.3 pulgadas (8.4 cm) es de 3/4. Si la punta es una pieza con campana y no tubo pelado, el tubito se corta derecho justo detrás de esa pieza."),
+   why=("The size decides which cap fits. Both sizes come up the hill so that no second climb is needed.", "La medida decide cuál tapón le sirve. Se suben los dos tamaños para no tener que subir otra vez."),
+   ok=("One of the two caps slides onto the bare tube end snugly.", "Uno de los dos tapones entra justo en la punta pelada del tubito.")),
+  dict(t=("The end is dried and sanded", "Se seca y se lija la punta"),
+   how=("The tube end is wiped dry, inside and outside, and sanded lightly.", "La punta del tubito se seca con el trapo, por dentro y por fuera, y se lija un chin."),
+   why=("PVC cement only bonds to dry pipe.", "El pegamento de PVC solo pega en tubo seco."),
+   ok=("A finger run around the end comes back dry.", "Un dedo pasado alrededor de la punta sale seco.")),
+  dict(t=("The cap is glued on", "Se pega el tapón"),
+   how=("Cement all around the tube end and a thinner coat inside the cap. The cap is pushed on fully with a quarter turn and held still for 30 seconds.",
+        "Pegamento en toda la vuelta de la punta del tubito y una capa más fina dentro del tapón. El tapón se empuja hasta el fondo con un cuarto de vuelta y se aguanta quieto 30 segundos."),
+   ok=("A thin bead of cement shows all the way around the cap.", "Se ve un cordoncito de pegamento en toda la vuelta del tapón.")),
+  dict(t=("The cap rests, then the water returns", "El tapón descansa y vuelve el agua"),
+   how=("The cap rests at least 30 minutes. The pressure at this spot is only a few feet of water, so that is enough; 2 hours, as for any other joint, is better when the time is there. Then the valve is opened slowly, with the yard tap at the house open so the air can leave.",
+        "El tapón descansa por lo menos 30 minutos. En ese punto la presión es de apenas unos pies de agua, así que con eso basta; 2 horas, como en cualquier otra unión, es mejor si hay tiempo. Después la llave se abre despacio, con la pluma del patio abierta en la casa para que salga el aire."),
+   ok=("A dry finger around the cap stays dry, and water reaches the house.", "Un dedo seco pasado alrededor del tapón sale seco, y llega agua a la casa.")),
+ ],
+ done=("No water leaves the stub. A photo of the capped end is taken. On the same trip: the photo and the dry-finger check at the leak repair, and a look at the older black tape wrap on the 1 1/2 in pipe.",
+       "Por el tubito no sale agua. Se toma una foto de la punta tapada. En la misma subida: la foto y la revisión con el dedo seco en el arreglo del bote, y una mirada al forro viejo de cinta negra en el tubo de pulgada y media."))}
+
+# What the Dec 4 walk found, shown on the start page: (title, text)
+FOUND = [
+ (("A shutoff valve by the intake.", "Una llave de paso junto a la toma."), ("A ball valve with a blue lever. It turns the water off for any work on the hill.", "Una llave de bola de palanca azul. Con ella se corta el agua para cualquier trabajo en la loma.")),
+ (("The pipe sizes.", "Las medidas del tubo."), ("1 1/2 in pressure pipe, rated 160 psi, from the stream down to a reducer. From there on, about 1 in. The leak was in the 1 in part.", "Tubo de presión de pulgada y media, de 160 libras, desde el arroyo hasta una reducción. De ahí para abajo, como de 1 pulgada. El bote de agua estaba en la parte de 1 pulgada.")),
+ (("A small tap that leads nowhere.", "Una llavecita que no va a ningún sitio."), ("On a tee right after the reducer. Opening it only lets water out, so it stays closed. It can drain the upper line.", "En una tee justo después de la reducción. Abrirla solo bota agua, así que se queda cerrada. Sirve para vaciar la parte de arriba de la línea.")),
+ (("An older repair.", "Un arreglo viejo."), ("A wrap of black tape on the 1 1/2 in pipe, there since before this trip. Nobody knows its story. It gets a look for drips on every trip up.", "Un forro de cinta negra en el tubo de pulgada y media, que ya estaba desde antes de este viaje. Nadie sabe su historia. Se le echa un ojo por si gotea en cada subida.")),
+ (("The height.", "La altura."), ("A GPS track walked on Dec 4 puts the intake 115 to 140 ft above the house, in line with the terrain data. That is about 50 to 64 psi with all taps closed.", "Un recorrido con GPS hecho el 4 de dic. pone la toma de 115 a 140 pies más arriba que la casa, parecido a lo que dan los datos del terreno. Eso es de 50 a 64 libras con todas las plumas cerradas.")),
 ]
 
 CARD = [

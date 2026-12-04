@@ -35,7 +35,6 @@ TERRAIN = '''<path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L20
 <path class="wa" d="M31 64L40 76H70L76 64Z"/>
 <rect class="ro" x="72" y="54" width="9" height="24" rx="2"/>
 <path class="fl" style="stroke-width:5" d="M60 73L84 68L110 81L150 125L200 147L250 163L290 181L318 211L336 214"/>
-<g stroke="#d9480f" stroke-width="3" stroke-linecap="round"><path d="M139 113L133 99M141 112L143 96M143 114L152 102"/></g>
 <rect class="tk" x="268" y="146" width="30" height="34" rx="5"/><rect class="tk" x="277" y="141" width="12" height="6" rx="2"/>
 <path class="ag" d="M322 180L350 160L378 180Z"/><rect class="ye" x="328" y="180" width="46" height="42"/>
 <g fill="#1e6fd9" stroke="#10242b" stroke-width="1.5"><rect x="334" y="198" width="6" height="14" rx="2"/><rect x="343" y="198" width="6" height="14" rx="2"/><rect x="352" y="198" width="6" height="14" rx="2"/></g>'''
@@ -44,7 +43,7 @@ F = {}
 F['map'] = fig('<svg viewBox="0 0 380 270" %s>%s<path class="kt" d="M306 199V226"/>%s%s%s%s</svg>' % (
     aria(("Side view of the hillside with the five jobs marked where they happen", "")), TERRAIN,
     pins([(52, 38, 2), (168, 100, 1), (283, 120, 3), (306, 238, 4), (351, 140, 5)]),
-    tx(76, 34, ("stream", "arroyo")), tx(194, 96, ("leak", "bote de agua")), tx(351, 250, ("house", "casa"), 'middle')),
+    tx(76, 34, ("stream", "arroyo")), tx(194, 96, ("repair, Dec 4", "arreglo, 4 de dic.")), tx(351, 250, ("house", "casa"), 'middle')),
     cap=("Where each job happens. The numbers are the order of the work, not the order along the pipe.", "Dónde se hace cada trabajo. Los números son el orden del trabajo, no el orden a lo largo del tubo."))
 
 F['joint'] = fig('''<svg viewBox="0 0 360 150" %s>
@@ -213,7 +212,8 @@ def routines_table():
 
 def step(job, i, s):
     k = '%s-s%d' % (job['id'], i)
-    o = ['<li class="stp" id="%s"><div class="sh"><span class="pin">%d</span><h4>%s</h4><label class="tick"><input type="checkbox" data-k="%s" data-step="%s"><span>%s</span></label></div>' % (k, i, T(s['t']), k, job['id'], T(LBL['done']))]
+    df = ' data-def' if i in DONE_STEPS.get(job['id'], []) else ''
+    o = ['<li class="stp" id="%s"><div class="sh"><span class="pin">%d</span><h4>%s</h4><label class="tick"><input type="checkbox" data-k="%s" data-step="%s"%s><span>%s</span></label></div>' % (k, i, T(s['t']), k, job['id'], df, T(LBL['done']))]
     o.append('<p class="how">%s</p>' % T(s['how']))
     if s.get('fig'): o.append(F[s['fig']])
     if s.get('card'): o.append(card_table())
@@ -237,10 +237,34 @@ def pager(pid):
     else: o.append('<a class="nx" href="%s">%s &rarr;</a>' % (MAIN + '#plan', T(("The plan: phase 2", "El plan: fase 2"))))
     o.append('</nav>'); return ''.join(o)
 
+def statchip(jid):
+    cls, txt, log, left = STATUS[jid]
+    return '<span class="chip %s">%s</span>' % (cls or 'p3', T(txt))
+
+def statbox(jid):
+    cls, txt, log, left = STATUS[jid]
+    if not log: return ''
+    o = ['<div class="box stat %s"><h3>%s %s</h3><ul>%s</ul>' % (cls, statchip(jid), T(("What was done", "Lo que se hizo")), ''.join('<li>%s</li>' % T(l) for l in log))]
+    if left: o.append('<p class="left">%s</p>' % T(left))
+    if jid in SIDE: o.append('<p><a class="go" href="#%s">%s</a></p>' % (SIDE[jid]['id'], T(("Go to the steps for the side stub", "Ir a los pasos del tubito"))))
+    o.append('</div>'); return ''.join(o)
+
+def side_section(sj):
+    o = ['<div class="side" id="%s">' % sj['id']]
+    o.append('<h3>%s</h3>' % T(sj['title']))
+    o.append(chips(sj['chips']))
+    o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("Why.", "Por qué.")), T(sj['why'])))
+    o.append('<div class="phs n%d">%s</div>' % (len(sj['photos']), ''.join(photo(*p) for p in sj['photos'])))
+    o.append('<ul class="parts">%s</ul><p class="cap">%s</p>' % (''.join(partcard(*p) for p in sj['parts']), T(sj['tools'])))
+    o.append('<ol class="steps">%s</ol>' % ''.join(step(sj, i + 1, s) for i, s in enumerate(sj['steps'])))
+    o.append('<div class="box donebox"><h3>%s</h3><p>%s</p></div>' % (T(("This is done when", "Esto está terminado cuando")), T(sj['done'])))
+    o.append('</div>'); return ''.join(o)
+
 def job_section(job):
     o = ['<section class="pg" id="%s">' % job['id']]
     o.append('<h2><span class="pin big">%d</span>%s</h2>' % (job['n'], T((job['title'][0].split(': ', 1)[1], job['title'][1].split(': ', 1)[1]))))
-    o.append(chips(job['chips']))
+    o.append(chips(job['chips']).replace('<p class="chips">', '<p class="chips">' + statchip(job['id']), 1))
+    o.append(statbox(job['id']))
     o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("Why this job.", "Por qué este trabajo.")), T(job['why'])))
     if job['photos']:
         o.append('<div class="phs n%d">%s</div>' % (len(job['photos']), ''.join(photo(*p) for p in job['photos'])))
@@ -254,6 +278,7 @@ def job_section(job):
     if job['wrong']:
         o.append('<h3>%s</h3><table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("If something goes wrong", "Si algo sale mal")), T(("What shows up", "Lo que aparece")), T(("What gets done", "Qué se hace")),
             ''.join('<tr><td>%s</td><td>%s</td></tr>' % (T(a), T(b)) for a, b in job['wrong'])))
+    if job['id'] in SIDE: o.append(side_section(SIDE[job['id']]))
     if job['id'] == 'test':
         o.append(RECORD); o.append(NOTDRINK)
     o.append(pager(job['id'])); o.append('</section>')
@@ -281,20 +306,34 @@ JOBDESC = {
 
 def start_section():
     o = ['<section class="pg" id="start">']
+    now = [
+     ('dn', ("done", "hecho"), ("Job 1, the leak. The damaged piece was cut out and a new one glued in with couplings. Water reaches the house.", "Trabajo 1, el bote de agua. Se cortó el pedazo dañado y se pegó uno nuevo con coplings. A la casa le llega agua.")),
+     ('prg', ("started", "empezado"), ("Job 2, the intake. The inlet pipe has its mesh and its cap. The bucket, the gravel and the dam patch are still to do.", "Trabajo 2, la toma. El tubo de la toma ya tiene su malla y su tapón. Faltan la cubeta, la gravilla y el remiendo de la represita.")),
+     ('bad', ("next trip up", "próxima subida"), ("Cap the open side stub found by the intake. Then a photo and a dry-finger check at the leak repair.", "Taparle la punta al tubito abierto que apareció junto a la toma. Después, una foto y la revisión con el dedo seco en el arreglo del bote.")),
+     ('p3', ("not started", "sin empezar"), ("Jobs 3, 4 and 5: the tinaco, the valves, and the test.", "Trabajos 3, 4 y 5: el tinaco, las llaves y la prueba.")),
+    ]
+    o.append('<div class="box stat"><h3>%s <small>%s</small></h3><ul class="now">%s</ul><p><a class="go" href="#stub">%s</a></p></div>' % (
+        T(("Where the work stands", "Cómo va el trabajo")), T(ASOF),
+        ''.join('<li><span class="chip %s">%s</span><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in now),
+        T(("Next: the steps for the side stub", "Lo próximo: los pasos del tubito"))))
     o.append('<h2>%s</h2><p>%s</p>' % (T(("Five jobs, in this order", "Cinco trabajos, en este orden")), T(("Each job ends with a check. The next job starts only when that check passes, because each one stands on the one before it.", "Cada trabajo termina con una revisión. El siguiente empieza solo cuando esa revisión pasa, porque cada uno se apoya en el anterior."))))
     o.append(F['map'])
     cards = []
     for j in JOBS:
         d, (ct, cc) = JOBDESC[j['id']]
-        cards.append('<li><a class="jc" href="#%s"><span class="pin big">%d</span><span class="jt"><b>%s</b><span class="chip %s">%s</span><span class="jd">%s</span><span class="prog" data-prog="%s"></span></span></a></li>' % (
-            j['id'], j['n'], T((j['title'][0].split(': ', 1)[1], j['title'][1].split(': ', 1)[1])), cc, T(ct), T(d), j['id']))
+        cards.append('<li><a class="jc" href="#%s"><span class="pin big">%d</span><span class="jt"><b>%s</b>%s <span class="chip %s">%s</span><span class="jd">%s</span><span class="prog" data-prog="%s"></span></span></a></li>' % (
+            j['id'], j['n'], T((j['title'][0].split(': ', 1)[1], j['title'][1].split(': ', 1)[1])), statchip(j['id']), cc, T(ct), T(d), j['id']))
     o.append('<ol class="jobs">%s</ol>' % ''.join(cards))
+    o.append('<h3>%s</h3><ul class="found">%s</ul><p class="cap">%s <a href="%s#line">%s</a></p>' % (T(("What the Dec 4 walk found", "Lo que se encontró en la subida del 4 de dic.")),
+        ''.join('<li><b>%s</b> %s</li>' % (T(a), T(b)) for a, b in FOUND),
+        T(("The whole line, part by part, is on the plan page:", "La línea completa, parte por parte, está en la página del plan:")), MAIN, T(("the line from the stream down", "la línea desde el arroyo para abajo"))))
 
-    o.append('<h3>%s</h3><p>%s</p>' % (T(("The water goes off twice", "El agua se va dos veces")), T(("The house has no stored water yet, so every hour with the line open is an hour without water. The work is grouped so that this happens only twice.", "La casa todavía no tiene agua guardada, así que cada hora con la línea abierta es una hora sin agua. El trabajo está agrupado para que eso pase solo dos veces."))))
+    o.append('<h3>%s</h3><p>%s</p>' % (T(("When the water goes off", "Cuándo se va el agua")), T(("The house has no stored water yet, so every hour with the line shut is an hour without water. The work is grouped to keep those hours few. The water is shut off at the blue-lever valve by the intake.", "La casa todavía no tiene agua guardada, así que cada hora con la línea cerrada es una hora sin agua. El trabajo está agrupado para que esas horas sean pocas. El agua se corta en la llave de palanca azul junto a la toma."))))
     tl = [
-     ('bad', ("First outage, overnight", "Primer corte, de un día para otro"), ("Jobs 1 and 2 share it. The intake comes out of the pool, the leak is glued, and the intake is rebuilt while the glue rests. The water returns the next morning.", "Lo comparten los Trabajos 1 y 2. La toma se saca del charco, se pega el bote de agua y la toma se rehace mientras el pegamento descansa. El agua vuelve a la mañana siguiente.")),
+     ('ok', ("First outage: done Dec 4", "Primer corte: hecho el 4 de dic."), ("Job 1. The valve was closed for about an hour while the damaged piece was cut out and the new one glued in.", "Trabajo 1. La llave estuvo cerrada como una hora mientras se cortaba el pedazo dañado y se pegaba el nuevo.")),
+     ('bad', ("A short outage at the intake, about an hour", "Un corte corto en la toma, como una hora"), ("The side stub is capped and the glue rests. Step 6 of Job 2, when the bucket goes in, can share it once the bucket is in hand.", "Se le tapa la punta al tubito y el pegamento descansa. El paso 6 del Trabajo 2, cuando entra la cubeta, puede ir en el mismo corte si ya hay cubeta.")),
      ('ok', ("No outage", "Sin corte"), ("Job 3. The tinaco is not connected, so it gets repaired at any pace.", "Trabajo 3. El tinaco no está conectado, así que se arregla sin apuro.")),
-     ('bad', ("Second outage, half a day or overnight", "Segundo corte, medio día o una noche"), ("Job 4. Everything that can be glued ahead is glued ahead with the water on. The water goes off only to join the new pipework to the line.", "Trabajo 4. Todo lo que se pueda pegar antes se pega antes, con agua en la casa. El agua se corta solo para empatar la tubería nueva con la línea.")),
+     ('bad', ("Last outage, half a day or overnight", "Último corte, medio día o una noche"), ("Job 4. Everything that can be glued ahead is glued ahead with the water on. The water goes off only to join the new pipework to the line.", "Trabajo 4. Todo lo que se pueda pegar antes se pega antes, con agua en la casa. El agua se corta solo para empatar la tubería nueva con la línea.")),
      ('ok', ("After that", "Después de eso"), ("Job 5, with the water on. And from then on, closing two valves at the tinaco shuts off the house, with no climb to the stream.", "Trabajo 5, con agua. Y de ahí en adelante, cerrando dos llaves en el tinaco se le corta el agua a la casa, sin subir al arroyo.")),
     ]
     o.append('<ol class="tl">%s</ol>' % ''.join('<li class="%s"><b>%s</b><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in tl))
@@ -327,12 +366,13 @@ def start_section():
     o.append(F['joint'])
 
     miss = [
+     (("PVC caps, 1/2 in and 3/4 in, one of each", "Tapones de PVC, de 1/2 y de 3/4, uno de cada uno"), NEXTTRIP, ("Capping the open side stub. Both sizes are bought because the tube has not been measured.", "Taparle la punta al tubito abierto. Se compran los dos tamaños porque el tubito no se ha medido.")),
      (("5 gallon bucket with lid", "Cubeta de 5 galones con tapa"), MISSING, ("Job 2, steps 1, 4, 6 and 7. The rest of Job 2 goes ahead without it.", "Trabajo 2, pasos 1, 4, 6 y 7. Lo demás del Trabajo 2 se hace sin ella.")),
      (("Pressure gauge and its three mounting pieces", "Manómetro y sus tres piezas de montaje"), NEXTTRIP, ("Only the pressure readings in Job 5. Nothing else waits for it.", "Solo las lecturas de presión del Trabajo 5. Nada más depende de eso.")),
      (("Polyurethane sealant", "Sellador de poliuretano"), ("replaced: clear silicone bought", "cambiado: se compró silicón transparente"), ("Nothing. It is needed only if the tinaco gets a bolted patch.", "Nada. Solo hace falta si el tinaco lleva parche con tornillos.")),
     ]
     o.append('<h3>%s</h3><p>%s</p><table><tr><th>%s</th><th>%s</th></tr>%s</table>' % (T(("Parts: what is still missing", "Piezas: lo que todavía falta")),
-        T(("The parts from the buy list are in hand, with three exceptions. Each job lists its own parts, to be counted before the job starts.", "Las piezas de la lista de compras ya están, con tres excepciones. Cada trabajo trae su propia lista, para contarlas antes de empezar.")),
+        T(("The parts from the buy list are in hand, with four exceptions. Each job lists its own parts, to be counted before the job starts.", "Las piezas de la lista de compras ya están, con cuatro excepciones. Cada trabajo trae su propia lista, para contarlas antes de empezar.")),
         T(("Item", "Pieza")), T(("What it holds up", "Qué detiene")),
         ''.join('<tr><td>%s<br><span class="chip %s">%s</span></td><td>%s</td></tr>' % (T(a), 'bad' if b in (MISSING, NEXTTRIP) else 'p3', T(b), T(c)) for a, b, c in miss)))
 
@@ -376,6 +416,15 @@ svg{display:block;width:100%;height:auto}
 .chip{display:inline-block;font-size:.95rem;font-weight:600;line-height:1.25;padding:1px 9px;border-radius:4px;border:2px solid var(--ink);background:#fff}
 .chip.bad{background:var(--truper);border-color:var(--truper);color:#fff}
 .chip.p3{border-style:dashed}
+.chip.dn{background:var(--agua);border-color:var(--agua);color:#fff}.chip.prg{background:var(--casa)}
+.box.stat{border-left-width:10px;border-left-color:var(--casa)}.box.stat.dn{border-color:var(--agua)}
+.box.stat h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.box.stat h3 small{font:400 .95rem "Atkinson Hyperlegible",sans-serif;color:var(--mut)}
+.box.stat .left{font-weight:700}
+.now{list-style:none;padding:0;margin:0}.now li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:0;padding:8px 0;border-top:1px solid var(--rule)}.now li:first-child{border-top:0}.now .chip{margin-top:2px;white-space:nowrap}
+.go{display:inline-block;margin:6px 0 2px;padding:9px 14px 10px;background:var(--casa);color:var(--ink);border:2px solid var(--ink);border-radius:5px;font:700 1.2rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}
+.found{padding-left:20px}.found li{margin:8px 0}.found b{color:var(--agua)}
+.side{margin:34px 0 0;padding-top:6px;border-top:6px solid var(--casa);scroll-margin-top:8px}.side>h3{font-size:1.75rem;color:var(--agua);margin-top:14px}
+.jt .chip{margin-right:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .box{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:12px 14px;margin:14px 0}
 .box h3{margin:0 0 6px}.box>p:last-child,.box>ul:last-child{margin-bottom:0}
@@ -488,13 +537,14 @@ function show(scroll){const h=(location.hash||'').slice(1);let pg=PAGES.indexOf(
  if(!pg){const el=h&&document.getElementById(h),sec=el&&el.closest('.pg');pg=sec?sec.id:'start'}
  PAGES.forEach(p=>{document.getElementById(p).hidden=p!==pg});
  $$('a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(scroll&&(h===pg||!h))window.scrollTo(0,0)}
+ if(scroll&&(h===pg||!h))window.scrollTo(0,0);
+ else if(h&&h!==pg){const t=document.getElementById(h);if(t)t.scrollIntoView()}}
 window.addEventListener('hashchange',()=>show(true));
 /* ticks stay on this phone */
 let st={};try{st=JSON.parse(localStorage.getItem('wsgw')||'{}')}catch(e){}
 function prog(){$$('[data-prog]').forEach(e=>{const b=$$('input[data-step="'+e.dataset.prog+'"]'),n=b.filter(x=>x.checked).length;
  e.textContent=n?(lang==='es'?n+' de '+b.length+' pasos hechos':n+' of '+b.length+' steps done'):(lang==='es'?b.length+' pasos':b.length+' steps')})}
-$$('input[data-k]').forEach(c=>{c.checked=!!st[c.dataset.k];const li=c.closest('.stp');if(li)li.classList.toggle('done',c.checked);
+$$('input[data-k]').forEach(c=>{c.checked=(c.dataset.k in st)?!!st[c.dataset.k]:c.hasAttribute('data-def');const li=c.closest('.stp');if(li)li.classList.toggle('done',c.checked);
  c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;if(li)li.classList.toggle('done',c.checked);try{localStorage.setItem('wsgw',JSON.stringify(st))}catch(e){}prog()})});
 let rec={};try{rec=JSON.parse(localStorage.getItem('wsgw_rec')||'{}')}catch(e){}
 $$('.rec input').forEach(i=>{if(rec[i.id])i.value=rec[i.id];i.addEventListener('input',()=>{rec[i.id]=i.value;try{localStorage.setItem('wsgw_rec',JSON.stringify(rec))}catch(e){}})});

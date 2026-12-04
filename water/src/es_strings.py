@@ -221,18 +221,19 @@ None,  # sources line: built from the English by replacement in build.py
 SRC_REPL = [
 ("Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (", "Lluvia normal de Villa Altagracia: ONAMET, publicado por el Ministerio de Agricultura ("),
 (">table</a>", ">tabla</a>"),
-("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
- "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
-(") and belong to them. Prepared Dec 2, 2026. Updated Dec 3.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 3 de diciembre."),
+("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS and a GPS track walked on Dec 4, 2026. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
+ "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular y un recorrido con GPS hecho el 4 de diciembre de 2026. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
+(") and belong to them. Prepared Dec 2, 2026. Updated Dec 4.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 4 de diciembre."),
 ]
 # Buy list: group titles, then per item [technical name, why, quantity override]
 LES = {"g": [
-["Reparación del bote de agua", "Hace falta todo. Es el trabajo principal."],
+["Reparación del bote de agua", "Hecho el 4 de dic. Estas piezas ya se usaron."],
 ["Mejor toma", "Barato, y ataca el problema de que se tapa."],
 ["Reparar y conectar el tinaco", "Solo hace falta si el tinaco pasa la prueba del dedo. Este grupo puede esperar unos días."],
 ["Tubo del tinaco a los filtros", "La cantidad depende de los pasos contados."],
 ["Cositas que se pagan solas", ""]],
 "i": {
+"b7": ["Tapones lisos de PVC, de 1/2 y de 3/4 de pulgada", "Para el tubito abierto junto a la toma. Los dos tamaños, porque el tubito todavía no se ha medido.", "1 de cada uno"],
 "a1": ["Acople liso de PVC para presión, 1 pulgada", "Dos para la reparación y uno de repuesto. También le dicen cople o unión lisa."],
 "a2": ["Tubo de PVC de presión (SCH 40), 1 pulgada, un tubo entero", "19 pies. El bote de agua necesita un pie; lo demás se usa en el tinaco."],
 "a3": ["Cemento solvente para PVC, lata pequeña", "También lo venden como cemento PVC. Tiene que ser una lata nueva; el pegamento viejo se pone espeso y no pega."],
@@ -283,3 +284,101 @@ ES_NEW = {
 "<b>After the Dec 3 trip.</b> The bucket and a hose-thread gauge were not found. Clear silicone was bought in place of the polyurethane sealant. The gauge now goes in the line ahead of the filters, which needs three small pieces, listed in the last group.":
  "<b>Después del viaje del 3 de dic.</b> No aparecieron la cubeta ni un manómetro con rosca de manguera. Se compró silicón transparente en lugar del sellador de poliuretano. El manómetro ahora va en la línea antes de los filtros, y para eso hacen falta tres piezas pequeñas que están en el último grupo.",
 }
+
+# Dec 4, 2026: leak repaired, intake screened, line walked part by part
+ES_NEW.update({
+P(1, "Intake in the stream", '<span class="chip ok">mesh on Dec 4</span>'): P(1, "Toma en el arroyo", '<span class="chip ok">con malla desde el 4 de dic.</span>'),
+P(2, "Upper line, 3 in stepping down", '<span class="chip bad">one open stub</span>'): P(2, "Línea de arriba, de 3 pulgadas y bajando", '<span class="chip bad">un tubito abierto</span>'),
+P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(3, "Bote de agua en el tubo de 1 pulgada", '<span class="chip p1">arreglado el 4 de dic.</span>'),
+"<b>Update, Dec 4.</b> The leak is repaired: the damaged piece was cut out and a new one glued in with couplings, and water reaches the house. The inlet pipe at the stream has its mesh and its cap. The walk up the hill also mapped the line part by part and turned up an open side stub by the intake, which gets capped on the next trip.":
+ "<b>Novedades del 4 de dic.</b> El bote de agua está arreglado: se cortó el pedazo dañado y se pegó uno nuevo con coplings, y a la casa le llega agua. El tubo de la toma en el arroyo ya tiene su malla y su tapón. En la subida también se recorrió la línea parte por parte y apareció un tubito abierto junto a la toma, que se tapa en la próxima subida.",
+'<a href="#line">The line from the stream down</a><br><a href="%s">Where each job stands</a>' % _W:
+ '<a href="#line">La línea desde el arroyo para abajo</a><br><a href="%s">Cómo va cada trabajo</a>' % _W,
+"<b>Pressure</b>Comes from height or from a pump. The stream sits 115 to 150 ft above the house, so the height is there. A leak wasted it until Dec 4. A long thin pipe still does.":
+ "<b>Presión</b>Viene de la altura o de una bomba. El arroyo está de 115 a 150 pies más arriba que la casa, así que altura hay. Un bote de agua la desperdició hasta el 4 de dic. Un tubo largo y fino la sigue desperdiciando.",
+"Until Dec 4, a hole near the top of the line dumped water on the ground. What remains: the last 1,500 ft or so runs in pipe about 1 in wide, and an open side stub by the intake lets water out.":
+ "Hasta el 4 de dic., un hoyo cerca del comienzo de la línea botaba el agua al suelo. Lo que queda: los últimos 1,500 pies, más o menos, van en un tubo de como 1 pulgada, y por un tubito abierto junto a la toma se bota agua.",
+'Leak repair <span class="chip p1">done Dec 4</span><br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span>':
+ 'Reparación del bote de agua <span class="chip p1">hecho el 4 de dic.</span><br>Tapón en el tubito abierto <span class="chip p1">fase 1</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
+'<span class="pin">1</span>Intake <span class="chip ok">mesh on Dec 4</span>': '<span class="pin">1</span>Toma <span class="chip ok">con malla desde el 4 de dic.</span>',
+"A 3 in pipe with half-inch holes, lying in the pool behind a small dam. Since Dec 4 it is wrapped in mesh with its end capped. The pool was nearly dry on Dec 1 and running again after rain on Dec 4.":
+ "Un tubo de 3 pulgadas con hoyos de media pulgada, acostado en el charco detrás de una represita. Desde el 4 de dic. está forrado con malla y con la punta tapada. El charco estaba casi seco el 1 de dic. y el 4 volvió a correr después de la lluvia.",
+'<span class="pin">2</span>Upper line <span class="chip bad">one open stub</span>': '<span class="pin">2</span>Línea de arriba <span class="chip bad">un tubito abierto</span>',
+"3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. It was walked part by part on Dec 4; the list is further down.":
+ "Tubo de 3 pulgadas que baja a 2 y después a pulgada y media, con una llave de paso, un registro con tapón y una llavecita de desagüe en el camino. Se recorrió parte por parte el 4 de dic.; la lista está más abajo.",
+"Answered Dec 4: the second pipe lying alongside is a spare length, not part of the system.":
+ "Aclarado el 4 de dic.: el segundo tubo que estaba al lado es un pedazo de repuesto, no es parte del sistema.",
+'Shutoff valve <span class="chip ok">found Dec 4</span>': 'Llave de paso <span class="chip ok">apareció el 4 de dic.</span>',
+"A ball valve with a blue lever on the pipe just below the intake. Closing it turns the water off for any work on the hill. Lever along the pipe is open, lever across is closed.":
+ "Una llave de bola de palanca azul en el tubo, un chin más abajo de la toma. Cerrándola se corta el agua para cualquier trabajo en la loma. Palanca a lo largo del tubo es abierta; palanca atravesada es cerrada.",
+'Open side stub <span class="chip bad">cap it next</span>': 'Tubito abierto <span class="chip bad">lo próximo: taparlo</span>',
+"Where the pipe crosses the stream bed, a short branch steps down to a thin open tube and lets water out. A branch jammed into it on Dec 4 holds for now. A glued cap replaces it on the next trip.":
+ "Donde el tubo cruza el arroyo sale a un lado un ramalito que se va achicando hasta un tubito abierto, y por ahí se bota agua. La rama que se le metió a presión el 4 de dic. aguanta por ahora. En la próxima subida se cambia por un tapón pegado.",
+'Reducer and drain tap <span class="chip ok">working</span>': 'Reducción y llavecita de desagüe <span class="chip ok">funciona</span>',
+"The 1 1/2 in pipe steps down to about 1 in here, about 300 ft above the leak repair. The small tap on the tee leads nowhere: opening it only lets water out, so it stays closed. It can drain the upper line.":
+ "Aquí el tubo de pulgada y media baja a como 1 pulgada, unos 300 pies más arriba del arreglo del bote. La llavecita de la tee no va a ningún sitio: abrirla solo bota agua, así que se queda cerrada. Sirve para vaciar la parte de arriba de la línea.",
+'Older tape repair <span class="chip ok">watch it</span>': 'Arreglo viejo con cinta <span class="chip ok">echarle un ojo</span>',
+"A wrap of black tape about 14 in long on the 1 1/2 in pipe, just above the reducer. It was there before this trip and nobody knows its story. It gets a look for drips on every trip up.":
+ "Un forro de cinta negra de unas 14 pulgadas de largo en el tubo de pulgada y media, un chin más arriba de la reducción. Ya estaba desde antes de este viaje y nadie sabe su historia. Se le echa un ojo por si gotea en cada subida.",
+'<span class="pin">3</span>Leak <span class="chip p1">repaired Dec 4</span>': '<span class="pin">3</span>Bote de agua <span class="chip p1">arreglado el 4 de dic.</span>',
+"A hole about 1/2 in across on top of the 1 in pipe, about 410 ft below the intake, threw a jet 3 to 6 ft high. On Dec 4 the damaged piece was cut out and a new one glued in with two couplings.":
+ "Un hoyo como de 1/2 pulgada en la parte de arriba del tubo de 1 pulgada, unos 410 pies más abajo de la toma, tiraba un chorro de 3 a 6 pies de alto. El 4 de dic. se cortó el pedazo dañado y se pegó uno nuevo con dos coplings.",
+"Still to do: a photo of the finished repair and a dry-finger check of its joints.":
+ "Falta: una foto del arreglo terminado y pasarle un dedo seco a las uniones.",
+"The line from the stream down": "La línea desde el arroyo para abajo",
+"Walked with a GPS track and photos on Dec 4. In order, from the pool to the house:":
+ "Recorrida con GPS y fotos el 4 de dic. En orden, del charco a la casa:",
+"<b>Inlet pipe in the pool.</b> 3 in, drilled, wrapped in mesh, end capped.":
+ "<b>Tubo de la toma en el charco.</b> De 3 pulgadas, con hoyos, forrado con malla y con la punta tapada.",
+"<b>Shutoff valve.</b> Blue lever. Closed for any work on the hill.":
+ "<b>Llave de paso.</b> De palanca azul. Se cierra para cualquier trabajo en la loma.",
+'<b>Stream crossing and the open side stub.</b> The stub lets water out. Plugged with a branch for now. <span class="chip bad">cap it next</span>':
+ '<b>Cruce del arroyo y el tubito abierto.</b> Por el tubito se bota agua. Por ahora está tapado con una rama. <span class="chip bad">lo próximo: taparlo</span>',
+"<b>Cleanout tee.</b> A side opening closed with a threaded plug.":
+ "<b>Tee de registro.</b> Una boca al lado, cerrada con un tapón de rosca.",
+"<b>1 1/2 in pressure pipe.</b> Rated 160 psi. An older wrap of black tape sits on it.":
+ "<b>Tubo de presión de pulgada y media.</b> De 160 libras. Tiene un forro viejo de cinta negra.",
+"<b>Reducer and drain tap.</b> The line steps down to about 1 in. The tap leads nowhere and stays closed.":
+ "<b>Reducción y llavecita de desagüe.</b> La línea baja a como 1 pulgada. La llavecita no va a ningún sitio y se queda cerrada.",
+'<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class="chip p1">done Dec 4</span>':
+ '<b>Tubo de 1 pulgada loma abajo.</b> Unos 300 pies más abajo de la reducción está el arreglo del bote de agua. <span class="chip p1">hecho el 4 de dic.</span>',
+"<b>Tinaco.</b> About 1,000 ft further on. Offline. A garden hose carries the water on from here.":
+ "<b>Tinaco.</b> Unos 1,000 pies más adelante. Fuera de servicio. De aquí en adelante el agua sigue por una manguera de jardín.",
+"<b>Filters and house.</b> About 140 ft on from the tinaco.":
+ "<b>Filtros y casa.</b> Unos 140 pies más adelante del tinaco.",
+"Distances are straight lines between GPS positions, good to about 150 ft under the trees. The pipe itself is longer.":
+ "Las distancias son en línea recta entre posiciones de GPS, que debajo de los árboles fallan hasta por 150 pies. El tubo en sí es más largo.",
+"Height along the line. The intake sits roughly 115 to 150 ft above the house, worth about 50 to 64 psi with the taps closed. Terrain data and a GPS track walked on Dec 4 agree on that range. A gauge reading at the house is what settles it.":
+ "Altura a lo largo de la línea. La toma está más o menos de 115 a 150 pies más arriba que la casa, lo que da de 50 a 64 libras de presión (psi) con las plumas cerradas. Los datos del terreno y un recorrido con GPS hecho el 4 de dic. coinciden en ese rango. Lo que manda es lo que marque el manómetro en la casa.",
+"So far": "Hasta ahora",
+"Dec 4: leak repaired; inlet pipe wrapped in mesh and capped. Next: a cap on the open side stub by the intake.":
+ "4 de dic.: bote de agua arreglado; tubo de la toma forrado con malla y tapado. Lo próximo: un tapón en el tubito abierto junto a la toma.",
+"<b>The height is an estimate.</b> Terrain data and the Dec 4 GPS track agree on 115 to 150 ft, but neither is a measurement. If the gauge reads above 85 psi with taps closed, work stops there until the plan is checked: the pipe and the filter housings have limits.":
+ "<b>La altura es un estimado.</b> Los datos del terreno y el recorrido con GPS del 4 de dic. coinciden en 115 a 150 pies, pero ninguno de los dos es una medición. Si el manómetro marca más de 85 libras con las plumas cerradas, el trabajo se para ahí hasta revisar el plan: el tubo y los vasos de los filtros tienen su límite.",
+"<b>Two numbers are still needed before the next trip to the store.</b>":
+ "<b>Todavía hacen falta dos números antes del próximo viaje a la ferretería.</b>",
+"Settled on Dec 4: the pipe at the leak is 1 in, and the 1 in parts fit. Higher up, the line is 1 1/2 in down to a reducer about 300 ft above the repair.":
+ "Aclarado el 4 de dic.: el tubo donde estaba el bote de agua es de 1 pulgada, y las piezas de 1 pulgada le sirvieron. Más arriba la línea es de pulgada y media, hasta una reducción que está unos 300 pies más arriba del arreglo.",
+'<b>After Dec 4.</b> The leak repair parts are used, and the leftover 1 in pipe goes to the tinaco. New on the list: two small PVC caps for the open side stub by the intake, in the "Better intake" group.':
+ '<b>Después del 4 de dic.</b> Las piezas del arreglo del bote ya se usaron, y el tubo de 1 pulgada que sobró va para el tinaco. Nuevo en la lista: dos tapones chiquitos de PVC para el tubito abierto junto a la toma, en el grupo "Mejor toma".',
+"<b>One limit to know before building.</b> The tinaco sits about 15 ft above the filters. That is roughly 6 psi: a slow shower, and maybe not enough to push through three carbon filters. The hillside gives roughly 50 to 64 psi when the line is sound. Without a pump, sending everything through the tinaco would make pressure worse than today. The bypass keeps hill pressure and still leaves a full tank standing by.":
+ "<b>Un límite que hay que conocer antes de armar.</b> El tinaco está unos 15 pies más arriba que los filtros. Eso da más o menos 6 libras: una ducha floja, y puede que no alcance para empujar el agua por tres filtros de carbón. La loma da de 50 a 64 libras cuando la línea está sana. Sin bomba, pasar todo por el tinaco dejaría la presión peor que hoy. El bypass deja usar la presión de la loma y tener de todos modos un tinaco lleno en reserva.",
+P(1, "The flow is stopped at the blue-lever valve by the intake. The damaged piece is cut out with square cuts and the burrs sanded off."):
+ P(1, "El agua se corta en la llave de palanca azul junto a la toma. El pedazo dañado se corta con cortes derechos y se le lijan las rebabas."),
+"Done on Dec 4, on the 1 in pipe about 410 ft below the intake.":
+ "Hecho el 4 de dic., en el tubo de 1 pulgada, unos 410 pies más abajo de la toma.",
+P(3, "The existing drilled 3 in pipe, wrapped in plastic mesh with its open end capped, as it has been since Dec 4, and packed in washed gravel. The gravel filters; the mesh is the backup."):
+ P(3, "El mismo tubo de 3 pulgadas con hoyos que ya está ahí, forrado con malla plástica y con la punta abierta tapada, como está desde el 4 de dic., y rodeado de gravilla lavada. La gravilla filtra; la malla es el respaldo."),
+"Leak repair. Done Dec 4.": "Reparación del bote de agua. Hecho el 4 de dic.",
+"Cap on the open side stub by the intake. Next trip up.": "Tapón en el tubito abierto junto a la toma. En la próxima subida.",
+"Dec 4, 2026. The drilled pipe wrapped in mesh, end capped.": "4 de dic. de 2026. El tubo con hoyos forrado con malla y con la punta tapada.",
+"Shutoff valve": "Llave de paso",
+"Dec 4, 2026. Ball valve with a blue lever, just below the intake.": "4 de dic. de 2026. Llave de bola de palanca azul, un chin más abajo de la toma.",
+"Open side stub": "Tubito abierto",
+"Dec 4, 2026. A branch that steps down to a thin open tube.": "4 de dic. de 2026. Un ramalito que se va achicando hasta un tubito abierto.",
+"Reducer and drain tap": "Reducción y llavecita de desagüe",
+"Dec 4, 2026. The 1 1/2 in pipe steps down, then a tee with a small tap.": "4 de dic. de 2026. El tubo de pulgada y media se achica, y después hay una tee con una llavecita.",
+"Older tape repair": "Arreglo viejo con cinta",
+"Dec 4, 2026. Black tape wrap on the 1 1/2 in pipe.": "4 de dic. de 2026. Forro de cinta negra en el tubo de pulgada y media.",
+"Intake roughly 115 to 150 ft above the house.": "La toma está más o menos de 115 a 150 pies más arriba que la casa.",
+})
