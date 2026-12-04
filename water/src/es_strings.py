@@ -336,8 +336,8 @@ P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(
  '<b>Cruce del arroyo y el tubito abierto.</b> Por el tubito se bota agua. Por ahora está tapado con una rama. <span class="chip bad">lo próximo: taparlo</span>',
 "<b>Cleanout tee.</b> A side opening closed with a threaded plug.":
  "<b>Tee de registro.</b> Una boca al lado, cerrada con un tapón de rosca.",
-"<b>1 1/2 in pressure pipe.</b> Rated 160 psi. An older wrap of black tape sits on it.":
- "<b>Tubo de presión de pulgada y media.</b> De 160 libras. Tiene un forro viejo de cinta negra.",
+"<b>1 1/2 in pipe, thin wall.</b> Printed SDR 41, rated 100 psi, which is plenty this close to the top of the line. An older wrap of black tape sits on it.":
+ "<b>Tubo de pulgada y media, de pared fina.</b> Marcado SDR 41, de 100 libras, que sobra tan cerca del comienzo de la línea. Tiene un forro viejo de cinta negra.",
 "<b>Reducer and drain tap.</b> The line steps down to about 1 in. The tap leads nowhere and stays closed.":
  "<b>Reducción y llavecita de desagüe.</b> La línea baja a como 1 pulgada. La llavecita no va a ningún sitio y se queda cerrada.",
 '<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class="chip p1">done Dec 4</span>':
