@@ -223,15 +223,15 @@ SRC_REPL = [
 (">table</a>", ">tabla</a>"),
 ("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS and a GPS track walked on Dec 4, 2026. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
  "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular y un recorrido con GPS hecho el 4 de diciembre de 2026. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
-(") and belong to them. Prepared Dec 2, 2026. Updated Dec 4.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 4 de diciembre."),
+(") and belong to them. Prepared Dec 2, 2026. Updated Dec 5.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 5 de diciembre."),
 ]
 # Buy list: group titles, then per item [technical name, why, quantity override]
 LES = {"g": [
+["Falta por comprar", "Para el próximo viaje a la ferretería."],
 ["Reparación del bote de agua", "Hecho el 4 de dic. Estas piezas ya se usaron."],
 ["Mejor toma", "Barato, y ataca el problema de que se tapa."],
-["Reparar y conectar el tinaco", "Solo hace falta si el tinaco pasa la prueba del dedo. Este grupo puede esperar unos días."],
-["Tubo del tinaco a los filtros", "La cantidad depende de los pasos contados."],
-["Cositas que se pagan solas", ""]],
+["Reparar y conectar el tinaco", "Solo hace falta si el tinaco pasa la prueba del dedo."],
+["Tubo del tinaco a los filtros", "La cantidad depende de los pasos contados."]],
 "i": {
 "b7": ["Tapones lisos de PVC, de 1/2 y de 3/4 de pulgada", "Para el tubito abierto junto a la toma. Los dos tamaños, porque el tubito todavía no se ha medido.", "1 de cada uno"],
 "a1": ["Acople liso de PVC para presión, 1 pulgada", "Dos para la reparación y uno de repuesto. También le dicen cople o unión lisa."],
@@ -240,7 +240,7 @@ LES = {"g": [
 "a4": ["Sierra de arco para metal, o una hoja nueva", "Y una hoja de papel de lija: una lija."],
 "a5": ["Unión de compresión, 1 pulgada, de respaldo", "Para un tubo que no se deja secar. Sella con gomas."],
 "a6": ["Unión universal, 1 pulgada, opcional", "Deja abrir la línea más adelante sin cortar."],
-"b1": ["Cubeta plástica de 5 galones con tapa", "Cualquier cubeta plástica limpia. Falta conseguirla: en una tienda de pintura o en un colmado casi siempre hay vacías."],
+"b1": ["Cubeta plástica de 5 galones con tapa", "Para el filtro de la toma. Cualquier cubeta plástica limpia. Falta conseguirla: en una tienda de pintura o en un colmado casi siempre hay vacías."],
 "b2": ["Malla plástica fina, como una yarda", "Plástica o de fibra de vidrio. La de metal se pudre en una temporada."],
 "b3": ["Cintillos plásticos negros, una funda", "Los negros aguantan el sol. Sujetan la malla."],
 "b4": ["Tapón de PVC, 3 pulgadas", "Tapa la punta abierta del tubo con hoyos, para que el agua tenga que entrar por los hoyos."],
@@ -263,7 +263,8 @@ LES = {"g": [
 "e1": ["Manómetro de agua de 150 libras (psi), con rosca de 1/4", "El de marca Brown que se vio el 3 de dic. Se monta en la línea antes de los filtros con las piezas de abajo."],
 "e3": ["Bushing reductor, de 1 pulgada a 1/4", "Muchas veces se arma con dos piezas: de 1 a 1/2 y de 1/2 a 1/4. En el mostrador se le enrosca el manómetro para probar que entra bien."],
 "e4": ["Adaptador hembra con rosca, 1 pulgada, y una tee más", "La tee va en la línea justo antes de los filtros. El adaptador se pega en la boca del lado y ahí se enrosca el bushing.", "x1 de cada uno"],
-"e2": ["Cartucho de sedimento, 10 pulgadas, 5 micras", "Va en el primer vaso para que los de carbón dejen de taparse. Puede que haya que buscarlo en una tienda de filtros de agua."],
+"e2": ["Cartucho de sedimento, 10 pulgadas, 5 micras", "Vaso 2, después del de 20 micras. El de carbón se queda en el vaso 3, solo para el sabor. Mismo precio en Ochoa, y ahí también se revisan las micras."],
+"e5": ["Cartucho de sedimento, 10 pulgadas, 20 micras", "Vaso 1, al lado del prefiltro de bronce. RD$78.59 (US$1.27) cada uno en Ferretería Ochoa. El anuncio no dice las micras, así que se revisan en el mostrador. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#station\">Cómo quedan los filtros</a>"],
 }}
 
 # Strings added or changed after the first build (Dec 3, 2026). Keyed by the English text; these win over the ordered list above.
@@ -396,4 +397,76 @@ ES_NEW.update({
  'Agua segura para tomar sin necesitar luz ni presión, y una sola regla: nada de la pluma va a la boca ni a la cubeta de hielo.',
 'E. coli tests of the purifier water come back clean on every visit.':
  'Las pruebas de E. coli del agua del purificador salen limpias en cada visita.',
+})
+
+# Dec 5, 2026: the rule moves to phase 1, three valve positions, D1 filter station, D2 measurements,
+# roles and routines live on the work guide, status line in the hero, shorter "How it goes together".
+_L = lambda a, t: '<a href="%s%s">%s</a>' % (_W, a, t)
+ES_NEW.update({
+'Latest, Dec 4: leak repaired, intake pipe meshed and capped. ' + _L('#log', 'Day-by-day log'):
+ 'Lo último, 4 de dic.: se arregló el bote de agua, y el tubo de la toma ya tiene malla y tapón. ' + _L('#log', 'Lo hecho, día por día'),
+'Side view of the hillside: stream pool at the top, pipe running downhill past the leak repair and the offline tinaco to the house':
+ 'Vista de lado de la loma: el charco del arroyo arriba y el tubo bajando, pasando por el arreglo del bote de agua y el tinaco fuera de servicio, hasta la casa',
+# Why change it
+'Gravel screen at the intake, then a 20 µm and a 5 µm sediment cartridge ahead of the carbon, which stays for taste only <span class="chip p1">phase 1</span><br>' + _L('#station', 'Filter station setup'):
+ 'Filtro de gravilla en la toma, y después un cartucho de sedimento de 20 micras y uno de 5 micras antes del de carbón, que se queda solo para el sabor <span class="chip p1">fase 1</span><br>' + _L('#station', 'Cómo quedan los filtros'),
+'Nothing from the tap goes in a mouth or an ice tray, and labels on the taps and the freezer say so <span class="chip p1">now</span><br>A gravity purifier in the kitchen for all drinking water <span class="chip p3">phase 3</span><br>Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled.':
+ 'Nada de la pluma va a la boca ni a la bandeja de hielo, y los letreros en las plumas y en el congelador lo dicen <span class="chip p1">ahora</span><br>Un purificador por gravedad en la cocina para toda el agua de tomar <span class="chip p3">fase 3</span><br>Hasta que llegue el purificador, el agua para tomar, el café, cocinar y el hielo sale de botellón, o se hierve.',
+# The system today
+'A brass pre-filter, then three housings holding carbon cartridges, on the outside wall. Everything in the house and yard shares this one line. Phase 1 puts a 20 µm and a 5 µm sediment cartridge in the first two housings. ' + _L('#station', 'Filter station setup'):
+ 'Un prefiltro de bronce y después tres vasos de filtro con cartuchos de carbón, en la pared de afuera. Todo lo de la casa y el patio sale de esta misma línea. En la fase 1, los dos primeros vasos pasan a llevar un cartucho de sedimento de 20 micras y uno de 5 micras. ' + _L('#station', 'Cómo quedan los filtros'),
+'Seven more photos from the line and the house': 'Siete fotos más de la línea y de la casa',
+# The plan
+'The rule': 'La regla',
+'<b>Nothing from the tap goes in a mouth or an ice tray.</b> Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled. Each tap gets a label, <b lang="es">NO PARA TOMAR NI PARA HIELO</b>, and the freezer one that says <b lang="es">HIELO SOLO CON AGUA DE BOTELLÓN</b>.':
+ '<b>Nada de la pluma va a la boca ni a la bandeja de hielo.</b> Hasta que llegue el purificador, el agua para tomar, el café, cocinar y el hielo sale de botellón, o se hierve. Cada pluma lleva un letrero, <b lang="es">NO PARA TOMAR NI PARA HIELO</b>, y el congelador uno que dice <b lang="es">HIELO SOLO CON AGUA DE BOTELLÓN</b>.',
+'The leak gets sealed. A gravel intake goes in and the dam gets patched. The tinaco is repaired and connected on a bypass. A 20 µm and a 5 µm sediment cartridge go ahead of the carbon in the filters. ' + _L('#station', 'Filter station setup'):
+ 'Se tapa el bote de agua. Se arma la toma con gravilla y se remienda la represita. Se repara el tinaco y se conecta con un bypass. En los filtros, un cartucho de sedimento de 20 micras y uno de 5 micras van antes del de carbón. ' + _L('#station', 'Cómo quedan los filtros'),
+'Stronger taps. A full tank standing by for dry or muddy days. Valves to learn: three positions for everyday life (normal, stream low, stream muddy) and one for repairs.':
+ 'Más presión en las plumas. Un tinaco lleno en reserva para los días de seca o de agua sucia. Llaves que hay que aprenderse: tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos.',
+'The gauge ahead of the filters reads 30 psi or more with two taps open, and filters last weeks between changes. The labels are up, and ice comes only from botellón water.':
+ 'El manómetro antes de los filtros marca 30 libras o más con dos plumas abiertas, y los filtros duran semanas entre un cambio y otro. Los letreros están puestos, y el hielo sale solo de agua de botellón.',
+'A gravity purifier is bought for the kitchen, and it makes all drinking, cooking and ice water. A fence keeps cattle out of the last few hundred feet above the intake. <a href="%s#plan">The drinking water plan</a>' % _D:
+ 'Se compra un purificador por gravedad para la cocina, que da toda el agua para tomar, cocinar y hacer hielo. Una cerca mantiene el ganado fuera de los últimos cientos de pies arriba de la toma. <a href="%s#plan">El plan del agua de tomar</a>' % _D,
+'Safe drinking water with no power or pressure needed. Botellones stay as the backup.':
+ 'Agua segura para tomar, sin necesitar luz ni presión. Los botellones quedan de respaldo.',
+'<b>Pressure, all taps closed:</b> the true height of the stream above the house, about 23 ft for every 10 psi. Above 85 psi, work stops until the plan is checked: the pipe and the filter housings have limits.':
+ '<b>Presión, con todas las plumas cerradas:</b> la altura real del arroyo sobre la casa, unos 23 pies por cada 10 libras. Por encima de 85 libras, el trabajo se para hasta revisar el plan: el tubo y los vasos de los filtros tienen su límite.',
+'<b>Pressure, two taps open:</b> above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump.':
+ '<b>Presión, con dos plumas abiertas:</b> por encima de 30 libras, el tubo está bien. Por debajo de 15, el tubo de abajo es el que ahoga la línea, y toca ponerlo más gordo o apoyarse en la bomba.',
+'<b>Line supply:</b> seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full.':
+ '<b>Lo que da la línea:</b> segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Menos de 2 minutos y medio quiere decir que la línea mantiene el tinaco lleno.',
+'<b>Kitchen tap flow:</b> seconds to fill a 1 gallon jug from the kitchen tap opened all the way, in Direct mode and in Tinaco mode. Gallons per minute = 60 ÷ seconds, the baseline for every later change.':
+ '<b>Chorro de la pluma de la cocina:</b> segundos para llenar un galón con la pluma de la cocina abierta completa, en modo directo y en modo tinaco. Galones por minuto = 60 ÷ segundos, la base para comparar cada cambio que venga después.',
+'<b>Thumb test,</b> pressed hard beside the torn hole in the tinaco: plastic that flexes can be repaired; plastic that cracks or flakes means a new tank.':
+ '<b>Prueba del dedo,</b> apretando duro al lado del hoyo roto del tinaco: si el plástico cede, se puede reparar; si se raja o se descascara, hace falta un tinaco nuevo.',
+'Pressure is read on the gauge ahead of the filters, once it is in. Every number goes in the paper log on the wall by the filters. ' + _L('#record', 'How each one is measured'):
+ 'La presión se lee en el manómetro antes de los filtros, cuando esté puesto. Cada número se apunta en la hoja de registro de la pared de los filtros. ' + _L('#record', 'Cómo se mide cada uno'),
+'Everyone at the house follows the rule and knows the three everyday valve positions. The groundskeeper builds phase 1 and keeps up the routines, and the project lead (Chris) decides, buys the parts and checks each job. ' + _L('#roles', 'Who does what, in full'):
+ 'Todos en la casa siguen la regla y se saben las tres posiciones de las llaves para el día a día. El encargado arma la fase 1 y lleva las rutinas, y quien dirige el proyecto (Chris) decide, compra las piezas y revisa cada trabajo. ' + _L('#roles', 'Quién hace qué, completo'),
+"The upkeep is small and mostly the groundskeeper's: the intake gravel after heavy rain, a monthly check written in the log by the filters, and a tinaco flush every three months. " + _L('#routines', 'All the routines'):
+ 'El mantenimiento es poco y casi todo le toca al encargado: la gravilla de la toma después de un aguacero, una revisión cada mes apuntada en la hoja de los filtros, y botar el lodo del tinaco cada tres meses. ' + _L('#routines', 'Todas las rutinas'),
+'<b>The height is an estimate.</b> Terrain data and the Dec 4 GPS track agree on 115 to 150 ft, but neither is a measurement. The first gauge reading settles it.':
+ '<b>La altura es un estimado.</b> Los datos del terreno y el recorrido con GPS del 4 de dic. coinciden en 115 a 150 pies, pero ninguno de los dos es una medición. La primera lectura del manómetro lo aclara.',
+# Buy list
+'Already bought': 'Ya comprado',
+'Pipe sizes by outside width': 'Medidas del tubo por el ancho de afuera',
+'Sources and credits': 'Fuentes y créditos',
+'<b>Two numbers are still needed before the next trip to the store:</b> the steps from the tinaco to the filters (one 19 ft length of pipe is about 7 steps), and the widest part of the torn hole in the tinaco, which the repair fitting has to cover.':
+ '<b>Todavía hacen falta dos números antes del próximo viaje a la ferretería:</b> los pasos del tinaco a los filtros (un tubo de los que venden, de 19 pies, son unos 7 pasos), y la parte más ancha del hoyo roto del tinaco, que la pieza de reparación tiene que tapar.',
+# How it goes together
+'Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. ' + _L('#test', 'The valve card'):
+ 'Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos. Nunca la V2 y la V3 abiertas a la vez. ' + _L('#test', 'La tarjeta de las llaves'),
+'The tinaco sits only about 15 ft above the filters, roughly 6 psi, while the hill gives 50 to 64 psi. That is why the tank sits beside the line and the house runs direct on normal days.':
+ 'El tinaco está solo unos 15 pies más arriba que los filtros, más o menos 6 libras, mientras que la loma da de 50 a 64 libras. Por eso el tinaco va al lado de la línea, y la casa va en directo los días normales.',
+'<b>The leak.</b> Done Dec 4: the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. ' + _L('#leak', 'Job 1, step by step'):
+ '<b>El bote de agua.</b> Hecho el 4 de dic.: se cortó el pedazo dañado y se pegó uno nuevo con dos coplings. Falta: una foto y pasarle un dedo seco a las uniones. ' + _L('#leak', 'Trabajo 1, paso a paso'),
+'<b>The intake.</b> A lidded bucket with 1/4 in holes, buried in the deepest spot of the pool and packed with washed gravel, keeps collecting water when the stream runs low. The dam gets patched, and the open side stub a glued cap. ' + _L('#intake', 'Job 2, step by step'):
+ '<b>La toma.</b> Una cubeta con tapa y hoyos de 1/4, enterrada en la parte más honda del charco y llena de gravilla lavada, sigue recogiendo agua cuando el arroyo está bajito. Se remienda la represita, y al tubito abierto se le pega un tapón. ' + _L('#intake', 'Trabajo 2, paso a paso'),
+'<b>The tinaco.</b> When the stream gives less than the house uses, stored water is the only answer. The torn hole becomes the drain, and a new outlet 4 in (10 cm) above the floor leaves the mud below it. ' + _L('#tinaco', 'Job 3, step by step'):
+ '<b>El tinaco.</b> Cuando el arroyo da menos de lo que gasta la casa, la única salida es el agua guardada. El hoyo roto pasa a ser el desagüe, y una salida nueva a 4 pulgadas (10 cm) del fondo deja el lodo abajo. ' + _L('#tinaco', 'Trabajo 3, paso a paso'),
+'<b>Valves and the pipe to the filters.</b> Three valves set the tank beside the line, and 1 in pipe replaces the garden hose. The water goes off only for the final tie-in. ' + _L('#valves', 'Job 4, step by step'):
+ '<b>Las llaves y el tubo a los filtros.</b> Tres llaves ponen el tinaco al lado de la línea, y un tubo de 1 pulgada sustituye la manguera de jardín. El agua se corta solo para el empate final. ' + _L('#valves', 'Trabajo 4, paso a paso'),
+'<b>Test and handover.</b> The sediment cartridges go in, the first numbers go in the log, and everyone at the house switches the valves once. The gauge follows once it is bought. ' + _L('#test', 'Job 5, step by step'):
+ '<b>Prueba y entrega.</b> Se ponen los cartuchos de sedimento, los primeros números se apuntan en la hoja, y cada persona de la casa cambia las llaves una vez. El manómetro va después, cuando se compre. ' + _L('#test', 'Trabajo 5, paso a paso'),
 })
