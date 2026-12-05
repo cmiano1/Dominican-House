@@ -11,14 +11,14 @@
 # and its date heads "Where the work stands" on the work guide.
 # 'next' is the next thing to do: a row in "Where the work stands", with an optional button to its steps.
 STATUS = dict(
-    date='2026-12-04',
-    latest=("leak repaired, intake pipe meshed and capped.",
-            "se arregló el bote de agua, y el tubo de la toma ya tiene malla y tapón."),
+    date='2026-12-05',
+    latest=("side stub closed with a small valve; a broken, taped valve found on the slope, still leaking.",
+            "el tubito del lado se cerró con una llavecita; en la ladera apareció una llave rota, forrada con cinta, que sigue botando agua."),
     next=dict(
         when=("next trip up", "próxima subida"),
-        what=("Cap the open side stub found by the intake. Then a photo and a dry-finger check at the leak repair.",
-              "Taparle la punta al tubito abierto que apareció junto a la toma. Después, una foto y la revisión con el dedo seco en el arreglo del bote."),
-        link=('stub', ("Next: the steps for the side stub", "Lo próximo: los pasos del tubito"))),
+        what=("Replace the broken valve on the slope, part 2 of Job 1. The pipe beside it is measured first, so the new valve is bought in the right size.",
+              "Cambiar la llave rota de la ladera, la segunda parte del Trabajo 1. Primero se mide el tubo de al lado, para comprar la llave nueva de la medida correcta."),
+        link=('hillvalve', ("Next: the steps for the broken valve", "Lo próximo: los pasos de la llave rota"))),
 )
 
 # ------------------------------------------------------------------ JOBS
@@ -43,20 +43,22 @@ JOBS = {
               "Se cortó el pedazo dañado y se pegó un pedazo nuevo de tubo de 1 pulgada con dos coplings."),
              ("The water went back on the same afternoon, within the hour, sooner than the 2 hours of step 7. The joints held and the house has water.",
               "El agua volvió esa misma tarde, en menos de una hora, antes de las 2 horas del paso 7. Las uniones aguantaron y la casa tiene agua.")],
-        left=("Left for the next trip up: a photo of the finished repair, and a dry finger around the four joints with all taps closed.",
-              "Queda para la próxima subida: una foto del arreglo terminado, y pasar un dedo seco por las cuatro uniones con todas las plumas cerradas.")),
+        left=("Left for the next trip up: a photo of the finished repair, and a dry finger around the four joints with all taps closed. Part 2 of this job is next: the broken valve found on the slope on Dec 5. Its steps are further down this page.",
+              "Queda para la próxima subida: una foto del arreglo terminado, y pasar un dedo seco por las cuatro uniones con todas las plumas cerradas. Lo próximo es la segunda parte de este trabajo: la llave rota que apareció en la ladera el 5 de dic. Los pasos están más abajo en esta página.")),
     'intake': dict(
         state='started', date='2026-12-04',
-        note=("The inlet pipe has its mesh and its cap. The bucket, the gravel and the dam patch are still to do.",
-              "El tubo de la toma ya tiene su malla y su tapón. Faltan la cubeta, la gravilla y el remiendo de la represita."),
+        note=("The inlet pipe has its mesh and its cap, and the side stub has had a small valve since Dec 5. The bucket, the gravel and the dam patch are still to do.",
+              "El tubo de la toma ya tiene su malla y su tapón, y el tubito del lado tiene una llavecita desde el 5 de dic. Faltan la cubeta, la gravilla y el remiendo de la represita."),
         did=[("The drilled inlet pipe has its cap and its mesh, held with three black zip ties (step 3).",
               "El tubo con hoyos de la toma ya tiene su tapón y su malla, amarrada con tres tie wraps negros (paso 3)."),
              ("After rain, the pool held water again and the stream was running.",
               "Después de la lluvia, el charco volvió a tener agua y el arroyo estaba corriendo."),
-             ("Found: an open side stub just below the valve that lets water out. A branch is jammed in it for now.",
-              "Se encontró un tubito abierto a un lado, un chin más abajo de la llave, por donde se bota el agua. Por ahora tiene una rama metida a presión.")],
-        left=("Left: cap the side stub (next trip up, steps further down this page), find the bucket, wash the gravel, dig the bucket in and patch the dam.",
-              "Queda: taparle la punta al tubito (próxima subida, los pasos están más abajo en esta página), conseguir la cubeta, lavar la gravilla, enterrar la cubeta y remendar la represita."),
+             ("Found Dec 4: an open side stub just below the valve that let water out. Closed Dec 5 with a reducer, a short thin pipe and a small glue-on ball valve, strapped to the main pipe with zip ties. The valve opened and closed fine and is left closed.",
+              "Se encontró el 4 de dic.: un tubito abierto a un lado, un chin más abajo de la llave, por donde se botaba el agua. Se cerró el 5 de dic. con una reducción, un tubito y una llavecita de bola de las de pegar, amarrados al tubo principal con tie wraps. La llavecita abrió y cerró bien, y se deja cerrada."),
+             ("On Dec 5 the water at the intake was about 7 in (18 cm) deep.",
+              "El 5 de dic. el agua en la toma tenía como 7 pulgadas (18 cm) de hondo.")],
+        left=("Left: find the bucket, wash the gravel, dig the bucket in and patch the dam.",
+              "Queda: conseguir la cubeta, lavar la gravilla, enterrar la cubeta y remendar la represita."),
         steps=[3]),
     'tinaco': dict(state='to do'),
     'valves': dict(state='to do'),
@@ -66,9 +68,12 @@ JOBS = {
 # ------------------------------------------------------------------ STATIONS
 # The chip beside each of the five stations on the plan page: in the hero list and again in "The system today".
 # Chip colours: 'ok' white, 'p1' teal (done), 'bad' orange (needs work), 'off' dark (out of service).
+# Station 3 is the Dec 4 leak itself (its name, photo and text on the plan page), so it keeps "repaired Dec 4". The broken
+# valve found Dec 5 sits further down, between station 3 and the tinaco, where no station is: the plan page shows it in
+# the hero's status line, in "The line from the stream down" and as its own photo card.
 STATIONS = {
     1: ('ok', ("mesh on Dec 4", "con malla desde el 4 de dic.")),         # intake
-    2: ('bad', ("one open stub", "un tubito abierto")),                   # upper line
+    2: ('p1', ("stub closed Dec 5", "tubito cerrado el 5 de dic.")),      # upper line
     3: ('p1', ("repaired Dec 4", "arreglado el 4 de dic.")),             # leak
     4: ('off', ("offline", "fuera de servicio")),                         # tinaco
     5: ('ok', ("working", "funciona")),                                   # filters and house
@@ -78,6 +83,17 @@ STATIONS = {
 # The day-by-day log on the work guide (work.html#log), newest first. Only facts the owner has stated.
 # A day is 'YYYY-MM-DD'; several days that go together are a tuple of them.
 LOG = [
+    ('2026-12-05', [
+        ("The open side stub at the stream crossing was closed: a small valve was glued on, opened and closed to test it, and strapped to the main pipe with zip ties. The valve is left closed.",
+         "Se cerró el tubito abierto del cruce del arroyo: se le pegó una llavecita, se abrió y se cerró para probarla, y se amarró al tubo principal con tie wraps. La llavecita se deja cerrada."),
+        ("On the way back, a broken valve was found on the slope. Someone had taped it earlier, and it still leaks. It will be replaced.",
+         "De regreso, apareció una llave rota en la ladera. Alguien la había forrado con cinta, y todavía bota agua. Se va a cambiar."),
+        ("The pipe shows above ground in a few spots on the slope.",
+         "En algunos sitios de la ladera el tubo se ve por encima de la tierra."),
+        ("The water at the intake was about 7 in (18 cm) deep.",
+         "El agua en la toma tenía como 7 pulgadas (18 cm) de hondo."),
+        ("The walk was tracked with GPS.",
+         "El recorrido se grabó con GPS.")]),
     ('2026-12-04', [
         ("The leak was repaired by cutting out the damaged piece and gluing in a new one with couplings. It no longer leaks.",
          "Se arregló el bote: se cortó el pedazo dañado y se pegó uno nuevo con coplings. Ya no bota agua."),
@@ -85,8 +101,8 @@ LOG = [
          "La llave junto a la toma se cerró como una hora y se volvió a abrir, y el agua llega a la casa."),
         ("The intake pipe was wrapped in mesh and capped.",
          "El tubo de la toma se forró con malla y se le puso tapón."),
-        ("An open side stub at the stream crossing was found and plugged with a branch for now; it gets a glued cap next.",
-         "En el cruce del arroyo apareció un tubito abierto a un lado; por ahora tiene una rama metida, y lo próximo es pegarle un tapón."),
+        ("An open side stub at the stream crossing was found and plugged with a branch for now.",
+         "En el cruce del arroyo apareció un tubito abierto a un lado, y por el momento se le metió una rama."),
         ("The walk up the hill was tracked with GPS.",
          "La subida por la loma se grabó con GPS.")]),
     (('2026-12-02', '2026-12-03'), [

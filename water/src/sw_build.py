@@ -4,8 +4,11 @@
 #     python3 water/src/sw_build.py
 #
 # What the worker does:
-# - Saves the site on the first visit: ./, the pages (casa.html once it exists), the manifest, the icons,
-#   the WhatsApp preview and every image under water/ (src/ excluded).
+# - Saves the site on the first visit: ./, the five pages, the manifest, the icons, the WhatsApp preview and
+#   every image under water/ (src/ excluded), except the journal's own photos and maps (water/journal/).
+# - The journal's photos are saved the first time they are viewed (the "saved copy first" rule for images
+#   below), not on the first visit, so the first download stays small as the journal grows. They count in
+#   the version hash all the same, so a changed journal photo still ships a new cache.
 # - The cache name carries a hash of all those files, so any change to a page or an image ships a new
 #   cache. Files that did not change are copied over from the old cache instead of downloaded again,
 #   which matters on mobile data. An install cut off by weak signal resumes where it stopped.
@@ -21,9 +24,10 @@ import hashlib, html, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WATER = os.path.dirname(HERE)
-PAGES = ['index.html', 'work.html', 'drinking.html', 'casa.html']
+PAGES = ['index.html', 'work.html', 'drinking.html', 'casa.html', 'journal.html']
 IMAGES = ('.jpg', '.jpeg', '.png', '.svg', '.webp', '.gif', '.ico')
 SKIP_DIRS = {'src'}
+LAZY_DIRS = {'journal'}   # images saved when first viewed, not on install
 
 JS = r"""/* Service worker for the water site. Written by water/src/sw_build.py: edit that file, not this one. */
 'use strict';
@@ -174,20 +178,27 @@ def rev(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
 
 
+def images(lazy=False):
+    """Every image under water/ (src/ excluded), relative to water/, sorted: those in LAZY_DIRS when lazy, else the rest."""
+    out = []
+    for root, dirs, files in os.walk(WATER):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
+        for f in sorted(files):
+            if f.lower().endswith(IMAGES):
+                rel = os.path.relpath(os.path.join(root, f), WATER).replace(os.sep, '/')
+                if (rel.split('/')[0] in LAZY_DIRS) == lazy:
+                    out.append(rel)
+    return sorted(out)
+
+
 def precache_list():
-    """Paths relative to water/, in a stable order: pages, manifest, then every image (icons included)."""
+    """Paths relative to water/, in a stable order: pages, manifest, then every image (icons included) outside LAZY_DIRS."""
     out = [p for p in PAGES if os.path.exists(os.path.join(WATER, p))]
     for p in ['index.html', 'manifest.webmanifest']:
         if not os.path.exists(os.path.join(WATER, p)):
             raise SystemExit('sw_build: missing water/%s' % p)
     out.append('manifest.webmanifest')
-    imgs = []
-    for root, dirs, files in os.walk(WATER):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
-        for f in sorted(files):
-            if f.lower().endswith(IMAGES):
-                imgs.append(os.path.relpath(os.path.join(root, f), WATER).replace(os.sep, '/'))
-    return out + sorted(imgs)
+    return out + images()
 
 
 def font_css(pages):
@@ -204,15 +215,18 @@ def font_css(pages):
 def build():
     paths = precache_list()
     entries = [['./', rev(os.path.join(WATER, 'index.html'))]] + [[p, rev(os.path.join(WATER, p))] for p in paths]
+    lazy = [[p, rev(os.path.join(WATER, p))] for p in images(lazy=True)]
     fonts = font_css([p for p in paths if p.endswith('.html')])
-    version = hashlib.sha256((JS + json.dumps(entries) + json.dumps(fonts)).encode()).hexdigest()[:12]
+    # the journal's photos are not precached, but a change to one still makes a new version (and so a fresh copy)
+    version = hashlib.sha256((JS + json.dumps(entries) + json.dumps(fonts) + (json.dumps(lazy) if lazy else '')).encode()).hexdigest()[:12]
     pre = '[\n' + ',\n'.join('  ' + json.dumps(e) for e in entries) + '\n]'
     js = JS.replace('__VERSION__', version).replace('__PRECACHE__', pre).replace('__FONT_CSS__', json.dumps(fonts, indent=2))
     with open(os.path.join(WATER, 'sw.js'), 'w', encoding='utf-8') as fh:
         fh.write(js)
     size = sum(os.path.getsize(os.path.join(WATER, p)) for p in paths)
-    print('sw.js: version %s, %d files precached (%.2f MB), %d font stylesheets'
-          % (version, len(entries), size / 1e6, len(fonts)))
+    lsize = sum(os.path.getsize(os.path.join(WATER, p)) for p, _ in lazy)
+    print('sw.js: version %s, %d files precached (%.2f MB), %d font stylesheets; %d journal pictures saved when viewed (%.2f MB)'
+          % (version, len(entries), size / 1e6, len(fonts), len(lazy), lsize / 1e6))
     return version
 
 

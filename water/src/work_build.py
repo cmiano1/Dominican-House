@@ -9,6 +9,8 @@ from work_content import *
 import data_render as DR
 SD = DR.SD
 
+JOURNAL_URL = 'https://cmiano1.github.io/Dominican-House/water/journal.html'
+
 def T(p):
     """Bilingual inline text."""
     if isinstance(p, str): return p
@@ -127,7 +129,7 @@ F['fit'] = fig('''<svg viewBox="0 -2 360 156" %s>
 <path class="k" style="stroke:#d9480f;stroke-width:3" d="M96 92V126M130 92V126M230 92V126M264 92V126"/>
 %s%s</svg>''' % (aria(("Measuring the gap and the dry fit with four marks", "Se mide el hueco y se prueba en seco con cuatro marcas")),
     tx(180, 16, ("gap", "hueco"), 'middle'),
-    tx(180, 78, ("new piece = gap minus 1/4 in (5 mm)", "pedazo nuevo = hueco menos 1/4 (5 mm)"), 'middle'),
+    tx(180, 78, ("new piece = gap minus 1/4 in (6 mm)", "pedazo nuevo = hueco menos 1/4 (6 mm)"), 'middle'),
     tx(180, 146, ("a mark at each coupling edge", "una marca en cada borde de copling"), 'middle')),
     cap=("Top: the gap between the cut ends. Bottom: the dry fit, with a marker line at each coupling edge. During gluing, a joint is home when its mark is back at the edge.", "Arriba: el hueco entre las puntas cortadas. Abajo: la prueba en seco, con una raya de marcador en el borde de cada copling. Al pegar, una unión llegó al fondo cuando su marca vuelve al borde."))
 
@@ -303,18 +305,27 @@ def statbox(jid):
     if not log: return ''
     o = ['<div class="box stat %s"><h3>%s %s</h3><ul>%s</ul>' % (cls, statchip(jid), T(("What was done", "Lo que se hizo")), ''.join('<li>%s</li>' % T(l) for l in log))]
     if left: o.append('<p class="left">%s</p>' % T(left))
-    if jid in SIDE: o.append('<p><a class="go" href="#%s">%s</a></p>' % (SIDE[jid]['id'], T(("Go to the steps for the side stub", "Ir a los pasos del tubito"))))
+    sj = SIDE.get(jid)
+    if sj and sj.get('go'): o.append('<p><a class="go" href="#%s">%s</a></p>' % (sj['id'], T(sj['go'])))
     o.append('</div>'); return ''.join(o)
 
 def side_section(sj):
+    """A side job inside a job's page (work_content.SIDE): one still to do has its checks, parts, steps and finish line;
+    one that is done has a "What was done" box instead."""
     o = ['<div class="side" id="%s">' % sj['id']]
     o.append('<h3>%s</h3>' % T(sj['title']))
     o.append(chips(sj['chips']))
-    o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("Why.", "Por qué.")), T(sj['why'])))
+    if sj.get('did'):
+        o.append('<div class="box stat dn"><h3>%s</h3><ul>%s</ul>%s</div>' % (T(("What was done", "Lo que se hizo")), ''.join('<li>%s</li>' % T(l) for l in sj['did']),
+            '<p class="left">%s</p>' % T(sj['left']) if sj.get('left') else ''))
+    for lbl, key in ((("Why.", "Por qué."), 'why'), (("Where.", "Dónde."), 'where')):
+        if sj.get(key): o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(lbl), T(sj[key])))
     o.append('<div class="phs n%d">%s</div>' % (len(sj['photos']), ''.join(photo(*p) for p in sj['photos'])))
-    o.append('<ul class="parts">%s</ul><p class="cap">%s</p>' % (''.join(partcard(*p) for p in sj['parts']), T(sj['tools'])))
-    o.append('<ol class="steps">%s</ol>' % ''.join(step(sj, i + 1, s) for i, s in enumerate(sj['steps'])))
-    o.append('<div class="box donebox"><h3>%s</h3><p>%s</p></div>' % (T(("This is done when", "Esto está terminado cuando")), T(sj['done'])))
+    if sj.get('decision'): o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("The decision.", "La decisión.")), T(sj['decision'])))
+    if sj.get('gate'): o.append(gate(sj))
+    if sj.get('parts'): o.append('<ul class="parts">%s</ul><p class="cap">%s</p>' % (''.join(partcard(*p) for p in sj['parts']), T(sj['tools'])))
+    if sj.get('steps'): o.append('<ol class="steps">%s</ol>' % ''.join(step(sj, i + 1, s) for i, s in enumerate(sj['steps'])))
+    if sj.get('done'): o.append('<div class="box donebox"><h3>%s</h3><p>%s</p></div>' % (T(("This is done when", "Esto está terminado cuando")), T(sj['done'])))
     o.append('</div>'); return ''.join(o)
 
 def job_section(job):
@@ -364,7 +375,7 @@ def record_section():
     return ''.join(o)
 
 JOBDESC = {
- 'leak': (("Stops the water lost on the hill. The biggest gain for the least money.", "Para el agua que se pierde en la loma. Lo que más rinde por menos dinero."), (("water off", "sin agua"), 'bad')),
+ 'leak': (("Stops the water lost on the hill. Part 2, the broken valve found on Dec 5, is next.", "Para el agua que se pierde en la loma. La segunda parte, la llave rota que apareció el 5 de dic., es lo próximo."), (("water off", "sin agua"), 'bad')),
  'intake': (("Keeps leaves and sand out of the line, and keeps collecting when the stream is low.", "No deja entrar hojas ni arena a la línea, y sigue recogiendo agua cuando el arroyo está bajito."), (("same outage", "mismo corte"), 'bad')),
  'tinaco': (("Puts stored water back. The tank is offline today, so nobody loses water while it is repaired.", "Devuelve el agua guardada. El tinaco hoy está fuera de servicio, así que nadie se queda sin agua mientras se arregla."), (("no outage", "sin corte"), 'ok')),
  'valves': (("Connects the tank beside the line, with three valves that choose where the house draws from.", "Conecta el tinaco al lado de la línea, con tres llaves que deciden de dónde coge agua la casa."), (("water off", "sin agua"), 'bad')),
@@ -376,7 +387,7 @@ def start_section():
     # where the work stands: rows from the job states and the next step in site_data.py
     now = DR.stand_rows({j['id']: (j['n'], j['short']) for j in JOBS})
     nl = (SD.STATUS.get('next') or {}).get('link')
-    gos = ('<a class="go" href="#%s">%s</a>' % (nl[0], T(nl[1])) if nl else '') + '<a class="go" href="#log">%s</a>' % T(("The day-by-day log", "Lo que se hizo, día por día"))
+    gos = ('<a class="go" href="#%s">%s</a>' % (nl[0], T(nl[1])) if nl else '') + '<a class="go" href="#log">%s</a>' % T(("The day-by-day log", "Lo que se hizo, día por día")) + '<a class="go" href="%s">%s</a>' % (JOURNAL_URL, T(("The journal, with photos", "El diario, con fotos")))
     o.append('<div class="box stat"><h2>%s <small>%s</small></h2><ul class="now">%s</ul><p class="gos">%s</p></div>' % (
         T(("Where the work stands", "Cómo va el trabajo")), T(DR.day(SD.STATUS['date'], True)),
         ''.join('<li><span class="chip %s">%s</span><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in now), gos))
@@ -389,7 +400,7 @@ def start_section():
         cards.append('<li><a class="jc" href="#%s"><span class="pin big">%d</span><span class="jt"><b>%s</b>%s <span class="chip %s">%s</span><span class="jd">%s</span><span class="prog" data-prog="%s"></span></span></a></li>' % (
             j['id'], j['n'], T((j['title'][0].split(': ', 1)[1], j['title'][1].split(': ', 1)[1])), statchip(j['id']), cc, T(ct), T(d), j['id']))
     o.append('<ol class="jobs">%s</ol>' % ''.join(cards))
-    o.append('<h3>%s</h3><ul class="found">%s</ul><p class="cap">%s <a href="%s#line">%s</a></p>' % (T(("What the Dec 4 walk found", "Lo que se encontró en la subida del 4 de dic.")),
+    o.append('<h3>%s</h3><ul class="found">%s</ul><p class="cap">%s <a href="%s#line">%s</a></p>' % (T(FOUND_H),
         ''.join('<li><b>%s</b> %s</li>' % (T(a), T(b)) for a, b in FOUND),
         T(("The whole line, part by part, is on the plan page:", "La línea completa, parte por parte, está en la página del plan:")), MAIN, T(("the line from the stream down", "la línea desde el arroyo para abajo"))))
 
@@ -397,7 +408,8 @@ def start_section():
     lt = DR.job_tag('leak')
     tl = [
      ('ok', ("First outage: %s" % lt[0], "Primer corte: %s" % lt[1]), ("Job 1. The valve was closed for about an hour while the damaged piece was cut out and the new one glued in.", "Trabajo 1. La llave estuvo cerrada como una hora mientras se cortaba el pedazo dañado y se pegaba el nuevo.")),
-     ('bad', ("A short outage at the intake, about an hour", "Un corte corto en la toma, como una hora"), ("The side stub is capped and the glue rests. Step 6 of Job 2, when the bucket goes in, can share it once the bucket is in hand.", "Se le tapa la punta al tubito y el pegamento descansa. El paso 6 del Trabajo 2, cuando entra la cubeta, puede ir en el mismo corte si ya hay cubeta.")),
+     ('ok', ("Second outage: done Dec 5", "Segundo corte: hecho el 5 de dic."), ("A short one at the intake, while the side stub got its valve.", "Uno corto en la toma, mientras se le ponía la llavecita al tubito.")),
+     ('bad', ("Next outage: about an hour, then the glue rests", "Próximo corte: como una hora, y después descansa el pegamento"), ("Job 1, part 2: the broken valve on the slope is cut out and the new one glued in. The glue rests 2 hours, overnight if the house can wait. Step 6 of Job 2, when the bucket goes in, can share it once the bucket is in hand.", "Trabajo 1, segunda parte: se corta la llave rota de la ladera y se pega la nueva. El pegamento descansa 2 horas, o toda la noche si la casa puede esperar. El paso 6 del Trabajo 2, cuando entra la cubeta, puede ir en el mismo corte si ya hay cubeta.")),
      ('ok', ("No outage", "Sin corte"), ("Job 3. The tinaco is not connected, so it gets repaired at any pace.", "Trabajo 3. El tinaco no está conectado, así que se arregla sin apuro.")),
      ('bad', ("Last outage, half a day or overnight", "Último corte, medio día o una noche"), ("Job 4. Everything that can be glued ahead is glued ahead with the water on. The water goes off only to join the new pipework to the line.", "Trabajo 4. Todo lo que se pueda pegar antes se pega antes, con agua en la casa. El agua se corta solo para empatar la tubería nueva con la línea.")),
      ('ok', ("After that", "Después de eso"), ("Job 5, with the water on. And from then on, closing two valves at the tinaco shuts off the house, with no climb to the stream.", "Trabajo 5, con agua. Y de ahí en adelante, cerrando dos llaves en el tinaco se le corta el agua a la casa, sin subir al arroyo.")),
@@ -426,7 +438,9 @@ def start_section():
     o.append(F['joint'])
 
     miss = [
-     (("PVC caps, 1/2 in and 3/4 in, one of each", "Tapones de PVC, de 1/2 y de 3/4, uno de cada uno"), NEXTTRIP, ("Capping the open side stub. Both sizes are bought because the tube has not been measured.", "Taparle la punta al tubito abierto. Se compran los dos tamaños porque el tubito no se ha medido.")),
+     (("PVC ball valve, glue-on, the size of the pipe at the broken valve, with union ends if the store has them", "Llave de bola de PVC, de pegar, de la medida del tubo de la llave rota, con unión universal si la tienen"), NEXTTRIP, ("Job 1, part 2: the broken valve on the slope. The pipe is measured first; the photos suggest 3/4 in.", "Trabajo 1, segunda parte: la llave rota de la ladera. Primero se mide el tubo; las fotos apuntan a 3/4.")),
+     (("PVC pressure couplings, the same size, x2", "Coplings de PVC de presión, de la misma medida, x2"), NEXTTRIP, ("Job 1, part 2, one on each side of the new valve. If the pipe is 1 in, the spare from Dec 4 covers one.", "Trabajo 1, segunda parte, uno a cada lado de la llave nueva. Si el tubo es de 1 pulgada, el de repuesto del 4 de dic. cubre uno.")),
+     (("About a foot of the same pipe", "Como un pie del mismo tubo"), NEXTTRIP, ("Job 1, part 2: the two short pieces on the new valve. If the pipe is 1 in, the leftover from Dec 4 covers it.", "Trabajo 1, segunda parte: los dos pedacitos de la llave nueva. Si el tubo es de 1 pulgada, el que sobró el 4 de dic. sirve.")),
      (("Sediment cartridges, 10 in, 20 micron, x2", "Cartuchos de sedimento, 10 pulgadas, 20 micras, x2"), NEXTTRIP, ("Job 5, step 1: the 20 micron goes in housing 1, next to the brass pre-filter. RD$78.59 (US$1.27) each at Ferretería Ochoa. The micron rating is checked at the counter.", "Trabajo 5, paso 1: el de 20 micras va en el vaso 1, al lado del prefiltro de bronce. RD$78.59 (US$1.27) cada uno en Ferretería Ochoa. Las micras se revisan en el mostrador.")),
      (("Sediment cartridges, 10 in, 5 micron, x2", "Cartuchos de sedimento, 10 pulgadas, 5 micras, x2"), NEXTTRIP, ("Job 5, step 1: the 5 micron goes in housing 2. Same price, and the same check at the counter.", "Trabajo 5, paso 1: el de 5 micras va en el vaso 2. Mismo precio, y se revisa igual en el mostrador.")),
      (("5 gallon bucket with lid", "Cubeta de 5 galones con tapa"), MISSING, ("Job 2, steps 1, 4, 6 and 7. The rest of Job 2 goes ahead without it.", "Trabajo 2, pasos 1, 4, 6 y 7. Lo demás del Trabajo 2 se hace sin ella.")),
@@ -485,7 +499,7 @@ def station_section():
 
 def log_section():
     """The day-by-day log, from site_data.py."""
-    return '<div class="sub" id="log"><h2>%s</h2><p class="cap">%s</p><ol class="log">%s</ol></div>' % (T(LOG_H), T(LOG_LEDE),
+    return '<div class="sub" id="log"><h2>%s</h2><p class="cap">%s <a href="%s">%s</a></p><ol class="log">%s</ol></div>' % (T(LOG_H), T(LOG_LEDE), JOURNAL_URL, T(("Each day with photos and maps: the journal", "Cada día con fotos y mapas: el diario")),
         ''.join('<li><b>%s</b>%s</li>' % (T(DR.days(d)), bullets(items)) for d, items in SD.LOG))
 
 CSS = r''':root{--cal:#f4f7f3;--paper:#ffffff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--truper-d:#c2410c;--tubo-d:#1b66cc;--tierra:#d6bf9b;--roca:#a9b3b0;--dry:#9aa7ad;--rule:#c9d3d1;--mut:#44565d;color-scheme:light}

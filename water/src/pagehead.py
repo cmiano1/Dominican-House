@@ -4,7 +4,7 @@
 #
 # A page build calls, once its HTML is assembled:
 #     import pagehead
-#     html = pagehead.inject(html, 'plan')      # or 'work', 'drink', 'casa'
+#     html = pagehead.inject(html, 'plan')      # or 'work', 'drink', 'casa', 'journal'
 # The page source holds the marker <!--head--><!--/head--> right after </title>, before the font link,
 # so the early script runs before anything else in the page.
 import hashlib, html as _html, os, re
@@ -32,6 +32,10 @@ PAGES = {
              'For everyone at the Los Mogotes house: the water rule, the valve positions, the printable cards and when to call Chris.',
              'En la casa: el agua en Los Mogotes',
              'Nada de la pluma va a la boca ni a la bandeja de hielo. Las posiciones de las llaves, las tarjetas para imprimir y cuándo llamar a Chris.'),
+    'journal': ('journal.html',
+                'The water work at Los Mogotes, day by day: what was needed, what got done, what turned up along the way and what comes next, with the photos and the numbers.',
+                'Diario del agua, Los Mogotes',
+                'Cómo va el arreglo del agua de la casa, día por día: lo que hacía falta, lo que se hizo, lo que se fue encontrando y lo que viene, con las fotos y los números.'),
 }
 
 # Runs before the body is parsed. Same order as the pages' own scripts: ?lang=, then localStorage
@@ -119,7 +123,7 @@ def snippet(page):
 
 
 def inject(html, page):
-    """Fill the <!--head--><!--/head--> marker for page 'plan', 'work', 'drink' or 'casa'.
+    """Fill the <!--head--><!--/head--> marker for page 'plan', 'work', 'drink', 'casa' or 'journal'.
     Raises ValueError if the marker is missing (or appears twice). Safe to run again on its own output."""
     marks = MARK.findall(html)
     if len(marks) != 1:

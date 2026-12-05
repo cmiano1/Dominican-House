@@ -3,8 +3,9 @@
 #   python3 water/src/build_all.py           build everything, then run the QA harness if it is installed
 #   python3 water/src/build_all.py --no-qa   build only
 # The steps: check site_data.py, bring the shared numbers up to date in every source (facts.py), the plan page
-# (English dump, then build), the work guide, the drinking page (English dump, then build), En la casa, and
-# last the offline cache list in sw.js (sw_build.py), which must see the finished pages.
+# (English dump, then build), the work guide, the drinking page (English dump, then build), En la casa, the
+# journal (after the work guide, whose anchors it checks), and last the offline cache list in sw.js
+# (sw_build.py), which must see the finished pages.
 # The QA harness is looked for at $WATER_QA, else /home/claude/orchestra/qa_check.py.
 import os, re, shutil, subprocess, sys, time
 
@@ -22,6 +23,7 @@ STEPS = [
     ('drinking page: English dump', [PY, 'dump.py', os.path.join(H, 'drinking.src.html'), os.path.join(H, 'drink_en.json')]),
     ('drinking page: build', [PY, 'drinking_build.py']),
     ('En la casa: build', [PY, 'casa_build.py']),
+    ('journal: build', [PY, 'journal_build.py']),
     ('offline cache list (sw_build.py)', [PY, 'sw_build.py']),
 ]
 

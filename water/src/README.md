@@ -1,6 +1,6 @@
 # The water site: how to change it, build it and publish it
 
-Four pages, in `water/`:
+Five pages, in `water/`:
 
 | Page | File | Built from |
 |---|---|---|
@@ -8,9 +8,14 @@ Four pages, in `water/`:
 | Work guide | `work.html` | `work_content.py` (both languages) + `work_build.py` |
 | Drinking water | `drinking.html` | `drinking.src.html` (English) + `drink_es.py` (Spanish) |
 | At the house / En la casa | `casa.html` | `casa_content.py` (both languages) + `casa_build.py` |
+| Journal / Diario | `journal.html` | `journal_content.py` (both languages) + `journal_build.py`, photos in `water/journal/` |
+
+The plan explains the why, the work guide the how, En la casa serves the household, and the journal tells the
+story of the work day by day, with photos and numbers, for the people the progress is shared with.
 
 Status, job states, station chips, the day-by-day log and the shared numbers live in one file,
-`site_data.py`, and reach the pages through the build.
+`site_data.py`, and reach the pages through the build. The journal reads them too: its job states, its
+"still to do" list and its climb figure always match the work guide and the plan.
 
 The pages and `water/sw.js` are generated. Never edit them by hand: edit the sources in `water/src/`
 and run the build.
@@ -30,8 +35,10 @@ It runs, in this order, and stops at the first step that fails, saying which one
 4. `work_build.py`: the work guide.
 5. `dump.py` on `drinking.src.html` to `drink_en.json`, then `drinking_build.py`: the drinking page.
 6. `casa_build.py`: En la casa.
-7. `sw_build.py`: the offline cache list. Always last, because it fingerprints the finished pages.
-8. The QA harness (axe, overflow at 320 to 430 px, language carry-over, html-validate), if it is
+7. `journal_build.py`: the journal. After the work guide, because it checks that the work guide anchors
+   it links to exist.
+8. `sw_build.py`: the offline cache list. Always last, because it fingerprints the finished pages.
+9. The QA harness (axe, overflow at 320 to 430 px, language carry-over, html-validate), if it is
    installed: it is looked for at `$WATER_QA`, else `/home/claude/orchestra/qa_check.py`.
 
 The dumps open the English page in a headless browser, so the build needs Python 3 and Playwright
@@ -66,7 +73,44 @@ Every text is a pair `("English", "Spanish")`. Dates are written `'2026-12-04'`;
 
 `LOG` in `site_data.py`, newest first: a date and a list of pairs. Days that go together are a tuple,
 `('2026-12-02', '2026-12-03')`, shown as "Dec 2 and 3, 2026". Only facts the owner has stated. It shows
-at `work.html#log`; the plan page hero links there.
+at `work.html#log`, which links to the journal; the plan page hero links to the journal.
+
+## Add a day to the journal
+
+The journal (`journal.html`) has one card per work day, newest first, written in `journal_content.py`.
+Every text is a pair `("English", "Spanish")`, with the same rules as everywhere else. After a work day:
+
+1. **Photos.** Two to six per card. Put each one in `water/journal/` with
+   `python3 water/src/journal_build.py --add-photo PHOTO.jpg dec9_valve` (add `--crop LEFT,TOP,RIGHT,BOTTOM`,
+   in pixels of the original, to cut out feet or people). It turns the photo upright, makes it 800 px on its
+   longest side and under about 150 KB, and strips the EXIF, so no GPS goes online. No identifiable faces.
+   Photos already on the site (`site/`, `parts_lg/`) can be used as they are.
+2. **The card.** A new `dict` at the top of `DAYS`: `date` (`'2026-12-09'`, or a tuple of days that go
+   together), `title`, `story` (a few plain sentences), `found` (the "Found" callouts), `done` (the "Done"
+   ticks), `chips` (data such as `(("7 in (18 cm)", "7 pulg. (18 cm)"), ("of water at the intake", "de agua en la toma"))`),
+   `photos` (file, caption, line under it, options: `wide=True` spans two columns, `pos='50% 30%'` moves the
+   square crop) and, for a walk with a GPS track, `map='journal/route_dec9'`. Only facts the project lead
+   stated. Route maps are drawn outside the repo, because drawing one needs GPS positions, which never go in it.
+3. **The walk.** A day tracked in SW Maps also goes in `WALKS`: minutes, photos, videos and the stops where
+   work was done. The card's chips and its "where the time went" bar, and the tiles at the top, come from it.
+4. **The rest.** What turned up goes in `PROBLEMS` (with `status='fixed'` and `on=` the day it was fixed, or
+   `'next'`, or `'watch'`); other things done or left to do in `DONE_MORE` and `TODO_MORE`; and `NEXT`, the
+   plan for the next trip, with its date in `as_of`.
+5. **`site_data.py` as usual** (`STATUS`, `JOBS`, `LOG`), then `python3 water/src/build_all.py`.
+
+What the journal takes from elsewhere, so the pages never disagree:
+
+- The job names and step counts come from `work_content.py`; the job states and dates from `JOBS`. The five
+  tanks under "Needed, done, still to do" fill by state: done is full, a started job is filled by the share
+  of its steps in `JOBS[...]['steps']`.
+- "Still to do" starts with the next step: `STATUS['next']` once `STATUS` is as new as `NEXT['as_of']`,
+  otherwise the journal's own `NEXT`. "What's next" shows `NEXT` and its steps until `STATUS` is newer.
+- A day in `LOG` that has no card in `DAYS` still shows, as a plain card with the log's lines.
+- Links into the work guide are checked against the built `work.html`. An anchor that is not there falls
+  back to the next one listed (`NEXT['link']` names `hillvalve`, then `leak`, the job's own page), or else to
+  the top of the guide, and the build says so.
+- A route map (`journal/route_dec5.jpg`, with `journal/route_dec5_es.jpg` for Spanish when it exists) that is
+  not there yet is left out, and the build says so. A Spanish map loads only in Spanish.
 
 ## Change a shared number: `FACTS`
 
@@ -116,16 +160,20 @@ in RD$ and US$ at the rate in `FACTS`.
   the English (see `drink_en.json`). `'='` means the same as the English, and `href="@1"` takes the
   first link address of the English. The build checks that links and bold match.
 - **En la casa**: `casa_content.py`, pairs as on the work guide. The printed cards are Spanish only.
-- **The bar at the top** of every page: `sitebar.py`. **The shared head** (description, preview,
-  early language pick, service worker): `pagehead.py`.
+- **Journal**: `journal_content.py`, pairs as on the work guide (see "Add a day to the journal").
+- **The bar at the top** of every page: `sitebar.py`, five tabs. Below 600 px a label of two or more words
+  breaks at its most even split, so all five fit at 320 px in two lines. **The shared head** (description,
+  preview, early language pick, service worker): `pagehead.py`, one entry per page.
 
 Then run `build_all.py`.
 
 ## How the offline cache refreshes
 
-`sw_build.py` writes `water/sw.js`, which saves the four pages, the manifest, the icons and every image
-on the first visit, so the guide works up the hill without signal. The cache name carries a hash of
-all those files: any change to a page or a picture makes a new version. A phone picks it up on its next
+`sw_build.py` writes `water/sw.js`, which saves the five pages, the manifest, the icons and every image
+on the first visit, so the guide works up the hill without signal. The journal's own photos and maps
+(`water/journal/`) are the exception: they are saved the first time they are viewed, so the first download
+stays small as the journal grows. The cache name carries a hash of all those files, the journal's photos
+included: any change to a page or a picture makes a new version. A phone picks it up on its next
 visit with signal, copies over the files that did not change instead of downloading them again, and
 deletes the old version. Pages are fetched from the network first and fall back to the saved copy
 after 3 seconds. That is why `sw_build.py` runs last, and why `sw.js` changes with every page change.

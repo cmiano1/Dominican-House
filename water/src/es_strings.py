@@ -224,8 +224,8 @@ None,  # sources line: built from the English by replacement in build.py
 SRC_REPL = [
 ("Rainfall normals for Villa Altagracia: ONAMET, published by the Ministerio de Agricultura (", "Lluvia normal de Villa Altagracia: ONAMET, publicado por el Ministerio de Agricultura ("),
 (">table</a>", ">tabla</a>"),
-("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS and a GPS track walked on Dec 4, 2026. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
- "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular y un recorrido con GPS hecho el 4 de diciembre de 2026. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
+("Terrain: NASA SRTM. Satellite imagery: Esri World Imagery. Positions: phone photo GPS and GPS tracks walked on Dec 4 and 5, 2026. Site photos: the family's own, 2024 to 2026. Part photos come from shop and maker listings found through Google Images (",
+ "Terreno: NASA SRTM. Imagen de satélite: Esri World Imagery. Posiciones: GPS de las fotos del celular y recorridos con GPS hechos el 4 y el 5 de diciembre de 2026. Fotos del lugar: de la familia, 2024 a 2026. Las fotos de las piezas vienen de anuncios de tiendas y fabricantes encontrados con Google Imágenes ("),
 (") and belong to them. Prepared Dec 2, 2026. Updated Dec 5.", ") y son de ellos. Preparado el 2 de diciembre de 2026. Actualizado el 5 de diciembre."),
 ]
 # Buy list: group titles, then per item [technical name, why, quantity override]
@@ -236,7 +236,9 @@ LES = {"g": [
 ["Reparar y conectar el tinaco", "Solo hace falta si el tinaco pasa la prueba del dedo."],
 ["Tubo del tinaco a los filtros", "La cantidad depende de los pasos contados."]],
 "i": {
-"b7": ["Tapones lisos de PVC, de 1/2 y de 3/4 de pulgada", "Para el tubito abierto junto a la toma. Los dos tamaños, porque el tubito todavía no se ha medido.", "1 de cada uno"],
+"f1": ["Llave de bola de PVC, de pegar, para la llave rota de la ladera", "Primero se mide: una cinta enrollada alrededor del tubo de al lado marca unas 3.3 pulgadas (8.4 cm) si es de 3/4, y unas 4.1 pulgadas (10.5 cm) si es de 1 pulgada. Si es de 1 pulgada, se pide «de una pulgada». La de unión universal es la mejor compra: después se cambia sin cortar el tubo."],
+"f2": ["Coplings de PVC de presión, de la misma medida", "Uno a cada lado de la llave nueva. Si el tubo es de 1 pulgada, el de repuesto del 4 de dic. cubre uno."],
+"f3": ["Un pedazo del mismo tubo", "Para los dos pedacitos de la llave nueva. Si el tubo es de 1 pulgada, el que sobró el 4 de dic. sirve.", "como 1 pie"],
 "a1": ["Acople liso de PVC para presión, 1 pulgada", "Dos para la reparación y uno de repuesto. También le dicen cople o unión lisa."],
 "a2": ["Tubo de PVC de presión (SCH 40), 1 pulgada, un tubo entero", "19 pies. El bote de agua necesita un pie; lo demás se usa en el tinaco."],
 "a3": ["Cemento solvente para PVC, lata pequeña", "También lo venden como cemento PVC. Tiene que ser una lata nueva; el pegamento viejo se pone espeso y no pega."],
@@ -476,4 +478,65 @@ DX('status') + ' ' + _L('#log', 'Day-by-day log'):
  '<b>Las llaves y el tubo a los filtros.</b> Tres llaves ponen el tinaco al lado de la línea, y un tubo de 1 pulgada sustituye la manguera de jardín. El agua se corta solo para el empate final. ' + _L('#valves', 'Trabajo 4, paso a paso'),
 '<b>Test and handover.</b> The sediment cartridges go in, the first numbers go in the log, and everyone at the house switches the valves once. The gauge follows once it is bought. ' + _L('#test', 'Job 5, step by step'):
  '<b>Prueba y entrega.</b> Se ponen los cartuchos de sedimento, los primeros números se apuntan en la hoja, y cada persona de la casa cambia las llaves una vez. El manómetro va después, cuando se compre. ' + _L('#test', 'Trabajo 5, paso a paso'),
+})
+
+# Dec 5, 2026: the side stub closed with a small valve; a broken, taped valve found on the slope (Job 1, part 2,
+# work.html#hillvalve); the pipe showing above ground on the slope
+ES_NEW.update({
+# Why change it
+"<b>Pressure</b>Comes from height or from a pump. The stream sits 115 to 150 ft above the house, so the height is there. Leaks waste it: two are closed and one is left. A long thin pipe wastes it too.":
+ "<b>Presión</b>Viene de la altura o de una bomba. El arroyo está de 115 a 150 pies más arriba que la casa, así que altura hay. Los botes de agua la desperdician: ya se cerraron dos y queda uno. Un tubo largo y fino también la desperdicia.",
+"Until Dec 4, a hole near the top of the line dumped water on the ground, and until Dec 5 an open side stub by the intake let water out. What remains: a broken, taped valve on the slope still sprays, and the last 1,500 ft or so runs in pipe about 1 in wide, maybe 3/4 in at that valve.":
+ "Hasta el 4 de dic., un hoyo cerca del comienzo de la línea botaba el agua al suelo, y hasta el 5 de dic. se botaba agua por un tubito abierto junto a la toma. Lo que queda: una llave rota en la ladera, forrada con cinta, sigue echando agua, y los últimos 1,500 pies, más o menos, van en un tubo de como 1 pulgada, puede que de 3/4 en esa llave.",
+'Leak repair ' + DX('job:leak') + '<br>Side stub closed with a small valve <span class="chip p1">done Dec 5</span><br>A new valve in place of the broken one on the slope <span class="chip bad">next</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span>':
+ 'Tapar el bote de agua ' + DX('job:leak') + '<br>Tubito cerrado con una llavecita <span class="chip p1">hecho el 5 de dic.</span><br>Una llave nueva en lugar de la rota de la ladera <span class="chip bad">lo próximo</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
+# The system today
+"3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. The open side stub at the stream crossing was closed with a small valve on Dec 5. The line was walked part by part on Dec 4 and 5; the list is further down.":
+ "Tubo de 3 pulgadas que baja a 2 y después a pulgada y media, con una llave de paso, un registro con tapón y una llavecita de desagüe en el camino. El tubito abierto del cruce del arroyo se cerró con una llavecita el 5 de dic. La línea se recorrió parte por parte el 4 y el 5 de dic.; la lista está más abajo.",
+'Nine more photos from the line and the house': 'Nueve fotos más de la línea y de la casa',
+'Side stub <span class="chip p1">closed Dec 5</span>': 'Tubito del lado <span class="chip p1">cerrado el 5 de dic.</span>',
+"Where the pipe crosses the stream bed, a short side branch let water out until Dec 5. Now a reducer, a short thin pipe and a small glue-on ball valve close it, strapped to the main pipe with zip ties. The valve opens and closes fine and stays closed. It can also let air out of the top of the line after work.":
+ "Donde el tubo cruza el arroyo, por un ramalito a un lado se botaba agua hasta el 5 de dic. Ahora lo cierran una reducción, un tubito y una llavecita de bola de las de pegar, amarrados al tubo principal con tie wraps. La llavecita abre y cierra bien, y se queda cerrada. También sirve para sacarle el aire a la parte de arriba de la línea después de un trabajo.",
+'Broken valve on the slope <span class="chip bad">replace next</span>': 'Llave rota en la ladera <span class="chip bad">lo próximo: cambiarla</span>',
+"An older ball valve on the main line, out on the open slope about 435 ft (133 m) from the porch. It is wrapped in black tape from an earlier repair and still sprays from the middle of its body, and the wide muddy patch around it shows it has leaked for a long time. With the taps closed, the water there pushes at about 30 to 45 psi, more than tape can hold. A new valve goes in next. " + _L('#hillvalve', 'The steps'):
+ "Una llave de bola vieja en la línea principal, en la ladera abierta, a unos 435 pies (133 m) de la galería. Está forrada con cinta negra de un arreglo de antes y sigue echando un chorro por el medio del cuerpo, y el lodazal ancho que tiene alrededor dice que lleva mucho tiempo botando agua. Con las plumas cerradas, el agua ahí empuja con unas 30 a 45 libras, más de lo que aguanta una cinta. Lo próximo es ponerle una llave nueva. " + _L('#hillvalve', 'Los pasos'),
+'Pipe showing on the slope <span class="chip ok">watch it</span>': 'Tubo a la vista en la ladera <span class="chip ok">echarle un ojo</span>',
+"Coming over the hill the pipe is mostly buried, but it pokes out in a few spots along the path, all within about 140 ft (42 m) of the broken valve. Feet, hooves and machetes reach it there.":
+ "Bajando la loma el tubo va casi todo enterrado, pero se asoma en algunos sitios del camino, todos a menos de unos 140 pies (42 m) de la llave rota. Ahí lo alcanzan los pies, las patas de los animales y los machetes.",
+'Side stub': 'Tubito del lado',
+'Dec 5, 2026. A small ball valve on the stub, closed, strapped to the main pipe with zip ties.':
+ '5 de dic. de 2026. Una llavecita de bola en el tubito, cerrada, amarrada al tubo principal con tie wraps.',
+'Broken valve on the slope': 'Llave rota en la ladera',
+'Dec 5, 2026. Taped from an earlier repair and spraying from its body. The tape measure lies across the pipe.':
+ '5 de dic. de 2026. Forrada con cinta de un arreglo de antes, y echando agua por el cuerpo. La cinta de medir está atravesada sobre el tubo.',
+'Pipe showing on the slope': 'Tubo a la vista en la ladera',
+'Dec 5, 2026. The pipe in a worn path, coming over the hill.': '5 de dic. de 2026. El tubo en un caminito pelado, bajando la loma.',
+# The line from the stream down
+'Walked with GPS tracks and photos on Dec 4 and 5. In order, from the pool to the house:':
+ 'Recorrida con GPS y fotos el 4 y el 5 de dic. En orden, del charco a la casa:',
+'<b>Stream crossing and the side stub.</b> The stub let water out until Dec 5. Now it has a small ball valve, kept closed and strapped to the main pipe with zip ties. <span class="chip p1">closed Dec 5</span>':
+ '<b>Cruce del arroyo y el tubito del lado.</b> Por el tubito se botaba agua hasta el 5 de dic. Ahora tiene una llavecita de bola, cerrada y amarrada al tubo principal con tie wraps. <span class="chip p1">cerrado el 5 de dic.</span>',
+'<b>Out of the woods, onto the open slope.</b> The pipe is mostly buried, but shows in a few spots along the path.':
+ '<b>Saliendo del monte, a la ladera abierta.</b> El tubo va casi todo enterrado, pero se asoma en algunos sitios del camino.',
+'<b>Broken valve.</b> About 765 ft (233 m) below the leak repair, an older ball valve on the line is wrapped in tape and still sprays. The pipe there may be 3/4 in. <span class="chip bad">replace next</span>':
+ '<b>Llave rota.</b> Unos 765 pies (233 m) más abajo del arreglo del bote, una llave de bola vieja de la línea está forrada con cinta y sigue echando agua. Puede que ahí el tubo sea de 3/4. <span class="chip bad">lo próximo: cambiarla</span>',
+'<b>Tinaco.</b> About 350 ft (106 m) further on. Offline. A garden hose carries the water on from here.':
+ '<b>Tinaco.</b> Unos 350 pies (106 m) más adelante. Fuera de servicio. De aquí en adelante el agua sigue por una manguera de jardín.',
+# The plan
+'The leaks get sealed. A gravel intake goes in and the dam gets patched. The tinaco is repaired and connected on a bypass. A 20 µm and a 5 µm sediment cartridge go ahead of the carbon in the filters. ' + _L('#station', 'Filter station setup'):
+ 'Se tapan los botes de agua. Se arma la toma con gravilla y se remienda la represita. Se repara el tinaco y se conecta con un bypass. En los filtros, un cartucho de sedimento de 20 micras y uno de 5 micras van antes del de carbón. ' + _L('#station', 'Cómo quedan los filtros'),
+# Buy list
+'Still open: at the broken valve on the slope the pipe looks like 3/4 in. A tape wrapped around it settles it: about 3.3 in (8.4 cm) for 3/4 in, about 4.1 in (10.5 cm) for 1 in.':
+ 'Falta por saber: en la llave rota de la ladera el tubo parece de 3/4. Una cinta enrollada alrededor lo aclara: unas 3.3 pulgadas (8.4 cm) si es de 3/4, unas 4.1 pulgadas (10.5 cm) si es de 1 pulgada.',
+# How it goes together
+'<b>The leak.</b> ' + DX('job-lead:leak') + ' the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. ' + _L('#leak', 'Job 1, step by step') + '<br>Part 2, next: the broken valve found on the slope on Dec 5 is cut out and a new one glued in. ' + _L('#hillvalve', 'Part 2, step by step'):
+ '<b>El bote de agua.</b> ' + DX('job-lead:leak') + ' se cortó el pedazo dañado y se pegó uno nuevo con dos coplings. Falta: una foto y pasarle un dedo seco a las uniones. ' + _L('#leak', 'Trabajo 1, paso a paso') + '<br>Segunda parte, lo próximo: se corta la llave rota que apareció en la ladera el 5 de dic. y se pega una nueva. ' + _L('#hillvalve', 'La segunda parte, paso a paso'),
+'<b>The intake.</b> A lidded bucket with 1/4 in holes, buried in the deepest spot of the pool and packed with washed gravel, keeps collecting water when the stream runs low. The dam gets patched. The open side stub was closed with a small valve on Dec 5. ' + _L('#intake', 'Job 2, step by step'):
+ '<b>La toma.</b> Una cubeta con tapa y hoyos de 1/4, enterrada en la parte más honda del charco y llena de gravilla lavada, sigue recogiendo agua cuando el arroyo está bajito. Se remienda la represita. El tubito abierto se cerró con una llavecita el 5 de dic. ' + _L('#intake', 'Trabajo 2, paso a paso'),
+})
+
+# Dec 5, 2026, evening: the hero status line links to the new journal page.
+ES_NEW.update({
+DX('status') + ' ' + '<a href="https://cmiano1.github.io/Dominican-House/water/journal.html">The journal: each day, with photos</a>':
+ DX('status') + ' ' + '<a href="https://cmiano1.github.io/Dominican-House/water/journal.html">El diario: cada día, con fotos</a>',
 })

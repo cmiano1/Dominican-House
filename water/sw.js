@@ -1,6 +1,6 @@
 /* Service worker for the water site. Written by water/src/sw_build.py: edit that file, not this one. */
 'use strict';
-const V = 'aa6258057214';
+const V = 'f24b88ff9f54';
 const SCOPE = new URL('./', self.location).href;
 // Cache Storage is shared by the whole github.io origin, so names carry this folder's path and
 // cleanup only ever touches this site's own caches.
@@ -9,11 +9,12 @@ const CACHE = PREFIX + V;          // this version: pages, images, icons, manife
 const FONTS = PREFIX + 'fonts';    // Google Fonts, kept from version to version
 // Saved on install: [path, first 16 hex digits of the file's SHA-256]
 const PRE = [
-  ["./", "66ffdd179c81329e"],
-  ["index.html", "66ffdd179c81329e"],
-  ["work.html", "9f4efd8d44f784c9"],
-  ["drinking.html", "4ed6cffeef5d7935"],
-  ["casa.html", "115a60ab700d1772"],
+  ["./", "7ffb694534555eac"],
+  ["index.html", "7ffb694534555eac"],
+  ["work.html", "f7cd0813bcfabe77"],
+  ["drinking.html", "705b9a041119363d"],
+  ["casa.html", "ad1816ed2132a8a8"],
+  ["journal.html", "077502d0c65ce1d6"],
   ["manifest.webmanifest", "41fcdcda43076131"],
   ["catchment.jpg", "bfa289623c138ab2"],
   ["catchment_es.jpg", "7a17143dfffc2d74"],
@@ -78,9 +79,10 @@ const PRE = [
   ["parts_lg/uni.jpg", "2e648106736f2925"],
   ["parts_lg/vlv.jpg", "7dc20c9e3e8f3cd2"],
   ["preview.jpg", "a619391d08a553c6"],
-  ["profile.png", "41186ab111b2c3ec"],
-  ["profile_es.png", "d0cee72322c7c000"],
-  ["site/crossing.jpg", "e02d3b7a666f1266"],
+  ["profile.png", "3ac6889ed1377e12"],
+  ["profile_es.png", "c78f470bc1d170bf"],
+  ["site/brokenvalve.jpg", "5f9197e742b562e3"],
+  ["site/exposedpipe.jpg", "fdf0d1e6e54a20c2"],
   ["site/filters.jpg", "5419e566028be53f"],
   ["site/hole.jpg", "22d115e31755df37"],
   ["site/house.jpg", "26bfff14f6444564"],
@@ -91,12 +93,13 @@ const PRE = [
   ["site/pump2024.jpg", "fb088d52f01edc05"],
   ["site/reducer.jpg", "dab67f1cee5243b1"],
   ["site/stub.jpg", "434b0051b6a7f634"],
+  ["site/stubvalve.jpg", "aa3c5794fb290443"],
   ["site/tinaco.jpg", "9de67751bb4ed8a4"],
   ["site/upper.jpg", "a6b61435b2f462ac"],
   ["site/valve.jpg", "a1ea729b9c0cd3bb"],
   ["site/wrap.jpg", "56d38c87f35990bb"],
-  ["system_map.jpg", "bf275e5fea85af45"],
-  ["system_map_es.jpg", "b96dfe3423b61e94"]
+  ["system_map.jpg", "15165b84608b48a8"],
+  ["system_map_es.jpg", "10381ff7ab77d31c"]
 ];
 // The Google Fonts stylesheets the pages link to
 const FONT_CSS = [
