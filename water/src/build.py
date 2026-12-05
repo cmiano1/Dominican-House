@@ -26,6 +26,22 @@ src=open(H+'/index.src.html',encoding='utf-8').read()
 j=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 assert '/*ES*/{}/*ES*/' in src and '/*LES*/{g:[],i:{}}/*LES*/' in src
 out=src.replace('/*ES*/{}/*ES*/',j(d)).replace('/*LES*/{g:[],i:{}}/*LES*/',j(LES))
+# Every <img> carries width and height (its real pixel size) so the page does not jump while photos load.
+# Check them against the files, so a replaced photo cannot leave stale sizes behind.
+import re, struct
+def size(path):
+    b=open(path,'rb').read()
+    if b[:8]==b'\x89PNG\r\n\x1a\n': return struct.unpack('>II',b[16:24])
+    i=2
+    while i<len(b):
+        m=b[i+1]; n=struct.unpack('>H',b[i+2:i+4])[0]
+        if m in (0xC0,0xC1,0xC2): h,w=struct.unpack('>HH',b[i+5:i+9]); return w,h
+        i+=2+n
+    raise ValueError(path)
+for tag in re.findall(r'<img [^>]*>',re.sub(r'<script>.*?</script>','',src,flags=re.S)):
+    a=dict(re.findall(r'([\w-]+)="([^"]*)"',tag))
+    for f in [a[k] for k in ('src','data-en','data-es') if k in a and not a[k].startswith('data:')]:
+        assert (int(a['width']),int(a['height']))==size(H+'/../'+f),(f,a['width'],a['height'],size(H+'/../'+f))
 import sitebar
 out=sitebar.inject(out,'plan')
 open(H+'/../index.html','w',encoding='utf-8').write(out)
