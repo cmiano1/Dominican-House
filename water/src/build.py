@@ -26,5 +26,7 @@ src=open(H+'/index.src.html',encoding='utf-8').read()
 j=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 assert '/*ES*/{}/*ES*/' in src and '/*LES*/{g:[],i:{}}/*LES*/' in src
 out=src.replace('/*ES*/{}/*ES*/',j(d)).replace('/*LES*/{g:[],i:{}}/*LES*/',j(LES))
+import sitebar
+out=sitebar.inject(out,'plan')
 open(H+'/../index.html','w',encoding='utf-8').write(out)
 print('built',len(out),'bytes;',len(d),'translated strings')

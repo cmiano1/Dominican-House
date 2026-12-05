@@ -387,7 +387,7 @@ P(3, "The existing drilled 3 in pipe, wrapped in plastic mesh with its open end 
 _D = 'https://cmiano1.github.io/Dominican-House/water/drinking.html'
 ES_NEW.update({
 '<a class="go" href="%s">Drinking water: the options, explained</a>' % _D:
- '<a class="go" href="%s">Agua de tomar: las opciones, explicadas (en inglés)</a>' % _D,
+ '<a class="go" href="%s">Agua de tomar: las opciones, explicadas</a>' % _D,
 'A gravity purifier in the kitchen for all drinking water <span class="chip p3">phase 3</span><br>Until then, the house drinks bottled or boiled water.':
  'Un purificador por gravedad en la cocina para toda el agua de tomar <span class="chip p3">fase 3</span><br>Mientras tanto, en la casa se toma agua de botellón o hervida.',
 'A gravity purifier in the kitchen makes all drinking, cooking and ice water. Taps get "not for drinking" labels, and botellones stay as backup. Cattle stay out of the last few hundred feet above the intake. <a href="%s">Why this option</a>' % _D:

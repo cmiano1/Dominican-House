@@ -394,7 +394,7 @@ CSS = r''':root{--cal:#f4f7f3;--paper:#ffffff;--ink:#10242b;--agua:#0e4f5c;--tub
 body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;padding-bottom:88px}
 html[data-l=en] .l-es,html[data-l=es] .l-en{display:none!important}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-h1,h2,h3,h4,.tab,.pin,.chip,.mode button,.lang button,.pager a,.back,dt,.tick{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1,h2,h3,h4,.tab,.pin,.chip,.mode button,.pager a,dt,.tick{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
 h1{font-size:2.3rem;line-height:.98;margin:0;color:var(--agua);font-weight:700;text-wrap:balance}
 h2{font-size:2.1rem;line-height:1;margin:22px 0 8px;color:var(--agua);font-weight:700;display:flex;gap:10px;align-items:center;text-wrap:balance}
 h3{font-size:1.45rem;line-height:1.05;margin:28px 0 8px;font-weight:700}
@@ -405,11 +405,6 @@ svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero{background:var(--paper);border-bottom:3px solid var(--agua);padding:16px 0 14px}
 .lede{color:var(--mut);margin:8px 0 0}
-.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.back{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--agua);border-bottom:2px solid var(--casa)}
-.lang{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--paper)}
-.lang button{font-weight:700;font-size:1.1rem;line-height:1;padding:7px 16px 8px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--agua);color:#fff}
 :focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
 .pin{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--casa);border:2px solid var(--ink);font-weight:700;font-size:1.05rem;line-height:1;color:var(--ink)}
 .pin.big{width:40px;height:40px;font-size:1.5rem}
@@ -570,11 +565,12 @@ def build():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-%s</style>
+%s/*site*//*/site*/
+</style>
 </head>
 <body>
+<!--site--><!--/site-->
 <header class="hero"><div class="wrap">
-<div class="toprow"><a class="back" href="%s">&larr; %s</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div></div>
 <h1>%s</h1>
 <p class="lede">%s</p>
 </div></header>
@@ -586,8 +582,10 @@ def build():
 <script>%s</script>
 </body>
 </html>
-''' % (TITLE[0], CSS, MAIN, T(BACK), T(H1), T(LEDE), body, T(("Close", "Cerrar")), tabs, JS % (json.dumps(ORDER), json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
+''' % (TITLE[0], CSS, T(H1), T(LEDE), body, T(("Close", "Cerrar")), tabs, JS % (json.dumps(ORDER), json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
     out = os.path.join(H, '..', 'work.html')
+    import sitebar
+    page = sitebar.inject(page, 'work')
     open(out, 'w', encoding='utf-8').write(page)
     print('built work.html', len(page), 'bytes')
 
