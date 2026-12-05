@@ -408,6 +408,10 @@
 "Numbers that decide what comes next"
 ],
 [
+"ow666f",
+"Pressure, line supply and kitchen tap flow are measured the same way every time, as the work guide's <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#record\">record</a> explains. Every number goes in the paper log on the wall by the filters."
+],
+[
 "1nvek3b",
 "<b>Pressure, all taps closed:</b> the true height of the stream above the house, about 23 ft for every 10 psi. Above 85 psi, work stops until the plan is checked: the pipe and the filter housings have limits."
 ],
@@ -416,20 +420,20 @@
 "<b>Pressure, two taps open:</b> above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump."
 ],
 [
-"1w1kk9s",
-"<b>Line supply:</b> seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full."
+"1yr8az4",
+"<b>Line supply:</b> under 2.5 minutes for the 5 gallon bucket means the line keeps the tank full."
 ],
 [
-"155ipi3",
-"<b>Kitchen tap flow:</b> seconds to fill a 1 gallon jug from the kitchen tap opened all the way, in Direct mode and in Tinaco mode. Gallons per minute = 60 ÷ seconds, the baseline for every later change."
+"iur6if",
+"<b>Kitchen tap flow,</b> in gallons per minute: the baseline for every later change."
 ],
 [
 "hk7haf",
 "<b>Thumb test,</b> pressed hard beside the torn hole in the tinaco: plastic that flexes can be repaired; plastic that cracks or flakes means a new tank."
 ],
 [
-"1nkolna",
-"Pressure is read on the gauge ahead of the filters, once it is in. Every number goes in the paper log on the wall by the filters. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#record\">How each one is measured</a>"
+"qzj0sq",
+"The pressure readings start once the gauge is in."
 ],
 [
 "1y0e94i",
@@ -466,10 +470,6 @@
 [
 "1crx0ep",
 "Buy list"
-],
-[
-"hhzefz",
-"<b>Two numbers are still needed before the next trip to the store:</b> the steps from the tinaco to the filters (one 19 ft length of pipe is about 7 steps), and the widest part of the torn hole in the tinaco, which the repair fitting has to cover."
 ],
 [
 "1kvljbn",
@@ -584,8 +584,8 @@
 "to the house"
 ],
 [
-"19zyewd",
-"Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#test\">The valve card</a>"
+"18hymg1",
+"Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#test-s4\">The valve card</a>"
 ],
 [
 "11zh4bs",

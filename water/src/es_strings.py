@@ -54,7 +54,7 @@ P(5, "Filtros y casa", '<span class="chip ok">funciona</span>'),
 '<span class="pin">5</span>Filtros y casa <span class="chip ok">funciona</span>',
 "Un prefiltro de bronce y después tres vasos de filtro con cartuchos de carbón, en la pared de afuera. Todo lo de la casa y el patio sale de esta misma línea.",
 "La casa",
-"Donde termina la línea. Tres baños, la cocina, una ducha de afuera, la manguera del patio y los regadores: todo sale de este único tubo.",
+"Donde termina la línea. Tres baños, la cocina, una ducha de afuera, la manguera del patio y los aspersores: todo sale de este único tubo.",
 'Bomba Truper <span class="chip off">quitada</span>',
 "Una bomba de 1/2 HP con tanque de presión de 24 litros, instalada en agosto de 2024 y quitada después. Le llegaba el agua por una manguera de jardín, y lo más seguro es que eso la dejaba sin agua. Vuelve en la fase 2.",
 "Altura a lo largo de la línea. La toma está más o menos de 110 a 150 pies más arriba que la casa, lo que da de 45 a 65 libras de presión (psi) con las plumas cerradas. Los datos del terreno son gruesos, así que lo que manda es lo que marque el manómetro en la casa.",
@@ -75,8 +75,8 @@ P(5, "Filtros y casa", '<span class="chip ok">funciona</span>'),
 "Más presión en las plumas. Un tinaco lleno en reserva para los días de seca o de agua sucia. Dos posiciones de las llaves que hay que aprenderse.",
 "Funcionó si",
 "El manómetro en una llave de manguera marca 30 libras o más con dos plumas abiertas, y los filtros duran semanas entre un cambio y otro.",
-"Fase 2: Presión <small>el próximo empuje</small>",
-"La bomba Truper vuelve después del tinaco, alimentada con tubo de 1 pulgada. Los regadores y la manguera del patio pasan a tener su propio ramal antes de la bomba.",
+"Fase 2: Presión <small>la próxima etapa</small>",
+"La bomba Truper vuelve después del tinaco, alimentada con tubo de 1 pulgada. Los aspersores y la manguera del patio pasan a tener su propio ramal antes de la bomba.",
 "Buena presión aunque se esté usando el agua del tinaco. La bomba necesita luz y un breaker. El agua del patio deja de gastar los filtros.",
 "Se pueden usar dos duchas a la vez con el agua del tinaco.",
 "Fase 3: Agua para beber <small>más adelante</small>",
@@ -186,9 +186,9 @@ P(5, "Con el hoyo roto no se pelea: se baja de rango. Un adaptador de tanque má
 None,  # sources line: built from the English by replacement in build.py
 "Cerrar",
 "Por qué",
-"Sistema",
+"Sis\u00adte\u00adma",  # soft hyphens: a tab label may break onto two lines on a narrow phone
 "Plan",
-"Compra",
+"Com\u00adpra",
 "Armar",
 "Vista de lado de la loma: el charco del arroyo arriba y el tubo bajando, pasando por un bote de agua y el tinaco hasta la casa",
 "Dónde está cada parte",
@@ -231,8 +231,8 @@ SRC_REPL = [
 # Buy list: group titles, then per item [technical name, why, quantity override]
 LES = {"g": [
 ["Falta por comprar", "Para el próximo viaje a la ferretería."],
-["Reparación del bote de agua", "Hecho el 4 de dic. Estas piezas ya se usaron."],
-["Mejor toma", "Barato, y ataca el problema de que se tapa."],
+["Reparación del bote de agua", "Hecha el 4 de dic. Estas piezas ya se usaron."],
+["Mejor toma", "Sale barato, y ataca el problema de que se tapa."],
 ["Reparar y conectar el tinaco", "Solo hace falta si el tinaco pasa la prueba del dedo."],
 ["Tubo del tinaco a los filtros", "La cantidad depende de los pasos contados."]],
 "i": {
@@ -305,7 +305,7 @@ P(5, "Filters and house", DX('station:5')): P(5, "Filtros y casa", DX('station:5
 "Until Dec 4, a hole near the top of the line dumped water on the ground. What remains: the last 1,500 ft or so runs in pipe about 1 in wide, and an open side stub by the intake lets water out.":
  "Hasta el 4 de dic., un hoyo cerca del comienzo de la línea botaba el agua al suelo. Lo que queda: los últimos 1,500 pies, más o menos, van en un tubo de como 1 pulgada, y por un tubito abierto junto a la toma se bota agua.",
 'Leak repair ' + DX('job:leak') + '<br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span>':
- 'Reparación del bote de agua ' + DX('job:leak') + '<br>Tapón en el tubito abierto <span class="chip p1">fase 1</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
+ 'Tapar el bote de agua ' + DX('job:leak') + '<br>Tapón en el tubito abierto <span class="chip p1">fase 1</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
 '<span class="pin">1</span>Intake ' + DX('station:1'): '<span class="pin">1</span>Toma ' + DX('station:1'),
 "A 3 in pipe with half-inch holes, lying in the pool behind a small dam. Since Dec 4 it is wrapped in mesh with its end capped. The pool was nearly dry on Dec 1 and running again after rain on Dec 4.":
  "Un tubo de 3 pulgadas con hoyos de media pulgada, acostado en el charco detrás de una represita. Desde el 4 de dic. está forrado con malla y con la punta tapada. El charco estaba casi seco el 1 de dic. y el 4 volvió a correr después de la lluvia.",
@@ -441,14 +441,16 @@ DX('status') + ' ' + _L('#log', 'Day-by-day log'):
  '<b>Presión, con todas las plumas cerradas:</b> la altura real del arroyo sobre la casa, unos 23 pies por cada 10 libras. Por encima de 85 libras, el trabajo se para hasta revisar el plan: el tubo y los vasos de los filtros tienen su límite.',
 '<b>Pressure, two taps open:</b> above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump.':
  '<b>Presión, con dos plumas abiertas:</b> por encima de 30 libras, el tubo está bien. Por debajo de 15, el tubo de abajo es el que ahoga la línea, y toca ponerlo más gordo o apoyarse en la bomba.',
-'<b>Line supply:</b> seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full.':
- '<b>Agua que trae la línea:</b> segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Menos de 2 minutos y medio quiere decir que la línea mantiene el tinaco lleno.',
-'<b>Kitchen tap flow:</b> seconds to fill a 1 gallon jug from the kitchen tap opened all the way, in Direct mode and in Tinaco mode. Gallons per minute = 60 ÷ seconds, the baseline for every later change.':
- '<b>Chorro de la pluma de la cocina:</b> segundos para llenar un galón con la pluma de la cocina abierta completa, en modo directo y en modo tinaco. Galones por minuto = 60 ÷ segundos, la base para comparar cada cambio que venga después.',
+'<b>Line supply:</b> under 2.5 minutes for the 5 gallon bucket means the line keeps the tank full.':
+ '<b>Agua que trae la línea:</b> menos de 2 minutos y medio para la cubeta de 5 galones quiere decir que la línea mantiene el tinaco lleno.',
+'<b>Kitchen tap flow,</b> in gallons per minute: the baseline for every later change.':
+ '<b>Chorro de la pluma de la cocina,</b> en galones por minuto: la base para comparar cada cambio que venga después.',
 '<b>Thumb test,</b> pressed hard beside the torn hole in the tinaco: plastic that flexes can be repaired; plastic that cracks or flakes means a new tank.':
  '<b>Prueba del dedo,</b> apretando duro al lado del hoyo roto del tinaco: si el plástico cede, se puede reparar; si se raja o se descascara, hace falta un tinaco nuevo.',
-'Pressure is read on the gauge ahead of the filters, once it is in. Every number goes in the paper log on the wall by the filters. ' + _L('#record', 'How each one is measured'):
- 'La presión se lee en el manómetro antes de los filtros, cuando esté puesto. Cada número se apunta en la hoja de registro de la pared de los filtros. ' + _L('#record', 'Cómo se mide cada uno'),
+"Pressure, line supply and kitchen tap flow are measured the same way every time, as the work guide's " + _L('#record', 'record') + ' explains. Every number goes in the paper log on the wall by the filters.':
+ 'La presión, el agua que trae la línea y el chorro de la pluma de la cocina se miden siempre igual, como explica el ' + _L('#record', 'registro') + ' de la guía de trabajo. Cada número se apunta en la hoja de registro de la pared de los filtros.',
+'The pressure readings start once the gauge is in.':
+ 'Las lecturas de presión empiezan cuando esté puesto el manómetro.',
 'Everyone at the house follows the rule and knows the three everyday valve positions. The groundskeeper builds phase 1 and keeps up the routines, and the project lead (Chris) decides, buys the parts and checks each job. ' + _L('#roles', 'Who does what, in full'):
  'Todos en la casa siguen la regla y se saben las tres posiciones de las llaves para el día a día. El encargado arma la fase 1 y lleva las rutinas, y quien dirige el proyecto (Chris) decide, compra las piezas y revisa cada trabajo. ' + _L('#roles', 'Quién hace qué, completo'),
 "The upkeep is small and mostly the groundskeeper's: the intake gravel after heavy rain, a monthly check written in the log by the filters, and a tinaco flush every three months. " + _L('#routines', 'All the routines'):
@@ -459,11 +461,9 @@ DX('status') + ' ' + _L('#log', 'Day-by-day log'):
 'Already bought': 'Ya comprado',
 'Pipe sizes by outside width': 'Medidas del tubo por el ancho de afuera',
 'Sources and credits': 'Fuentes y créditos',
-'<b>Two numbers are still needed before the next trip to the store:</b> the steps from the tinaco to the filters (one 19 ft length of pipe is about 7 steps), and the widest part of the torn hole in the tinaco, which the repair fitting has to cover.':
- '<b>Todavía hacen falta dos números antes del próximo viaje a la ferretería:</b> los pasos del tinaco a los filtros (un tubo de los que venden, de 19 pies, son unos 7 pasos), y la parte más ancha del hoyo roto del tinaco, que la pieza de reparación tiene que tapar.',
 # How it goes together
-'Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. ' + _L('#test', 'The valve card'):
- 'Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos. Nunca la V2 y la V3 abiertas a la vez. ' + _L('#test', 'La tarjeta de las llaves'),
+'Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. ' + _L('#test-s4', 'The valve card'):
+ 'Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos. Nunca la V2 y la V3 abiertas a la vez. ' + _L('#test-s4', 'La tarjeta de las llaves'),
 'The tinaco sits only about 15 ft above the filters, roughly 6 psi, while the hill gives 50 to 64 psi. That is why the tank sits beside the line and the house runs direct on normal days.':
  'El tinaco está solo unos 15 pies más arriba que los filtros, más o menos 6 libras, mientras que la loma da de 50 a 64 libras. Por eso el tinaco va al lado de la línea, y la casa va en directo los días normales.',
 '<b>The leak.</b> ' + DX('job-lead:leak') + ' the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. ' + _L('#leak', 'Job 1, step by step'):
