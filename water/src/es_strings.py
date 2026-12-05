@@ -435,7 +435,7 @@ ES_NEW.update({
 '<b>Pressure, two taps open:</b> above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump.':
  '<b>Presión, con dos plumas abiertas:</b> por encima de 30 libras, el tubo está bien. Por debajo de 15, el tubo de abajo es el que ahoga la línea, y toca ponerlo más gordo o apoyarse en la bomba.',
 '<b>Line supply:</b> seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full.':
- '<b>Lo que da la línea:</b> segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Menos de 2 minutos y medio quiere decir que la línea mantiene el tinaco lleno.',
+ '<b>Agua que trae la línea:</b> segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Menos de 2 minutos y medio quiere decir que la línea mantiene el tinaco lleno.',
 '<b>Kitchen tap flow:</b> seconds to fill a 1 gallon jug from the kitchen tap opened all the way, in Direct mode and in Tinaco mode. Gallons per minute = 60 ÷ seconds, the baseline for every later change.':
  '<b>Chorro de la pluma de la cocina:</b> segundos para llenar un galón con la pluma de la cocina abierta completa, en modo directo y en modo tinaco. Galones por minuto = 60 ÷ segundos, la base para comparar cada cambio que venga después.',
 '<b>Thumb test,</b> pressed hard beside the torn hole in the tinaco: plastic that flexes can be repaired; plastic that cracks or flakes means a new tank.':

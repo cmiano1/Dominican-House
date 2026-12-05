@@ -44,5 +44,7 @@ for tag in re.findall(r'<img [^>]*>',re.sub(r'<script>.*?</script>','',src,flags
         assert (int(a['width']),int(a['height']))==size(H+'/../'+f),(f,a['width'],a['height'],size(H+'/../'+f))
 import sitebar
 out=sitebar.inject(out,'plan')
+import pagehead
+out=pagehead.inject(out,'plan')
 open(H+'/../index.html','w',encoding='utf-8').write(out)
 print('built',len(out),'bytes;',len(d),'translated strings')
