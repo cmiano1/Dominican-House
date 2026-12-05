@@ -41,9 +41,12 @@ def imgsize(rel):
     _SIZES[rel] = wh
     return wh
 def img(src, alt, lazy=True):
-    """An <img> with its real size, loaded on demand unless it is on the first screen of a view."""
+    """An <img> with its real size, loaded on demand unless it is on the first screen of a view.
+    alt is a pair (English, Spanish): the page script swaps it with the language, like the visible text."""
     w, h = imgsize(src)
-    return '<img src="%s" width="%d" height="%d" alt="%s"%s>' % (src, w, h, html.escape(alt, True), ' loading="lazy" decoding="async"' if lazy else '')
+    en, es = (html.escape(a, True) for a in alt)
+    return '<img src="%s" width="%d" height="%d" alt="%s" data-alt-en="%s" data-alt-es="%s"%s>' % (
+        src, w, h, en, en, es, ' loading="lazy" decoding="async"' if lazy else '')
 def zoomattrs(full):
     w, h = imgsize(full)
     return 'data-full="%s" data-fw="%d" data-fh="%d"' % (full, w, h)
@@ -99,8 +102,8 @@ F['joint'] = fig('''<svg viewBox="0 0 360 150" %s>
 %s%s
 <g class="pn"><circle cx="16" cy="16" r="10"/><text x="16" y="21">a</text><circle cx="16" cy="92" r="10"/><text x="16" y="97">b</text></g>
 </svg>''' % (aria(("Glued joint with a depth mark and a quarter turn, and thread tape wound clockwise", "Unión pegada con su marca y un cuarto de vuelta, y teflón enrollado como el reloj")),
-    tx(98, 20, ("mark", "marca"), 'middle'), tx(113, 76, ("cement", "pegamento"), 'middle'), tx(254, 20, ("mark at the edge", "marca en el borde"), 'middle'), tx(354, 76, ("1/4 turn", "1/4 de vuelta"), 'end'),
-    tx(210, 104, ("6 to 8 turns,", "6 a 8 vueltas,")), tx(210, 122, ("clockwise, seen", "como el reloj,")) + tx(210, 140, ("from the end", "visto de punta"))),
+    tx(98, 20, ("mark", "marca"), 'middle'), tx(113, 76, ("cement", "pegamento"), 'middle'), tx(318, 20, ("mark at the edge", "marca en el borde"), 'end'), tx(354, 76, ("1/4 turn", "1/4 de vuelta"), 'end'),
+    tx(210, 100, ("6 to 8 turns,", "6 a 8 vueltas,")), tx(210, 120, ("clockwise, seen", "como el reloj,")) + tx(210, 140, ("from the end", "visto de punta"))),
     key=[('a', ("Glued joint. Cement up to the mark, pushed in with a quarter turn until the mark meets the edge, held for 30 seconds.", "Unión pegada. Pegamento hasta la marca, se empuja con un cuarto de vuelta hasta que la marca llegue al borde, y se aguanta 30 segundos.")),
          ('b', ("Threaded joint. Tape wound the same way the piece screws in, so tightening does not unwind it.", "Unión de rosca. El teflón se enrolla para el mismo lado que enrosca la pieza, para que al apretar no se desenrolle."))])
 
@@ -113,7 +116,7 @@ F['leak3'] = fig('''<svg viewBox="0 0 360 96" %s>
          ('b', ("A coupling on each old end, and a new piece between them.", "Un copling en cada punta vieja y un pedazo nuevo entre los dos.")),
          ('c', ("Four glued joints, left to rest before the water returns.", "Cuatro uniones pegadas, que descansan antes de que vuelva el agua."))])
 
-F['fit'] = fig('''<svg viewBox="0 0 360 150" %s>
+F['fit'] = fig('''<svg viewBox="0 -2 360 156" %s>
 <path class="po" d="M6 44H110M250 44H354"/><path class="pi" d="M6 44H110M250 44H354"/>
 <path class="kt" style="stroke-width:2" d="M110 20V30M250 20V30M112 25H248M112 25l8-5M112 25l8 5M248 25l-8-5M248 25l-8 5"/>
 %s
@@ -125,7 +128,7 @@ F['fit'] = fig('''<svg viewBox="0 0 360 150" %s>
 %s%s</svg>''' % (aria(("Measuring the gap and the dry fit with four marks", "Se mide el hueco y se prueba en seco con cuatro marcas")),
     tx(180, 16, ("gap", "hueco"), 'middle'),
     tx(180, 78, ("new piece = gap minus 1/4 in (5 mm)", "pedazo nuevo = hueco menos 1/4 (5 mm)"), 'middle'),
-    tx(180, 146, ("four marks, one at each coupling edge", "cuatro marcas, una en cada borde de copling"), 'middle')),
+    tx(180, 146, ("a mark at each coupling edge", "una marca en cada borde de copling"), 'middle')),
     cap=("Top: the gap between the cut ends. Bottom: the dry fit, with a marker line at each coupling edge. During gluing, a joint is home when its mark is back at the edge.", "Arriba: el hueco entre las puntas cortadas. Abajo: la prueba en seco, con una raya de marcador en el borde de cada copling. Al pegar, una unión llegó al fondo cuando su marca vuelve al borde."))
 
 F['intake'] = fig('''<svg viewBox="0 0 360 210" %s>
@@ -183,7 +186,7 @@ F['schem'] = '''<figure class="fig" id="schem" data-mode="direct">
 <text class="lb" x="100" y="113">V1</text><text class="lb" x="252" y="197">V2</text><text class="lb" x="100" y="297">V3</text>
 <circle class="ag" cx="180" cy="62" r="11"/><circle class="ag" cx="180" cy="306" r="11"/>
 <text class="lb" x="180" y="67" text-anchor="middle" style="fill:#fff">A</text><text class="lb" x="180" y="311" text-anchor="middle" style="fill:#fff">B</text>
-<rect class="pv" x="104" y="332" width="152" height="40" rx="5"/>%s%s%s
+<rect class="pv" x="64" y="332" width="232" height="40" rx="5"/>%s%s%s
 </svg>
 <p class="modetxt"><span class="m-direct">%s</span><span class="m-tank">%s</span></p>
 </figure>''' % (T(("Direct from the hill", "Directo de la loma")), T(("From the tinaco", "Desde el tinaco")),
@@ -233,16 +236,18 @@ def chips(cs):
 
 def photo(src, cap, sub, cls='ph1', lazy=True):
     return '<figure class="fig %s"><button type="button" class="zoom" %s %s %s>%s</button><figcaption><b>%s</b> %s</figcaption></figure>' % (
-        cls, zoomattrs(src), A(cap).replace('data-en', 'data-cap-en').replace('data-es', 'data-cap-es'), A(sub).replace('data-en', 'data-sub-en').replace('data-es', 'data-sub-es'), img(src, cap[0], lazy), T(cap), T(sub))
+        cls, zoomattrs(src), A(cap).replace('data-en', 'data-cap-en').replace('data-es', 'data-cap-es'), A(sub).replace('data-en', 'data-sub-en').replace('data-es', 'data-sub-es'), img(src, cap, lazy), T(cap), T(sub))
 
 def partcard(code, qty, flag):
+    # Enlarged, a part shows the line to say at the store (data-say), ready to show the clerk: in Spanish as its caption,
+    # in English under the English name, marked as Spanish.
     en, es, say = PARTS[code]
     pic = PART_IMG.get(code, code)
     q = T(qty) if not isinstance(qty, str) else qty
     fl = '<span class="chip %s">%s</span>' % ('bad' if flag in (MISSING, NEXTTRIP) else 'p3', T(flag)) if flag else ''
-    return ('<li class="pt"><button type="button" class="zoom" %s data-cap-en="%s" data-cap-es="%s" data-sub-en="%s" data-sub-es="%s">%s</button>'
+    return ('<li class="pt"><button type="button" class="zoom" %s data-cap-en="%s" data-cap-es="%s" data-sub-es="%s" data-say="%s">%s</button>'
             '<span class="nm">%s</span><span class="qt">%s</span>%s</li>') % (
-        zoomattrs('parts_lg/%s.jpg' % pic), html.escape(say, True), html.escape(say, True), html.escape(en, True), html.escape(es, True), img('parts/%s.jpg' % pic, en), T((en, es)), q, fl)
+        zoomattrs('parts_lg/%s.jpg' % pic), html.escape(en, True), html.escape(say, True), html.escape(es, True), html.escape(say, True), img('parts/%s.jpg' % pic, (en, es)), T((en, es)), q, fl)
 
 def gate(job):
     rows = ''.join('<li><label><input type="checkbox" data-k="%s-g%d"><span>%s</span></label></li>' % (job['id'], i + 1, T(g)) for i, g in enumerate(job['gate']))
@@ -363,7 +368,7 @@ JOBDESC = {
  'intake': (("Keeps leaves and sand out of the line, and keeps collecting when the stream is low.", "No deja entrar hojas ni arena a la línea, y sigue recogiendo agua cuando el arroyo está bajito."), (("same outage", "mismo corte"), 'bad')),
  'tinaco': (("Puts stored water back. The tank is offline today, so nobody loses water while it is repaired.", "Devuelve el agua guardada. El tinaco hoy está fuera de servicio, así que nadie se queda sin agua mientras se arregla."), (("no outage", "sin corte"), 'ok')),
  'valves': (("Connects the tank beside the line, with three valves that choose where the house draws from.", "Conecta el tinaco al lado de la línea, con tres llaves que deciden de dónde coge agua la casa."), (("water off", "sin agua"), 'bad')),
- 'test': (("Proves it works, writes the numbers down, and shows everyone the valve card: three positions for everyday life (normal, stream low, stream muddy) and one for repairs.", "Comprueba que funciona, apunta los números y le enseña a todos la tarjeta de las llaves: tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos."), (("water on", "con agua"), 'ok')),
+ 'test': (("Proves it works, writes the numbers down, and shows everyone the valve card: three positions for everyday life (normal, stream low, stream muddy) and one for repairs.", "Comprueba que funciona, apunta los números y les enseña a todos la tarjeta de las llaves: tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos."), (("water on", "con agua"), 'ok')),
 }
 
 def start_section():
@@ -402,7 +407,7 @@ def start_section():
     pre = [
      ("Everyone at the house knows when the water goes off and about when it returns.", "Todos en la casa saben cuándo se va el agua y más o menos cuándo vuelve."),
      ("Buckets and containers are full for flushing and washing. Drinking water stays bottled, as now.", "Las cubetas y los envases están llenos para los baños y para lavar. El agua de tomar sigue siendo de botellón, como ahora."),
-     ("The sprinklers and the yard hose are shut.", "Los regadores y la manguera del patio están cerrados."),
+     ("The sprinklers and the yard hose are shut.", "Los aspersores y la manguera del patio están cerrados."),
      ("The parts for the job are laid out and counted against the job's list.", "Las piezas del trabajo están puestas a la vista y contadas contra la lista del trabajo."),
      ("The weather looks dry.", "El tiempo se ve seco."),
     ]
@@ -534,6 +539,7 @@ svg{display:block;width:100%;height:auto}
 .box.alert b:first-child,.box.alert h3{color:var(--truper-d)}
 .box.donebox{border-color:var(--agua);border-left-width:10px}.box.donebox h3{color:var(--agua)}
 .fig{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:10px;margin:12px 0}
+.fig>svg{width:calc(100% + 12px);margin:0 -6px}
 figcaption,.cap{font-size:.95rem;color:var(--mut);margin-top:6px}
 .keys{list-style:none;padding:0;margin:8px 0 0}
 .keys li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--rule);align-items:start;margin:0}
@@ -549,8 +555,11 @@ tr:first-child th{border-top:0;background:var(--agua);color:#fff;font-weight:700
 .fl{stroke:var(--tubo);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .dr{stroke:var(--dry);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .po{stroke:var(--ink);stroke-width:11;fill:none;stroke-linecap:butt}.pi{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:butt}
-.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 14px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.pn.pl text{font-size:16px}
-.lb{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+/* drawing labels: sizes are in drawing units. The drawings are 320 to 380 units wide and shrink with the phone, so below
+   about 390 px the size grows as the screen narrows (19.5 units at 320 px), which keeps every label at 14 px or more on screen */
+.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 16px NARROW;fill:var(--ink);text-anchor:middle}
+.lb{font:700 16px NARROW;fill:var(--ink)}
+.lb,.pn text{font-size:max(16px,calc(37.6px - 5.67vw))}.pn.pl text{font-size:max(17px,calc(38.6px - 5.67vw))}
 .seg{stroke:var(--tubo);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
 [data-mode=direct] .tout,[data-mode=tank] .byp{stroke:var(--dry)}
 .vo{fill:var(--tubo);stroke:var(--ink);stroke-width:2}
@@ -596,7 +605,7 @@ input[type=checkbox]:checked::after{content:"";width:8px;height:16px;border:soli
 .tick{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem;color:var(--mut);cursor:pointer}
 .stp.done .sh{background:var(--agua);color:#fff}.stp.done .tick{color:#fff}.stp.done input[type=checkbox]{border-color:#fff}
 .how{margin:10px 0}
-.stp .fig{border-width:1px;border-color:var(--rule);padding:8px}
+.stp .fig{border-width:1px;border-color:var(--rule);padding:8px;margin:12px -6px}
 .wy{margin:8px 0;display:grid;grid-template-columns:84px 1fr}
 .wy dt,.wy dd{margin:0;padding:8px 0;border-top:1px solid var(--rule)}
 .wy dt{font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--mut);padding-right:8px}
@@ -612,8 +621,10 @@ input[type=checkbox]:checked::after{content:"";width:8px;height:16px;border:soli
 .pager a{display:block;text-align:center;font-weight:700;font-size:1.25rem;padding:11px 8px;border:2px solid var(--ink);border-radius:5px;text-decoration:none;color:var(--ink);background:#fff}
 .pager a.nx{background:var(--casa)}
 /* bottom tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(6,1fr) 46px}
-.tab{color:#fff;text-decoration:none;text-align:center;font-size:1rem;font-weight:600;line-height:1.1;padding:7px 1px 9px;border-left:1px solid rgba(255,255,255,.25);display:grid;gap:2px;justify-items:center;white-space:nowrap;overflow:hidden}
+/* labels stay 14 px or more; a label too wide for its tab wraps to a second line rather than being cut */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 46px}
+.tab{color:#fff;text-decoration:none;text-align:center;font-size:1rem;font-weight:600;line-height:1.1;padding:7px 1px 9px;border-left:1px solid rgba(255,255,255,.25);display:grid;gap:2px;justify-items:center;align-content:start;overflow-wrap:anywhere;hyphens:manual;overflow:hidden}
+.tab{font-family:NARROW}
 .tab:first-child{border-left:0}
 .tab i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7);font-size:.95rem;line-height:1}
 .tab[aria-current=page]{background:var(--casa);color:var(--ink)}.tab[aria-current=page] i{border-color:var(--ink)}
@@ -623,34 +634,32 @@ html[data-l=en] .tab.lg span[data-l=en],html[data-l=es] .tab.lg span[data-l=es]{
 dialog{border:0;padding:0;background:#fff;border-radius:8px;max-width:min(94vw,860px);width:94vw;max-height:94vh;overflow:auto}
 dialog::backdrop{background:rgba(16,36,43,.86)}
 dialog img{width:100%;max-height:72vh;object-fit:contain;border-radius:0;background:#fff}
-dialog .cap2{padding:10px 14px 14px}dialog .cap2 b{display:block;font:700 1.7rem/1.05 "Barlow Condensed",sans-serif}
+dialog .cap2{padding:10px 14px 14px}dialog .cap2 b{display:block;font:700 1.7rem/1.05 "Barlow Condensed",sans-serif}dialog .s [lang]{font-weight:700}
 dialog .x{position:sticky;top:0;float:right;margin:8px;z-index:2;font:700 1.1rem "Barlow Condensed",sans-serif;padding:8px 14px;border:2px solid var(--ink);border-radius:5px;background:var(--casa);cursor:pointer}
-@media (max-width:380px){.phs.n2{grid-template-columns:1fr}.tab{font-size:.88rem}.wy{grid-template-columns:72px 1fr}}
+@media (max-width:380px){.phs.n2{grid-template-columns:1fr}.tab{font-size:.875rem}.wy{grid-template-columns:72px 1fr}}
 '''
-
-# Picks the language before the page draws. The guide shows its language through CSS (html[data-l]), so the reader never sees the
-# other one. Same order as everywhere on the site: ?lang=, then the early <html lang> from the shared head snippet, then the saved
-# choice, then the phone's language.
-EARLY = ("(function(r){var l=null,s=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}"
-         "if(l!=='es'&&l!=='en'){if(/^es/i.test(r.lang))l='es';else{try{s=localStorage.getItem('wsg_lang')}catch(e){}"
-         "l=s==='es'||s==='en'?s:(/^es/i.test(navigator.language||'')?'es':'en')}}r.setAttribute('data-l',l)})(document.documentElement)")
+# Barlow Condensed, then local condensed faces, so the tab labels and the drawing labels keep their width when the web
+# font is not there (offline before the first visit, or blocked): Linux, Android, iPhone.
+NARROW = '"Barlow Condensed","Arial Narrow","Liberation Sans Narrow","Roboto Condensed","sans-serif-condensed","Avenir Next Condensed",sans-serif'
+CSS = CSS.replace('NARROW', NARROW)
 
 JS = r'''
-const PAGES=%s,TITLE=%s;
+const PAGES=%s,TITLE=%s,SAY_EN=%s;
 const $$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-/* language: a ?lang= link wins and is saved for the next pages; then the early <html lang>; then the saved choice; then the phone */
+/* language: the shared head script (pagehead.py) picked it before the page drew, in the site's order (a ?lang= link, then the
+   saved choice, then the phone), saved a ?lang= choice for the next pages and, once saved, took ?lang= off the address, and set
+   <html data-l> */
 function stored(){try{const s=localStorage.getItem('wsg_lang');return s==='es'||s==='en'?s:null}catch(e){return null}}
 function store(l){try{localStorage.setItem('wsg_lang',l)}catch(e){}}
-let lang,q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
-if(q==='es'||q==='en'){lang=q;store(q)}
-else if(/^es/i.test(root.lang))lang='es';
-else lang=stored()||(/^es/i.test(navigator.language||'')?'es':'en');
-root.dataset.l=lang;
+/* the address keeps a ?lang= only on a phone that cannot save the choice: there it follows a switch, so a reload keeps it */
+function follow(l){try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])lang=[^&#]*/,'$1lang='+l)+location.hash)}catch(e){}}
+let lang=root.dataset.l==='es'?'es':'en';
 let zcur=null;
 function setLang(l,save){lang=l==='es'?'es':'en';root.dataset.l=lang;root.lang=lang==='es'?'es-DO':'en';document.title=TITLE[lang];
- if(save)store(lang);
+ if(save){store(lang);follow(lang)}
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  $$('[data-al-en]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('data-al-'+lang)));
+ $$('img[data-alt-en]').forEach(i=>{i.alt=i.getAttribute('data-alt-'+lang)});
  prog();rates();if(zcur&&dlg.open)zfill(zcur);
  root.classList.remove('i18n-wait')}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
@@ -685,7 +694,10 @@ const sch=document.getElementById('schem');
 sch.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{sch.dataset.mode=b.dataset.m;sch.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 /* photo viewer: its picture is made on first use, so the page never carries an empty image */
 const dlg=document.getElementById('lb'),dcap=dlg.querySelector('b'),dsub=dlg.querySelector('.s');let dimg=null;
-function zfill(z){const c=z.getAttribute('data-cap-'+lang)||'',s=z.getAttribute('data-sub-'+lang)||'';dimg.alt=c;dcap.textContent=c;dsub.textContent=s}
+/* the picture's alt and the caption follow the language; a part in English also shows its Spanish line for the store */
+function zfill(z){const c=z.getAttribute('data-cap-'+lang)||'',s=z.getAttribute('data-sub-'+lang)||'',say=z.getAttribute('data-say');
+ dimg.alt=c;dcap.textContent=c;dsub.textContent=s;
+ if(say&&lang==='en'){const e=document.createElement('span');e.lang='es';e.textContent=say;dsub.append(SAY_EN+' ',e)}}
 document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(!z)return;
  if(!dimg){dimg=document.createElement('img');dlg.insertBefore(dimg,dlg.querySelector('.cap2'))}
  zcur=z;dimg.removeAttribute('src');if(z.dataset.fw){dimg.width=+z.dataset.fw;dimg.height=+z.dataset.fh}dimg.src=z.dataset.full;zfill(z);
@@ -708,7 +720,6 @@ def build():
 <meta name="color-scheme" content="light">
 <title>%s</title>
 <!--head--><!--/head-->
-<script>%s</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -731,8 +742,8 @@ def build():
 <script>%s</script>
 </body>
 </html>
-''' % (TITLE[0], EARLY, CSS, T(H1), T(LEDE), body, AL(("Enlarged photo", "Foto agrandada")), T(("Close", "Cerrar")), AL(("Jobs", "Trabajos")), tabs,
-       JS % (json.dumps(ORDER), json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
+''' % (TITLE[0], CSS, T(H1), T(LEDE), body, AL(("Enlarged photo", "Foto agrandada")), T(("Close", "Cerrar")), AL(("Jobs", "Trabajos")), tabs,
+       JS % (json.dumps(ORDER), json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False), json.dumps(SAY_EN)))
     out = os.path.join(H, '..', 'work.html')
     import sitebar
     page = sitebar.inject(page, 'work')

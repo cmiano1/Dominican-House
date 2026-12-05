@@ -182,6 +182,14 @@ def print_section():
     return sec('imprimir', H_PRINT, ''.join(b))
 
 
+def tabs():
+    """The fixed bottom bar, as on the other pages: this page's sections, then the EN ES button. Hidden in print."""
+    links = ''.join('<a class="tab" href="#%s">%s</a>' % (sid, T(label)) for sid, label in TABS)
+    return ('<nav class="tabs" aria-label="%s" data-al-en="%s" data-al-es="%s">%s'
+            '<button type="button" class="tab lg" aria-label="EN ES: English / Español"><span data-l="en">EN</span> <span data-l="es">ES</span></button></nav>') % (
+        html.escape(TABS_NAV[0], True), html.escape(TABS_NAV[0], True), html.escape(TABS_NAV[1], True), links)
+
+
 # ---------------------------------------------------------------- printed sheets (Spanish only)
 def p_tap():
     one = '<div class="tapl"><div class="lp">%s%s</div><p class="lt"><span>NO PARA TOMAR</span> <span>NI PARA HIELO</span></p></div>' % (NO_TAP, NO_ICE)
@@ -232,15 +240,19 @@ def p_ccard():
 
 
 def p_log():
+    # columns: date | kitchen tap flow, direct and tinaco | line supply | gauge, taps closed and two open | pool photo |
+    # cartridges | notes | sent (k0 to k9 in the CSS)
     L = P_LOG
-    head = ('<thead><tr><th scope="col" rowspan="2">Fecha</th><th scope="colgroup" colspan="2">%s<small>%s</small></th><th scope="colgroup" colspan="2">%s<small>%s</small></th>'
+    head = ('<thead><tr><th scope="col" rowspan="2">Fecha</th><th scope="colgroup" colspan="2">%s<small>%s</small></th>'
+            '<th scope="col" rowspan="2">%s<small>%s</small></th><th scope="colgroup" colspan="2">%s<small>%s</small></th>'
             '<th scope="col" rowspan="2">%s</th><th scope="col" rowspan="2">%s</th><th scope="col" rowspan="2">%s</th><th scope="col" rowspan="2">%s</th></tr>'
             '<tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>') % (
-        L['flow'], L['flow_unit'], L['gauge'], L['gauge_unit'], L['pool'], L['carts'], L['notes'], L['sent'], L['direct'], L['tank'], L['closed'], L['two'])
-    body = '<tbody>%s</tbody>' % (('<tr>' + '<td></td>' * 9 + '</tr>') * L['rows'])
-    cols = '<colgroup>%s</colgroup>' % ''.join('<col class="k%d">' % i for i in range(9))
+        L['flow'], L['flow_unit'], L['line'], L['line_unit'], L['gauge'], L['gauge_unit'], L['pool'], L['carts'], L['notes'], L['sent'],
+        L['direct'], L['tank'], L['closed'], L['two'])
+    body = '<tbody>%s</tbody>' % (('<tr>' + '<td></td>' * 10 + '</tr>') * L['rows'])
+    cols = '<colgroup>%s</colgroup>' % ''.join('<col class="k%d">' % i for i in range(10))
     return ('<div class="sheet log" data-p="log"><div class="lh"><p class="ct">%s</p><p class="yr">%s<span class="blank"></span></p></div><p class="how">%s</p>'
-            '<table class="lg">%s%s%s</table>%s</div>') % (
+            '<table class="wl">%s%s%s</table>%s</div>') % (
         L['title'], L['year'], L['how'], cols, head, body, ''.join('<p class="foot">%s</p>' % f for f in L['foot']))
 
 
@@ -257,7 +269,7 @@ BODY = '"Atkinson Hyperlegible",system-ui,sans-serif'
 CSS = r''':root{--cal:#f4f7f3;--paper:#fff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--rojo:#b42318;--rule:#c9d3d1;--mut:#44565d;--abierta:#e3effc;--cerrada:#fdebe1;--link:#1b65c9;color-scheme:light}
 /* the work guide's look: heavy ink lines, one yellow, orange for closed and red for "no"; a column for one hand on a phone */
 *{box-sizing:border-box}
-body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 BODY;padding-bottom:40px}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 BODY;padding-bottom:96px}
 html[data-l=en] .l-es,html[data-l=es] .l-en{display:none!important}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 h1,h2,h3,.pin,.go,.v b,.lbl,.ends,.call li::before{font-family:COND}
@@ -327,13 +339,23 @@ input[type=checkbox]:checked::after{content:"";width:8px;height:16px;border:soli
 .go{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 11px;background:var(--casa);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:1.4rem;line-height:1.1;cursor:pointer}
 .go svg{width:30px;height:30px;flex:none}.go:disabled{opacity:.5;cursor:not-allowed}
 @media (max-width:359px){.pos>li{padding:9px 8px 10px}.vv{gap:4px}.v svg{width:46px;height:32px}.pics svg{width:80px;height:80px}}
+section{scroll-margin-top:10px}
+/* the bottom bar, as on the other pages: this page's sections, then the EN ES button. Labels stay 14 px or more and wrap
+   to two lines rather than overflow; each tab takes the width its label needs, and long labels share what is left. */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(6,minmax(0,auto)) 46px}
+.tab{color:#fff;text-decoration:none;text-align:center;font:600 1rem/1.1 PCOND;padding:8px 2px 9px;min-height:50px;border-left:1px solid rgba(255,255,255,.25);display:grid;place-items:center;overflow-wrap:anywhere;hyphens:manual}
+.tab:first-child{border-left:0}
+.tab.lg{border:0;border-left:1px solid rgba(255,255,255,.25);background:var(--ink);cursor:pointer;padding:6px 0 8px;font-size:.95rem;gap:2px;align-content:center}
+.tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
+html[data-l=en] .tab.lg span[data-l=en],html[data-l=es] .tab.lg span[data-l=es]{background:var(--casa);color:var(--ink)}
+@media (max-width:380px){.tab{font-size:.875rem}}
 
 /* ---------------- paper: US Letter, 0.5 in margins, Spanish only */
 @page{size:letter;margin:.5in}
 .prt{display:none}
 @media print{
 html,body{background:#fff!important;margin:0;padding:0}
-.site,.hero,main{display:none!important}
+.site,.hero,main,.tabs{display:none!important}
 .prt{display:block;color:#10242b;font:15pt/1.28 BODY;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .prt p{margin:0}.prt svg{display:block}
 .prt .off,.prt .gone{display:none!important}
@@ -388,39 +410,44 @@ html,body{background:#fff!important;margin:0;padding:0}
 .ph{display:flex;align-items:flex-end;gap:.1in;margin-top:auto;font-size:18pt}.ph svg{width:.46in;height:.46in;flex:none}
 .blank{flex:1;border-bottom:1.5px solid #10242b;min-width:2in;height:.3in}
 /* wall log, full page */
-.log{display:flex;flex-direction:column;gap:.07in}
+/* plain blocks, not a flex column: as a flex item the table came out shorter than its rows (its tall header cell spans two
+   rows), and the first footnote overlapped the last row */
+.sheet.log>*+*{margin-top:.07in}
 .lh{display:flex;align-items:flex-end;justify-content:space-between;gap:.3in}.lh .ct{font-size:30pt}
 .yr{display:flex;align-items:flex-end;gap:.08in;font-size:16pt;font-weight:700;width:2.6in}
 .how{font-size:14pt;line-height:1.22}
-.lg{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14pt}
-.lg .k0{width:.8in}.lg .k1,.lg .k2,.lg .k3,.lg .k4{width:.82in}.lg .k5{width:.72in}.lg .k6{width:.96in}.lg .k7{width:.86in}.lg .k8{width:.88in}
-.lg th,.lg td{border:1.5px solid #10242b;padding:.03in .04in;vertical-align:middle}
-.lg th{font:700 14pt/1.06 PCOND;text-align:center;background:#e9f3f8;overflow-wrap:anywhere;hyphens:auto}
-.lg th small{display:block;font-weight:400;font-size:14pt;color:#0e4f5c}
-.lg tbody td{height:.48in}
-.lg tbody tr:nth-child(even) td{background:#f4f7f3}
+.wl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14pt}
+/* widths keep every header word whole at 14pt, also in the narrow fallback face: "segundos," .74in, "cambiados" .83in,
+   "WhatsApp" .79in, plus the padding. The line supply column is narrow: it is used once after phase 1 and when the stream changes */
+.wl .k0{width:.56in}.wl .k1,.wl .k2{width:.76in}.wl .k3{width:.82in}.wl .k4,.wl .k5{width:.75in}.wl .k6{width:.62in}.wl .k7{width:.91in}.wl .k8{width:.7in}.wl .k9{width:.87in}
+.wl th,.wl td{border:1.5px solid #10242b;padding:.03in;vertical-align:middle}
+.wl th{font:700 14pt/1.06 PCOND;text-align:center;background:#e9f3f8;overflow-wrap:anywhere;hyphens:auto}
+.wl th small{display:block;font-weight:400;font-size:14pt;color:#0e4f5c}
+.wl tbody td{height:.45in}
+.wl tbody tr:nth-child(even) td{background:#f4f7f3}
 .foot{font-size:14pt;line-height:1.22}
 }
 '''.replace('PCOND', PCOND).replace('COND', COND).replace('BODY', BODY)
 
 # ---------------------------------------------------------------- script
-# Language: ?lang= first (saved, then taken off the address so a later choice wins), then localStorage
-# 'wsg_lang', then the browser. The <head> sets data-l before the page draws, so neither language flashes.
-EARLY = ("<script>(function(){var r=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('wsg_lang')}catch(e){}"
-         "if(l!=='es'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';r.setAttribute('data-l',l);r.lang=l==='es'?'es-DO':'en'})()</script>")
+# Language: the shared head script (pagehead.py) picks it before the page draws, in the site's order (?lang=, then
+# localStorage 'wsg_lang', then the browser), saves a ?lang= choice and takes ?lang= off the address so a later
+# choice wins, and sets <html data-l>, so neither language flashes. This script starts from that.
 JS = r'''(function(){
 const TITLE=__TITLE__,root=document.documentElement,$$=s=>[...document.querySelectorAll(s)],ok=l=>l==='es'||l==='en';
 function stored(){try{const s=localStorage.getItem('wsg_lang');return ok(s)?s:null}catch(e){return null}}
+/* the address keeps a ?lang= only on a phone that cannot save the choice: there it follows a switch, so a reload keeps it */
+function follow(l){try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])lang=[^&#]*/,'$1lang='+l)+location.hash)}catch(e){}}
 let lang=root.dataset.l==='en'?'en':'es';
-try{const u=new URL(location.href),q=u.searchParams.get('lang');
- if(ok(q)){lang=q;try{localStorage.setItem('wsg_lang',q)}catch(e){}u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
- else lang=stored()||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
 function setLang(l,save){lang=l==='es'?'es':'en';root.dataset.l=lang;root.lang=lang==='es'?'es-DO':'en';document.title=TITLE[lang];
- if(save)try{localStorage.setItem('wsg_lang',lang)}catch(e){}
+ if(save){try{localStorage.setItem('wsg_lang',lang)}catch(e){}follow(lang)}
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+ $$('[data-al-en]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('data-al-'+lang)));
  root.classList.remove('i18n-wait')}
 window.setLang=setLang;
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+/* the bottom bar's EN ES button switches to the other language, as on the other pages */
+document.querySelector('.tab.lg').addEventListener('click',()=>setLang(lang==='es'?'en':'es',true));
 /* back button and other open tabs follow the latest choice */
 addEventListener('pageshow',e=>{const s=stored();if(e.persisted&&s&&s!==lang)setLang(s,false)});
 addEventListener('storage',e=>{if(e.key==='wsg_lang'&&ok(e.newValue)&&e.newValue!==lang)setLang(e.newValue,false)});
@@ -449,7 +476,6 @@ def build():
 <meta name="color-scheme" content="light">
 <title>%s</title>
 <!--head--><!--/head-->
-%s
 <meta name="description" content="%s">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -471,10 +497,11 @@ def build():
 </div>
 </main>
 %s
+%s
 <script>%s</script>
 </body>
 </html>
-''' % (TITLE[1], EARLY, html.escape(DESC[1], True), CSS, SPRITE, T(H1), T(LEDE), T(LEDE_PRINT), body, printed(),
+''' % (TITLE[1], html.escape(DESC[1], True), CSS, SPRITE, T(H1), T(LEDE), T(LEDE_PRINT), body, tabs(), printed(),
        JS.replace('__TITLE__', json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
     page = sitebar.inject(page, 'casa')
     import pagehead

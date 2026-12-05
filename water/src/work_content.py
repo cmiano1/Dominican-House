@@ -40,6 +40,9 @@ PARTS = {
 }
 # parts that share another part's photo (parts/<file>.jpg and parts_lg/<file>.jpg)
 PART_IMG = {'cart20': 'cart'}
+# A part's photo enlarged: its caption in Spanish is the line to say at the store. In English the caption is the English
+# name, and this label leads into the same Spanish line, so the phone can still be shown to the clerk.
+SAY_EN = "What to say at the store:"
 
 MISSING = ("still to find", "falta conseguir")
 NEXTTRIP = ("next store trip", "próximo viaje")
@@ -295,7 +298,7 @@ dict(id='valves', n=4, tab=("Valves", "Llaves"), short=("the valves", "las llave
    how=("Joint by joint, by the glue rule on the first page. Inside each valve the coat of cement is thin. A few minutes after gluing, each handle is turned once.",
         "Unión por unión, siguiendo la regla del pegamento de la primera página. Dentro de cada llave la capa de pegamento va fina. Unos minutos después de pegar, cada mango se gira una vez."),
    why=("Cement that runs into a valve glues its ball in place.", "El pegamento que se corre dentro de una llave le pega la bola."),
-   ok=("All three handles still turn. Handle across the pipe means closed. Handle along the pipe means open.", "Los tres mangos siguen girando. Mango atravesado al tubo es cerrada. Mango a lo largo del tubo es abierta.")),
+   ok=("All three handles still turn. Handle across the pipe means closed. Handle along the pipe means open.", "Los tres mangos siguen girando. Mango atravesado al tubo: llave cerrada. Mango a lo largo del tubo: llave abierta.")),
   dict(t=("The pipe to the filters is laid", "Se tiende el tubo hacia los filtros"),
    how=("From tee B downhill, length by length with a coupling at each joint, ending with the union just before the brass pre-filter. Elbows go only where the route really turns. The pipe rests in a shallow trench, or on blocks every few steps, and is covered.",
         "Desde la tee B hacia abajo, tubo por tubo con un copling en cada unión, terminando con la unión universal justo antes del prefiltro de bronce. Los codos van solo donde la ruta de verdad dobla. El tubo descansa en una zanja llana, o sobre blocks cada pocos pasos, y se tapa."),
@@ -404,7 +407,7 @@ SIDE = {'intake': dict(id='stub',
  steps=[
   dict(t=("Water off at the valve", "Se corta el agua en la llave"),
    how=("Everyone at the house is told. The blue-lever valve just above the stub is closed: lever across the pipe.",
-        "Se le avisa a todos en la casa. Se cierra la llave de palanca azul que está justo arriba del tubito: palanca atravesada al tubo."),
+        "Se les avisa a todos en la casa. Se cierra la llave de palanca azul que está justo arriba del tubito: palanca atravesada al tubo."),
    ok=("The dribble at the stub stops.", "El goteo del tubito para.")),
   dict(t=("The branch and the mesh come off", "Se quitan la rama y la malla"),
    how=("The branch is pulled out, the mesh is taken off, and the stub is left to drain. The open end is measured with a tape wrapped around the thin tube: about 2.6 in (6.7 cm) around is 1/2 in pipe, about 3.3 in (8.4 cm) is 3/4 in. If the end is a fitting with a socket and not bare tube, the tube is cut square just behind it.",
@@ -436,12 +439,23 @@ FOUND = [
  (("The height.", "La altura."), ("A GPS track walked on Dec 4 puts the intake 115 to 140 ft above the house, in line with the terrain data. That is about 50 to 64 psi with all taps closed.", "Un recorrido con GPS hecho el 4 de dic. pone la toma de 115 a 140 pies más arriba que la casa, parecido a lo que dan los datos del terreno. Eso es de 50 a 64 libras con todas las plumas cerradas.")),
 ]
 
-CARD = [
- (("Normal days", "Días normales"), ("Direct", "Directo"), ("V1 open, V2 open, V3 closed", "V1 abierta, V2 abierta, V3 cerrada")),
- (("Stream low", "Arroyo bajito"), ("Tinaco", "Tinaco"), ("V1 open, V2 closed, V3 open", "V1 abierta, V2 cerrada, V3 abierta")),
- (("Stream muddy", "Arroyo sucio"), ("Tinaco, not filling", "Tinaco, sin llenar"), ("V1 closed, V2 closed, V3 open", "V1 cerrada, V2 cerrada, V3 abierta")),
- (("Repairs at the filters or in the house", "Arreglos en los filtros o en la casa"), ("House shut off", "Casa sin agua"), ("V2 closed, V3 closed", "V2 cerrada, V3 cerrada")),
+# The valve positions, as on the Job 5 card. The one copy: the card in Job 5 (step 4) and En la casa (casa_content.py: its
+# page and its printed valve card) are all built from POSITIONS.
+# (situation, name of the position, V1 V2 V3): o open, c closed, k left as it is
+POSITIONS = [
+ (("Normal days", "Días normales"), ("Direct", "Directo"), 'ooc'),
+ (("Stream low", "Arroyo bajito"), ("Tinaco", "Tinaco"), 'oco'),
+ (("Stream muddy", "Arroyo sucio"), ("Tinaco, not filling", "Tinaco, sin llenar"), 'cco'),
+ (("Repairs at the filters or in the house", "Arreglos en los filtros o en la casa"), ("House shut off", "Casa sin agua"), 'kcc'),
 ]
+VSTATE = {'o': ("open", "abierta"), 'c': ("closed", "cerrada"), 'k': ("leave as is", "no se toca")}
+
+def _settings(st):
+    """'ooc' -> ("V1 open, V2 open, V3 closed", "V1 abierta, V2 abierta, V3 cerrada"). A valve left as it is goes unnamed."""
+    return tuple(', '.join('V%d %s' % (i + 1, VSTATE[c][k]) for i, c in enumerate(st) if c != 'k') for k in (0, 1))
+
+# the work guide's card: (situation, name of the position, the three valves in words)
+CARD = [(sit, name, _settings(st)) for sit, name, st in POSITIONS]
 CARD_NEVER = ("Never: V2 and V3 open at the same time.", "Nunca: la V2 y la V3 abiertas a la vez.")
 # the approved wording for the valve card, used wherever the positions are counted
 CARD_WORDS = ("Three positions for everyday life (normal, stream low, stream muddy) and one for repairs.", "Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos.")
@@ -489,14 +503,15 @@ AWAY = (("When the groundskeeper is away", "Cuando el encargado no está"), [
   ("No cartridge swaps.", "No se cambian cartuchos."),
   ("Call Chris if the house loses water.", "Si la casa se queda sin agua, se llama a Chris.")])
 
+# The one copy of the call list: work.html#call, and En la casa's page and printed card (casa_content.py) use it.
 CALL_H = ("Call Chris when", "Llamar a Chris si...")
 CALL = [
- ("The house has no water, or a pipe is leaking.", "La casa no tiene agua, o un tubo está botando agua."),
+ ("The house has no water, or a pipe is leaking.", "La casa se queda sin agua, o un tubo está botando agua."),
  ("The water stays cloudy for more than two days.", "El agua sigue turbia por más de dos días."),
  ("The purifier is still slow after a backwash, once it is installed.", "El purificador sigue lento después del retrolavado, cuando ya esté puesto."),
  ("An E. coli test comes out positive.", "Una prueba de E. coli sale positiva."),
  ("A step on the valve card is unclear, or V2 and V3 end up open at the same time.", "Un paso de la tarjeta de las llaves no está claro, o la V2 y la V3 quedan abiertas a la vez."),
- ("The tinaco overflows or stops filling.", "El tinaco bota agua por el rebose, o deja de llenarse."),
+ ("The tinaco overflows or stops filling.", "El tinaco bota agua por el rebose o deja de llenarse."),
 ]
 
 ROUTINES_H = ("Routines", "Las rutinas")
