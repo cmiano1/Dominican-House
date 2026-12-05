@@ -3,8 +3,12 @@
 # Screen texts are pairs (English, Dominican Spanish), as in work_content.py, in the third person in both
 # languages: no tú, no usted, no "you". The printed cards are Spanish only, so their texts are plain strings.
 # The rule, the valve positions, the filter setup (D1), the measurements (D2), the wall log (D5), the roles
-# and the call list follow the approved decisions of Dec 5, 2026. The valve positions mirror CARD in
-# work_content.py. Built by casa_build.py.
+# and the call list follow the approved decisions of Dec 5, 2026. Built by casa_build.py.
+# One copy only: the valve positions, the valve card's wording, the call list and the wall log's line supply
+# measurement come from work_content.py, so this page, its printed cards and the work guide say the same.
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from work_content import POSITIONS, VSTATE, CARD_NEVER, CARD_WORDS, CALL_H, CALL, MEASURES
 
 WORK = 'work.html'
 
@@ -34,8 +38,7 @@ PIC_JUG = ("Botellón: yes", "Botellón: sí")
 
 # ------------------------------------------------------------------ the valves
 H_VALVES = ("The valves", "Las llaves")
-VALVES_INTRO = ("Three positions for everyday life (normal, stream low, stream muddy) and one for repairs.",
-                "Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos.")
+VALVES_INTRO = CARD_WORDS
 VALVES_WHERE = ('All three sit beside the tinaco. <a href="%s#valves">Job 4</a> puts them in.' % WORK,
                 'Las tres van al lado del tinaco. Se ponen en el <a href="%s#valves">Trabajo 4</a>.' % WORK)
 # what each valve does (the same line goes on its printed tag), and where it is (from Job 4 in work_content.py)
@@ -47,18 +50,12 @@ VKEYS = [
     ('V3', ("Takes the tinaco water to the house.", "Pasa el agua del tinaco a la casa."),
      ("On the pipe from the bottom of the tinaco.", "Está en el tubo que sale de abajo del tinaco.")),
 ]
-# (situation, name of the position, V1, V2, V3): o open, c closed, k leave it as it is
-POS = [
-    (("Normal days", "Días normales"), ("Direct", "Directo"), 'ooc'),
-    (("Stream low", "Arroyo bajito"), ("Tinaco", "Tinaco"), 'oco'),
-    (("Stream muddy", "Arroyo sucio"), ("Tinaco, not filling", "Tinaco, sin llenar"), 'cco'),
-    (("Repairs at the filters or in the house", "Arreglos en los filtros o en la casa"), ("House shut off", "Casa sin agua"), 'kcc'),
-]
-VSTATE = {'o': ("open", "abierta"), 'c': ("closed", "cerrada"), 'k': ("leave as is", "no se toca")}
+# (situation, name of the position, V1 V2 V3): o open, c closed, k leave it as it is. From work_content.py.
+POS = POSITIONS
 WHEN = ("When", "Cuándo")
 HANDLE_OPEN = ("Handle along the pipe: open", "Mango a lo largo del tubo: abierta")
 HANDLE_SHUT = ("Handle across the pipe: closed", "Mango atravesado: cerrada")
-NEVER = ("Never: V2 and V3 open at the same time.", "Nunca: la V2 y la V3 abiertas a la vez.")
+NEVER = CARD_NEVER
 CLOSE_FIRST = ("When switching, closing always comes first and opening after.", "Al cambiar, siempre se cierra primero y se abre después.")
 
 # ------------------------------------------------------------------ the filter station (D1)
@@ -80,7 +77,7 @@ F_WHEN = [
     (("Taste or smell comes back:", "Vuelve el mal sabor o el olor:"), ("the carbon cartridge in housing 3 is changed.", "se cambia el cartucho de carbón del vaso 3.")),
     (("After heavy rain:", "Después de un aguacero:"), ("the brass pre-filter is flushed.", "se purga el prefiltro de bronce.")),
 ]
-F_FROM = ('This is the setup from <a href="%s#station">Job 5</a> on.' % WORK, 'Así quedan desde el <a href="%s#station">Trabajo 5</a>.' % WORK)
+F_FROM = ('This is the setup from <a href="%s#test">Job 5</a> on.' % WORK, 'Así quedan desde el <a href="%s#test">Trabajo 5</a>.' % WORK)
 F_PRICES = ("Spares at Ferretería Ochoa: sediment cartridge, 10 in, RD$78.59 (US$1.27) each, with the micron rating checked at the counter because the listing does not give it; carbon cartridge, 10 in, RD$140.22 (US$2.27).",
             "Repuestos en Ferretería Ochoa: cartucho de sedimento de 10 pulgadas, RD$78.59 (US$1.27) cada uno, y las micras se revisan en el mostrador porque el anuncio no las dice; cartucho de carbón de 10 pulgadas, RD$140.22 (US$2.27).")
 
@@ -107,15 +104,8 @@ ROLES = [
 ROLES_LINK = ('<a href="%s#roles">Each role in full, on the work guide</a>' % WORK, '<a href="%s#roles">Lo de cada quien, completo, en la guía de trabajo</a>' % WORK)
 
 # ------------------------------------------------------------------ call Chris (home: work.html#call)
-H_CALL = ("Call Chris when...", "Llamar a Chris si...")
-CALL = [
-    ("The house has no water, or a pipe is leaking.", "La casa se queda sin agua, o un tubo está botando agua."),
-    ("The water stays cloudy for more than two days.", "El agua sigue turbia por más de dos días."),
-    ("The purifier is still slow after a backwash, once it is installed.", "El purificador sigue lento después del retrolavado, cuando ya esté puesto."),
-    ("An E. coli test comes out positive.", "Una prueba de E. coli sale positiva."),
-    ("A step on the valve card is unclear, or V2 and V3 end up open at the same time.", "Un paso de la tarjeta de las llaves no está claro, o la V2 y la V3 quedan abiertas a la vez."),
-    ("The tinaco overflows or stops filling.", "El tinaco bota agua por el rebose o deja de llenarse."),
-]
+# CALL_H and CALL come from work_content.py: the same list on the work guide, on this page and on the printed card.
+H_CALL = CALL_H
 
 # ------------------------------------------------------------------ printing
 H_PRINT = ("Cards to print", "Tarjetas para imprimir")
@@ -137,15 +127,27 @@ PRINT_BTN = ("Print the cards", "Imprimir las tarjetas")
 PRINT_NONE = ("Nothing is ticked yet.", "No hay nada marcado.")
 PRINT_TIP = ("Before they go up, someone at the house reads each card aloud.", "Antes de pegarlas, alguien de la casa lee cada tarjeta en voz alta.")
 
+# ------------------------------------------------------------------ the bottom bar, as on the other pages
+# (section id, label). The language button (EN ES) comes last, as on the plan, the work guide and the drinking page.
+TABS_NAV = ("Sections", "Secciones")
+TABS = [
+    ('regla', ("Rule", "Regla")),
+    ('llaves', ("Valves", "Llaves")),
+    ('filtros', ("Filters", "Filtros")),
+    ('purificador', ("Purifier", "Pu&shy;ri&shy;fi&shy;ca&shy;dor")),   # soft hyphens: on a narrow phone it breaks at a syllable, with a hyphen
+    ('llamar', ("Call Chris", "Llamar a Chris")),
+    ('imprimir', ("Print", "Imprimir")),
+]
+
 # ------------------------------------------------------------------ the printed cards (Spanish only)
 P_TAG_LINES = {k: does[1] for k, does, where in VKEYS}
 P_VCARD = dict(
     title="Las llaves del tinaco",
     sub=VALVES_INTRO[1],
-    when="Cuándo",
+    when=WHEN[1],
     handle_open=HANDLE_OPEN[1] + '.', handle_shut=HANDLE_SHUT[1] + '.',
-    never="NUNCA: la V2 y la V3 abiertas a la vez.",
-    close_first="Al cambiar, siempre se cierra primero y se abre después.",
+    never=NEVER[1].replace('Nunca', 'NUNCA', 1),
+    close_first=CLOSE_FIRST[1],
 )
 P_FCARD = dict(
     title="Los filtros",
@@ -168,15 +170,22 @@ P_PCARD = dict(
     never=PUR_NEVER[1],
     slow="Si sigue lento después del retrolavado: se llama a Chris.",
 )
-P_CCARD = dict(title="Llamar a Chris si...", items=[es for en, es in CALL], phone="WhatsApp de Chris:")
+P_CCARD = dict(title=H_CALL[1], items=[es for en, es in CALL], phone="WhatsApp de Chris:")
+# The wall log: the three measurements of the work guide's record (D2). The line supply is measured once after phase 1
+# and when the stream changes, so its column is narrow. Its name is the record's (work_content.py, MEASURES).
+assert MEASURES[1]['name'][0] == "Line supply", 'the wall log expects the line supply as the second measurement in MEASURES'
+LOG_LINE = MEASURES[1]['name'][1]
 P_LOG = dict(
     title="Registro del agua",
     year="Año:",
     how="Se llena una vez al mes. Después se le toma una foto a esta hoja y se manda al grupo de WhatsApp de la familia.",
     flow="Chorro de la pluma de la cocina", flow_unit="segundos por galón", direct="Modo directo", tank="Modo tinaco",
+    line=LOG_LINE, line_unit="segundos, cubeta de 5 galones",
     gauge="Manómetro", gauge_unit="libras", closed="Plumas cerradas", two="Dos abiertas",
     pool="Foto del charco", carts="Cartuchos cambiados", notes="Notas", sent="Enviado por WhatsApp",
     rows=12,
-    foot=["Chorro: se llena un galón en la pluma de la cocina abierta toda y se cuentan los segundos, en modo directo y en modo tinaco. Galones por minuto = 60 ÷ segundos.",
+    # kept short enough to stay on 2, 3 and 2 lines in Atkinson Hyperlegible, so the page never runs over
+    foot=["Chorro: segundos para llenar un galón en la pluma de la cocina abierta toda, en modo directo y en modo tinaco. Galones por minuto = 60 ÷ segundos.",
+          LOG_LINE + ", al terminar la fase 1 y cuando cambie el arroyo: segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Con menos de 2.5 minutos, la línea mantiene el tinaco lleno.",
           "Manómetro, el que está antes de los filtros, cuando ya esté puesto: una lectura con todas las plumas cerradas y otra con dos abiertas."],
 )

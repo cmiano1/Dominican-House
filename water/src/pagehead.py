@@ -36,6 +36,10 @@ PAGES = {
 
 # Runs before the body is parsed. Same order as the pages' own scripts: ?lang=, then localStorage
 # 'wsg_lang', then the browser language. A ?lang=es or ?lang=en link is remembered for the next page.
+# Once that choice is saved, ?lang= comes off the address (history.replaceState keeps the path, the other
+# parameters and the hash), so the pages' own scripts read the saved choice, and a later switch on the page
+# wins on reload, Back and Forward. If the phone cannot save (storage blocked), ?lang= stays: then the
+# address is the only memory. A ?lang= that is not 'es' or 'en' is dropped and ignored.
 # For Spanish it hides the hero and main (class i18n-wait) until the page's setLang() has translated
 # them; setLang() removes the class. As a safety net in case the page script fails, the class also
 # goes 1.5 s after the document is parsed (counting from parse end, so a page still streaming in over
@@ -43,11 +47,14 @@ PAGES = {
 # The service worker registers only on https (the live site) and on http://localhost (testing), so the
 # QA harness, which serves on 127.0.0.1, runs without it.
 EARLY_JS = (
-    "(function(){var d=document.documentElement,l=null,p=null;"
+    "(function(){var d=document.documentElement,l=null,p=null,s=null;"
     "try{p=new URLSearchParams(location.search).get('lang')}catch(e){}"
-    "if(p){l=p;try{if(p==='es'||p==='en')localStorage.setItem('wsg_lang',p)}catch(e){}}"
+    "if(p==='es'||p==='en'){l=p;try{localStorage.setItem('wsg_lang',p);s=localStorage.getItem('wsg_lang')}catch(e){}}"
     "else{try{l=localStorage.getItem('wsg_lang')}catch(e){}"
     "if(!l)l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en'}"
+    "if(p!==null&&(s===p||l!==p))try{var q=location.search.slice(1).split('&').filter(function(x){"
+    "var k=x.split('=')[0];try{k=decodeURIComponent(k.replace(/\\+/g,' '))}catch(e){}return k!=='lang'}).join('&');"
+    "history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}"
     "l=l==='es'?'es':'en';d.lang=l==='es'?'es-DO':'en';d.setAttribute('data-l',l);"
     "if(l==='es'){d.classList.add('i18n-wait');var u=function(){d.classList.remove('i18n-wait')},c=setTimeout(u,10000);"
     "document.addEventListener('DOMContentLoaded',function(){clearTimeout(c);setTimeout(u,1500)})}"
