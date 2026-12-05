@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drinking water at Los Mogotes: the options, explained</title>
+<meta name="description" content="How each water treatment works, what it stops, how it fails and what it costs, and the drinking water plan for the house at Los Mogotes.">
+<meta name="theme-color" content="#0e4f5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10242b;--mut:#44565d;--paper:#fff;--cal:#f4f7f3;--agua:#0e4f5c;--wat:#bfe0f5;--rule:#c9d3d1;--casa:#f2b632;--tubo:#1e6fd9;--mud:#8a6d3b;--salt:#7f8d93;--bac:#a86200;--vir:#5a45b5;--par:#b0244f;--open:#b42318;--seen:#2c7a4b;--gray:#97a3a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3,button,.tag,.tname,.jump a,.mk,th{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(38px,9.5vw,56px);line-height:1;font-weight:700;margin:10px 0 14px}
+h2{font-size:clamp(29px,6.6vw,36px);line-height:1.06;font-weight:700;margin:0 0 12px}
+h3{font-size:23px;line-height:1.15;font-weight:600;margin:24px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--agua);text-decoration-thickness:1.5px;text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--casa);outline-offset:2px}
+.small{font-size:15px;color:var(--mut)}
+.es{font-style:italic}
+
+/* hero */
+.hero{background:var(--paper);border-bottom:3px solid var(--agua);padding:12px 0 22px}
+.back{display:inline-block;font-weight:700;text-decoration:none;padding:6px 0}
+.lede{font-size:19px;line-height:1.5;color:var(--mut);max-width:58ch}
+.answer{margin:20px 0 18px;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
+.move{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:13px 14px;border-top:1px solid var(--rule)}
+.move:first-child{border-top:0}
+.move p{margin:2px 0 0}
+.move strong{display:block;font-size:18px}
+.ic{width:52px;height:52px;color:var(--ink);stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ic .w{fill:var(--wat)}.ic .pa{fill:var(--paper)}.ic .dk{fill:#9aa7ad}.ic .x{stroke:var(--open);stroke-width:3.5}
+.ic .pipe{stroke:var(--tubo);stroke-width:4}.ic .red{fill:var(--open);stroke:var(--open)}.ic .thin{stroke-width:1.5}
+.jump{display:flex;flex-wrap:wrap;gap:7px}
+.jump a{font-size:18px;font-weight:600;text-decoration:none;color:var(--ink);border:1.5px solid var(--rule);border-radius:999px;padding:3px 12px;background:var(--cal);line-height:1.4}
+.jump a:hover{border-color:var(--agua)}
+
+/* sections */
+main section{padding:40px 0 16px;border-bottom:1px solid var(--rule)}
+main section:last-of-type{border-bottom:0}
+.note{background:var(--paper);border-left:6px solid var(--agua);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.note h3{margin-top:0}
+.note p:last-child{margin-bottom:0}
+.note.warn{border-left-color:var(--open)}
+
+/* germ glyphs */
+.g{width:22px;height:22px;flex:none;stroke:currentColor;fill:currentColor}
+.g.b{color:var(--bac)}.g.v{color:var(--vir)}.g.p{color:var(--par)}
+.g.full{fill-opacity:1}.g.part{fill-opacity:.25}.g.none{fill-opacity:0;color:var(--gray);stroke-dasharray:2.2 2}
+.gtrio{display:inline-flex;gap:5px;align-items:center}
+.germ{display:grid;grid-template-columns:44px 1fr;column-gap:14px;margin:20px 0}
+.germ>.g{width:44px;height:44px;grid-row:1/4;margin-top:4px}
+.germ>:not(.g){grid-column:2}
+.germ h3{margin:0}
+.germ .size{font-size:15px;color:var(--mut);margin:0 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut);margin:10px 0 4px;padding:0;list-style:none}
+.key li{display:inline-flex;align-items:center;gap:6px}
+
+/* ladder */
+.picker,.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 10px}
+.picker button,.chips button,.openall{font-size:17px;font-weight:600;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 13px;cursor:pointer;min-height:38px;line-height:1.2}
+.picker button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ladder{margin:4px 0 12px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.ladder svg{display:block;width:100%;height:auto}
+.ladder text{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+.ladder figcaption{padding:12px 14px;border-top:2px solid var(--ink);background:var(--cal);min-height:150px}
+.tally{display:grid;gap:2px;margin-top:8px;font-size:16px}
+.tick{stroke:var(--rule)}.tl{font-size:13px;fill:var(--mut)}.axis{stroke:var(--ink);stroke-width:1.5}
+.it{transition:opacity .3s}.it .bar{fill:currentColor}
+.it.mud{color:var(--mud)}.it.salt{color:var(--salt)}.it.b{color:var(--bac)}.it.v{color:var(--vir)}.it.p{color:var(--par)}
+.it .lab{fill:var(--ink);font-size:15.5px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.it.thru{opacity:.26}
+.it.part .bar{fill-opacity:.35;stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 2}
+.it.caught .lab{font-weight:700}
+.zone{fill:var(--wat);opacity:.6;transform-box:fill-box;transform-origin:50% 0;transition:transform .35s ease}
+.gate{transition:transform .35s ease}
+.gl{stroke:var(--agua);stroke-width:3}.gt{font-size:17px;font-weight:700;fill:var(--agua)}
+.zt{font-size:14px;fill:var(--mut);font-weight:600}
+
+/* technology entries */
+.grp{font-size:27px;margin:32px 0 2px;padding-bottom:5px;border-bottom:3px solid var(--ink)}
+.grp+p{color:var(--mut);margin:6px 0 4px}
+.openall{margin:6px 0 0}
+details.tech{border-bottom:1px solid var(--rule)}
+details.tech summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 2px 12px}
+details.tech summary::-webkit-details-marker{display:none}
+.tname{font-size:23px;font-weight:700;line-height:1.12}
+.tname::before{content:"";display:inline-block;border-left:8px solid var(--agua);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:10px;transform:translateY(-2px);transition:transform .2s}
+details[open] .tname::before{transform:translateY(-2px) rotate(90deg)}
+.tline{grid-column:1/-1;color:var(--mut);font-size:16px;padding-left:18px}
+.tbody{padding:0 2px 18px 18px}
+.tbody dl{display:grid;grid-template-columns:1fr;margin:0}
+.tbody dt{font-weight:700;margin-top:12px}
+.tbody dd{margin:0}
+.f b{font-weight:700}.f.seen b{color:var(--seen)}.f.open b{color:var(--open)}.f.closed b{color:var(--vir)}
+.diagram{display:block;width:100%;max-width:520px;height:auto;margin:10px 0 4px}
+.diagram text{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:14px;fill:var(--mut)}
+
+/* labels */
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--paper)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:18px;font-weight:700;border-bottom:2px solid var(--ink)}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:6px;margin:12px 0}
+.bar10{display:inline-block;height:10px;background:var(--agua);border-radius:2px;vertical-align:middle}
+dl.defs{margin:10px 0}
+dl.defs dt{font-weight:700;margin-top:12px}
+dl.defs dd{margin:0}
+
+/* failure modes */
+.fails{list-style:none;padding:0;margin:14px 0}
+.fails li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.fails li:first-child{border-top:0}
+.fails strong{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:21px;line-height:1.1;margin-bottom:2px}
+.fails .open strong{color:var(--open)}.fails .closed strong{color:var(--vir)}.fails .seen strong{color:var(--seen)}
+figure.photo{margin:14px 0}
+figure.photo img{display:block;width:100%;max-width:420px;height:auto;border-radius:6px;border:2px solid var(--ink)}
+figure.photo figcaption{font-size:15px;color:var(--mut);margin-top:6px;max-width:58ch}
+
+/* UVF20 */
+.price{font-size:18px}
+.verdict{list-style:none;padding:0;margin:14px 0;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
+.verdict li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:11px 14px;border-top:1px solid var(--rule)}
+.verdict li:first-child{border-top:0}
+.mk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--paper);font-weight:700;font-size:18px;margin-top:1px}
+.mk svg{width:16px;height:16px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ok .mk{background:var(--seen)}.bad .mk{background:var(--open)}.unk .mk{background:var(--gray)}
+.bottom{border-left:6px solid var(--open);background:var(--paper);padding:12px 16px;border-radius:0 6px 6px 0}
+
+/* compare */
+.count{font-size:15px;color:var(--mut);margin:4px 0 0}
+.opt{background:var(--paper);border:1.5px solid var(--rule);border-left:7px solid var(--gray);border-radius:4px;padding:13px 15px 12px;margin:12px 0}
+.opt.v-pick{border-color:var(--ink);border-left-color:var(--casa)}
+.opt.v-backup{border-left-color:var(--agua)}.opt.v-later{border-left-color:var(--vir)}.opt.v-no{border-left-color:var(--open)}
+.opt>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+.opt h3{margin:0;font-size:23px}
+.tag{font-size:16px;font-weight:700;border-radius:4px;padding:0 8px;border:2px solid currentColor;white-space:nowrap;line-height:1.5}
+.tag.pick{background:var(--casa);color:var(--ink);border-color:var(--ink)}
+.tag.backup{color:var(--agua)}.tag.later{color:var(--vir)}.tag.no{color:var(--open)}.tag.skip{color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--mut);margin:6px 0 8px}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0 0 8px;font-size:16px}
+.facts dt{font-weight:700}.facts dd{margin:0}
+.opt .fit{margin:0;font-size:16px}
+.opt[hidden]{display:none}
+
+/* plan */
+.roles{display:grid;gap:10px;margin:12px 0}
+.role{background:var(--paper);border-left:6px solid var(--agua);padding:11px 15px;border-radius:0 6px 6px 0}
+.role h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:21px;margin:0 0 2px}
+.role p{margin:0}
+.role .when{font-size:15px;color:var(--mut);margin-top:4px}
+.later-box{border:2px dashed var(--vir);border-radius:6px;padding:12px 16px;margin:18px 0;background:var(--paper)}
+.later-box h3{margin-top:0;color:var(--vir)}
+.later-box p:last-child{margin-bottom:0}
+
+/* checks */
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.checks input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--agua)}
+.checks label{cursor:pointer}
+.checks label span{display:block;color:var(--mut);font-size:15px}
+.checks input:checked+label strong{text-decoration:line-through;color:var(--mut)}
+.src{padding-left:20px;font-size:15px}
+.src li{margin:4px 0}
+footer{font-size:14px;color:var(--mut);padding:18px 0 40px}
+
+@media (min-width:640px){
+ .tbody dl{grid-template-columns:150px 1fr;column-gap:18px}
+ .tbody dt{margin-top:12px}
+ .tbody dd{margin-top:12px}
+ dl.defs{display:grid;grid-template-columns:200px 1fr;column-gap:18px}
+ dl.defs dt,dl.defs dd{margin-top:12px}
+ .roles{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zone,.gate,.it,.tname::before{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="gb" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5" stroke-width="1.6"/></symbol>
+<symbol id="gv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4" stroke-width="1.6"/><path d="M12 2.6v3.2M12 18.2v3.2M2.6 12h3.2M18.2 12h3.2M5.4 5.4l2.2 2.2M16.4 16.4l2.2 2.2M5.4 18.6l2.2-2.2M16.4 7.6l2.2-2.2" stroke-width="1.7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="gp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" stroke-width="1.6"/><circle cx="9.4" cy="10" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/><circle cx="14.6" cy="10.8" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/><circle cx="11.6" cy="14.9" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/></symbol>
+</svg>
+
+<header class="hero"><div class="wrap">
+<a class="back" href="https://cmiano1.github.io/Dominican-House/water/">&larr; Plan, map and buy list</a>
+<h1>Treat the water people drink, not the whole house</h1>
+<p class="lede">How each kind of water treatment works, what it stops, how it fails and what it costs, and why a simple gravity purifier is the right first step for the house at Los Mogotes.</p>
+
+<div class="answer">
+ <div class="move">
+  <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h16a8 8 0 0 1 8 8v3"/><path d="M16 20v-7M10 13h12"/><path class="w" d="M32 37.5c0 2.6-1.8 4.2-1.8 4.2s-1.8-1.6-1.8-4.2 1.8-4.6 1.8-4.6 1.8 2 1.8 4.6z" stroke-width="2"/><path class="x" d="M6 42L42 6"/></svg>
+  <p><strong>Tap water is for washing.</strong>Nothing from the tap goes in a mouth or an ice tray.</p>
+ </div>
+ <div class="move">
+  <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="w" d="M12 4h24l-3 12H15z"/><path d="M24 16v5"/><rect class="pa" x="19" y="21" width="10" height="12" rx="3"/><path class="thin" d="M21 25h6M21 29h6"/><path d="M24 33v3"/><rect class="pa" x="13" y="37" width="22" height="8" rx="2"/></svg>
+  <p><strong>A gravity purifier makes the drinking water.</strong>One unit in the kitchen supplies drinking, coffee, cooking and ice water. It needs no power and no pressure.</p>
+ </div>
+ <div class="move">
+  <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="3" width="8" height="6" rx="1"/><path class="w" d="M15 11q-5 2-5 7v20q0 6 6 6h16q6 0 6-6V18q0-5-5-7z"/><path class="thin" d="M10 25h28M10 33h28"/></svg>
+  <p><strong>Botellones are the backup.</strong>They cover muddy days and purifier swaps. A germ test on each visit proves the purifier is working.</p>
+ </div>
+</div>
+
+<nav class="jump" aria-label="On this page">
+<a href="#germs">The germs</a><a href="#ladder">Size ladder</a><a href="#tech">How each one works</a><a href="#labels">Reading the labels</a><a href="#farm">Why this farm is different</a><a href="#uvf20">The iSpring UVF20</a><a href="#compare">All options</a><a href="#plan">The plan</a><a href="#checks">Next visit</a><a href="#words">Words to know</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="germs">
+<h2>Three kinds of germs, three different problems</h2>
+<p>Cattle graze on the pasture around and above the intake, so manure reaches the stream, most of all when it rains. What washes in falls into three groups. Each group is stopped by different things, and the hardest one to stop sets the bar for the whole system.</p>
+
+<div class="germ">
+ <svg class="g b full" aria-hidden="true"><use href="#gb"/></svg>
+ <h3>Bacteria</h3>
+ <p class="size">About 0.5 to 3 µm. E. coli O157, Campylobacter, Salmonella.</p>
+ <p>The easiest group. Chlorine kills them in seconds, and a low UV dose finishes them. A filter needs openings of 0.3 µm or less to catch them reliably.</p>
+</div>
+<div class="germ">
+ <svg class="g v full" aria-hidden="true"><use href="#gv"/></svg>
+ <h3>Viruses</h3>
+ <p class="size">About 0.02 to 0.1 µm, the smallest by far.</p>
+ <p>Most that make people sick come from human waste, and most cattle viruses don't infect people, so they weigh less here unless homes or latrines sit upstream. Chlorine kills them in minutes. Only the finest membranes catch them, and UV needs a strong dose.</p>
+</div>
+<div class="germ">
+ <svg class="g p full" aria-hidden="true"><use href="#gp"/></svg>
+ <h3>Parasites</h3>
+ <p class="size">Cryptosporidium, 4 to 6 µm. Giardia, 8 to 12 µm.</p>
+ <p>These set the bar. Young calves shed them in huge numbers. Cryptosporidium shrugs off chlorine: killing it takes 20 ppm held for almost 13 hours, far beyond anything drinkable (<a href="https://nj.gov/health/ceohs/documents/phss/hyperchlorination-to-kill-crypto-when-chlorine-stabilizer-is-not-in-the-water.pdf">CDC guidance</a>). It also survives freezing, so ice made from tap water isn't safe. The good news: UV kills it easily in clear water, and fine filters catch it because it is relatively large.</p>
+</div>
+
+<aside class="note warn">
+<h3>Rain stacks the risks</h3>
+<p>Rain washes manure into the stream and clouds the water at the same time. Cloudy water hides germs from UV light and uses up chlorine. Water only looks hazy at about 4 NTU, while UV and chlorine work best under 1 NTU, so "looks clear" is not proof. In a study of US waterborne outbreaks from 1948 to 1994, half followed unusually heavy rain (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1446745">Curriero 2001</a>).</p>
+</aside>
+</section>
+
+<section id="ladder">
+<h2>The size ladder: what a filter can catch</h2>
+<p>A filter is a sieve. Anything bigger than its openings gets caught, and anything smaller goes through. The ladder runs from sand at the top to dissolved salt at the bottom, and each step down is ten times smaller. Pick a filter to see where its openings sit.</p>
+<div class="picker" role="group" aria-label="Choose a filter">
+<button type="button" data-cut="500" aria-pressed="false">Spin-down screen</button>
+<button type="button" data-cut="20" aria-pressed="false">20 µm cartridge</button>
+<button type="button" data-cut="5" aria-pressed="true">5 µm cartridge</button>
+<button type="button" data-cut="1" aria-pressed="false">Cyst-rated block</button>
+<button type="button" data-cut="0.02" aria-pressed="false">Membrane</button>
+<button type="button" data-cut="0.0001" aria-pressed="false">Reverse osmosis</button>
+</div>
+<figure class="ladder">
+<svg id="lad" viewBox="0 0 360 514" role="img" aria-labelledby="ladT"><title id="ladT">Size ladder from sand at 1,000 microns down to dissolved salt at 0.0001 microns, with the selected filter's cut line</title></svg>
+<figcaption id="ladR" aria-live="polite">Pick a filter above to see what it catches.</figcaption>
+</figure>
+<p class="small">Sizes are typical ranges. A µm, or micron, is a thousandth of a millimeter; a human hair is about 70 µm wide. UV, chlorine and boiling aren't on the ladder because they don't catch anything. They disable germs as the water passes.</p>
+</section>
+
+<section id="tech">
+<h2>How each technology works</h2>
+<p>Every option does one of three things: it catches germs, it disables them, or it swaps in water from somewhere else. Each entry says what it stops, what it needs and how it fails.</p>
+<ul class="key" aria-label="Key">
+<li><svg class="g b full" aria-hidden="true"><use href="#gb"/></svg>Stops it</li>
+<li><svg class="g b part" aria-hidden="true"><use href="#gb"/></svg>Partly, or not proven</li>
+<li><svg class="g b none" aria-hidden="true"><use href="#gb"/></svg>Doesn't stop it</li>
+<li>Order: bacteria, viruses, parasites</li>
+</ul>
+<button type="button" class="openall" id="openAll" aria-pressed="false">Open all entries</button>
+
+<h3 class="grp">Catch them: filters</h3>
+<p>Filters hold germs back by size. They add nothing to the water and need no power, but they slow down as they fill.</p>
+
+<details class="tech" id="t-sediment">
+<summary><span class="tname">Spin-down screen and sediment cartridges</span><span class="gtrio" data-g="nnp"></span><span class="tline">Protects pipes and other filters. Not a germ barrier.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>A mesh screen or a spun or pleated cartridge traps particles bigger than its rating. Your station has a brass spin-down screen, about 500 µm, and room for 20 and 5 µm cartridges.</dd>
+<dt>Stops</dt><dd>Sand, silt and grit. A 5 µm cartridge also catches much of the Giardia, but not reliably: its rating is nominal, meaning most particles, not all.</dd>
+<dt>Needs</dt><dd>No power. Each cartridge costs a little pressure, more as it clogs.</dd>
+<dt>How it fails</dt><dd class="f seen"><b>Visibly.</b> Flow drops as it clogs. The real risk is the fix people reach for, the bypass valve, which sends unfiltered water to every tap.</dd>
+<dt>Cost</dt><dd>RD$78.59 (US$1.27) per 10 in sediment cartridge at <a href="https://ochoa.com.do/producto/carctucho-p-filtro-d-sedimento-10-01171238">Ferretería Ochoa</a>.</dd>
+<dt>Fit here</dt><dd>Keep it as the first stage. It protects the fixtures and makes any purifier last longer.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-carbon">
+<summary><span class="tname">Carbon, granular and block</span><span class="gtrio" data-g="nnn"></span><span class="tline">Fixes taste and smell. Traps germs without killing them.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Activated carbon is charcoal riddled with tiny pores that grab chlorine, odors and some chemicals. Granular carbon, like your two UDF cartridges, is loose grains. A carbon block, like your CTO cartridge, is pressed solid, so it also strains finer dirt.</dd>
+<dt>Stops</dt><dd>Taste, smell, chlorine and some chemicals. Not germs: carbon traps germs but doesn't kill them, and they can grow in a used cartridge (<a href="https://wwwnc.cdc.gov/travel/yellowbook/2024/preparing/water-disinfection">CDC</a>).</dd>
+<dt>Needs</dt><dd>No power. Some pressure loss.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Silently.</b> Taste is the only signal, and taste says nothing about germs.</dd>
+<dt>Cost</dt><dd>RD$140.22 (US$2.27) per 10 in carbon cartridge at <a href="https://ochoa.com.do/producto/cartucho-para-filtro-de-carbon-01171240">Ferretería Ochoa</a>.</dd>
+<dt>Fit here</dt><dd>Optional, for taste. Don't count it as protection.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-cyst">
+<summary><span class="tname">Cyst-rated carbon block or ceramic</span><span class="gtrio" data-g="pnf"></span><span class="tline">Catches parasites at one tap. Bacteria and viruses need another step.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>A very dense carbon block or ceramic shell with openings around 0.5 to 1 µm. Line pressure pushes water through it.</dd>
+<dt>Stops</dt><dd>Cryptosporidium and Giardia, when certified to NSF/ANSI 53 for cysts, which means 99.95% of parasite-size particles. Some bacteria. No viruses.</dd>
+<dt>Needs</dt><dd>A pressurized line. A common block loses about 12 psi at just 1 gallon per minute, so it belongs on one drinking tap, never on the whole house.</dd>
+<dt>How it fails</dt><dd class="f seen"><b>Mostly visibly,</b> as flow slows. A bad seal lets water slip around the block without any sign.</dd>
+<dt>Cost</dt><dd>Pentek CBC-10, <a href="https://www.freshwatersystems.com/products/9-3-4-pentek-cbc-10-carbon-block-cto-cyst-0-5-mic-filter">US$24.81</a> (≈RD$1,533), plus a 10 in housing, <a href="https://ochoa.com.do/producto/filtro-de-agua-tranparente-10-01171236">RD$1,025.68</a> at Ochoa. Its cyst claim rests on the maker's own tests. Doulton's ceramic is NSF certified, but only in Doulton's own housings.</dd>
+<dt>Fit here</dt><dd>A good middle stage for a future drinking tap, ahead of UV. Not enough on its own.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-membrane">
+<summary><span class="tname">Hollow-fiber membrane (ultrafiltration)</span><span class="gtrio" data-g="fff"></span><span class="tline">Catches all three groups, works by gravity. The pick for this house.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Bundles of hollow plastic fibers whose walls are full of openings around 0.01 to 0.1 µm. Water seeps through the walls and germs stay behind. Gravity models such as the LifeStraw Family and Community hang a container of tap water above the membrane, so they need no power or pressure. Squeezing a bulb pushes water backwards to clear the fibers, which is called backwashing.</dd>
+<dt>Stops</dt><dd>Bacteria, viruses and parasites. WHO tested the LifeStraw Community and Family 1.0 and gave both three stars, its top rating (<a href="https://www.who.int/tools/international-scheme-to-evaluate-household-water-treatment-technologies/products-evaluated">WHO</a>). In a trial in 16 Dominican villages, home hollow-fiber filters cut household diarrhea from 25.6% to 9.76% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7780396">Tintle 2021</a>).</dd>
+<dt>Needs</dt><dd>No power and no pressure. Someone fills it, and muddy water makes it clog sooner.</dd>
+<dt>How it fails</dt><dd class="f seen"><b>Visibly.</b> It slows as it clogs, and the Community simply stops flowing at the end of its life. One silent risk remains: a broken fiber, which a germ test catches.</dd>
+<dt>Cost</dt><dd><a href="https://www.lifestraw.com/products/lifestraw-family">LifeStraw Family</a>, US$69.09 (≈RD$4,270), good for about 18,000 L (4,755 gal). <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a>, US$399 (≈RD$24,658), about 100,000 L, out of stock now. Under-sink membranes such as the Waterdrop TSU-W make no germ claims at all.</dd>
+<dt>Fit here</dt><dd>The recommended drinking water source. See <a href="#plan">the plan</a>.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-ro">
+<summary><span class="tname">Reverse osmosis</span><span class="gtrio" data-g="ppf"></span><span class="tline">Catches nearly everything, but needs pressure, a drain and imported parts.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Line pressure or a pump forces water through a membrane so tight, about 0.0001 µm, that little besides water passes. What stays behind flushes down a drain line.</dd>
+<dt>Stops</dt><dd>Dissolved salts and chemicals, and cysts when certified to NSF/ANSI 58. It isn't rated as disinfection, because worn seals can leak around the membrane.</dd>
+<dt>Needs</dt><dd>About 40 to 50 psi, or a powered booster pump. Sends 0.5 to 2.7 gallons down the drain for each gallon it makes. Four or five cartridges a year, all imported.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Partly silently.</b> Low output is easy to see. A breached membrane or seal is not.</dd>
+<dt>Cost</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130) for under-sink units in the US. Used units ask RD$45,000 to 60,000 on <a href="https://www.corotos.com.do/k/osmosis%20inversa">Corotos</a>. About US$145 a year in cartridges.</dd>
+<dt>Fit here</dt><dd>Overbuilt for this problem, and a poor match for the pressure and power.</dd>
+</dl></div>
+</details>
+
+<h3 class="grp">Disable them: heat, chemicals and light</h3>
+<p>These don't remove anything. They leave germs in the water unable to infect anyone, so they only work while they're actually working.</p>
+
+<details class="tech" id="t-boil">
+<summary><span class="tname">Boiling</span><span class="gtrio" data-g="fff"></span><span class="tline">Kills everything. The best emergency method.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Heat destroys germs. A rolling boil for one minute is enough at this altitude.</dd>
+<dt>Stops</dt><dd>All three groups. CDC calls boiling the best way to kill germs in water (<a href="https://cdc.gov/water-emergency/about">CDC</a>).</dd>
+<dt>Needs</dt><dd>A stove, gas, a pot, and time to cool. Store the cooled water covered.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Silently.</b> A skipped or short boil looks exactly the same.</dd>
+<dt>Cost</dt><dd>The gas.</dd>
+<dt>Fit here</dt><dd>The fallback if the purifier and the jugs are both unavailable.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-chlorine">
+<summary><span class="tname">Chlorine, from bleach or tablets</span><span class="gtrio" data-g="ffp"></span><span class="tline">Cheap and local. Kills bacteria and viruses, not Cryptosporidium.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Chlorine damages germs chemically. What matters is strength multiplied by contact time, which engineers call CT.</dd>
+<dt>Stops</dt><dd>Bacteria in seconds and viruses in minutes. Giardia takes about 45 to 54 minutes at 1 mg/L (<a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/DRINKINGWATER/OPERATIONS/TREATMENT/Documents/CTTables.pdf">CT tables</a>). Cryptosporidium survives any drinkable dose; WHO calls chlorine "not effective" against it (<a href="https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/dwq-guidelines-4/gdwq_4ed_with_third-addenda_microbial-aspects.pdf">WHO</a>).</dd>
+<dt>Needs</dt><dd>Contact time in a tank. Everyday direct mode bypasses the tinaco, so dosing it means running the house from the tinaco at about 6 psi. The station's carbon would strip the chlorine back out. Every batch needs a test strip.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Silently.</b> A missed dose looks and tastes the same. In a Honduran program, half of all lapses were operator mistakes or tablets nobody bought (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10714393/">Lindmark 2023</a>).</dd>
+<dt>Cost</dt><dd>Unscented bleach, RD$85 to 125 a gallon (US$1.37 to 2.02) at <a href="https://supermercadosnacional.com/limpieza-y-desechables/cuidado-de-la-casa/cloro">Nacional</a> and Plaza Lama. Test strips, <a href="https://usabluebook.com/hach-free-1-total-chlorine-test-strips-0-10-mg-3-l-41264">US$29.89 for 50</a>. Skip "3 en 1" pool tablets, which add copper, aluminum and boron.</dd>
+<dt>Fit here</dt><dd>Two jobs. Emergency batches: 8 drops of 6% bleach per gallon, wait 30 minutes, and double it if the water is cloudy (<a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">EPA</a>). And a one-time shock clean of the repaired tinaco: 3 cups of 5 to 9% bleach per 100 gallons for 12 hours, then flush (<a href="https://www.cdc.gov/water-emergency/es/about/cistern-safety-and-disasters-before-during-and-after.html">CDC</a>).</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-uv-lamp">
+<summary><span class="tname">UV with a mercury lamp</span><span class="gtrio" data-g="fpf"></span><span class="tline">Strong and proven while it's on. Off, it does nothing.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Water flows through a steel chamber around a glass sleeve that holds a UV lamp. The light scrambles each germ's DNA so it can't multiply. Nothing is added to the water, and nothing protects it after it leaves the chamber.</dd>
+<dt>Stops</dt><dd>Parasites and bacteria at low doses: 22 mJ/cm² kills 99.99% of Cryptosporidium and Giardia (<a href="https://www.law.cornell.edu/cfr/text/40/141.720">EPA</a>). Some viruses need far more, up to 186. Certified Class A units deliver at least 40, with a UV sensor and an alarm or automatic shutoff.</dd>
+<dt>Needs</dt><dd>Clear water, under 1 NTU, after a 5 µm filter. Power around the clock, 30 to 120 W. An indoor spot. About 15 psi. A new lamp every year, US$152 to 310, imported.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Open, unless built not to.</b> If the power or lamp fails, water keeps flowing untreated. Class A units with a shutoff valve fail closed instead, which on the whole house would leave it dry every night once the batteries cut out.</dd>
+<dt>Cost</dt><dd>Class A with a shutoff, from US$2,350.70 for a <a href="https://www.prolampsales.com/products/luminor-lb6151a-blackcomb-uvc-water-purifier-79gpm-1inmnpt-inlet-outlet-nsfclassa">Luminor package</a> to US$3,813 for a <a href="https://cleanwaterstore.com/viqua-trojan-uv-max-disinfection-systems/viqua-pro10-class-a-monitored-uv-sterilizer-uvmax-10-gpm.html">Viqua PRO10 package</a> (≈RD$145,273 to 235,643).</dd>
+<dt>Fit here</dt><dd>The right engineering, the wrong fit for this whole house: too much power, an imported lamp every year, and a dry house at night.</dd>
+</dl></div>
+</details>
+
+<details class="tech" id="t-uv-led">
+<summary><span class="tname">UV with LEDs</span><span class="gtrio" data-g="ppp"></span><span class="tline">Instant on and frugal with power, but only one unit is certified for untreated water.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>The same germ-scrambling light, made by LEDs. A flow sensor switches them on the instant water moves, so they draw power only while water runs and last for years.</dd>
+<dt>Stops</dt><dd>Depends on the dose, which most makers don't publish. In 2026 the AquiSense PearlAqua Deca 30C became the first LED unit certified to NSF/ANSI 55 Class A, but only at 0.53 gallons per minute (<a href="https://aquisense.com/pearlaqua-deca-30c-becomes-first-uv-c-led-system-certified-to-nsf-ansi-55-class-a/">AquiSense</a>). Others are Class B, meant for water that's already safe, or not certified at all.</dd>
+<dt>Needs</dt><dd>Power while water flows, 8 to 45 W. Clear water. An indoor or sheltered spot. Enough flow to wake the sensor.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Silently, on most units.</b> No power, a trickle below the wake-up flow, or muddy water all look normal. The Acuva ArrowMAX's faucet glows blue only while the UV works, the best warning design found. The Deca 30C has outputs that can close a valve.</dd>
+<dt>Cost</dt><dd>iSpring UVF20, US$309.99. iSpring UVF8, US$106.99. Acuva ArrowMAX 2.0, US$599.99. Deca 30C, $659.99 at a Canadian dealer that doesn't say which currency.</dd>
+<dt>Fit here</dt><dd>A possible later upgrade: a Deca 30C on its own drinking tap, wired to a valve that opens only while the UV reports it's working. See <a href="#uvf20">the UVF20</a> for why the cheaper units don't qualify.</dd>
+</dl></div>
+</details>
+
+<h3 class="grp">Swap the water</h3>
+<p>Bring in water someone else already treated.</p>
+
+<details class="tech" id="t-botellon">
+<summary><span class="tname">Botellón delivery</span><span class="gtrio" data-g="ppp"></span><span class="tline">The national default. Only as safe as the bottler.</span></summary>
+<div class="tbody"><dl>
+<dt>How it works</dt><dd>Purified water in 5 gallon jugs, delivered by the colmado or a truck.</dd>
+<dt>Stops</dt><dd>Whatever the bottler removed. 84.3% of Dominican households name it as their main drinking water (<a href="https://revistamercado.do/money-invest/daily-news/el-pais-del-botellon-cuanto-gastan-las-familias-en-rd-al-comprar-el-agua-que-toman/">Revista Mercado</a>). In 2024 only 194 bottlers held a sanitary registration while more than 2,000 operated (<a href="https://diariolibre.com/economia/consumo/2024/10/20/los-millones-que-genera-en-el-pais-el-negocio-del-agua-embotellada/2886088">Diario Libre</a>), and two Santiago plants were closed for E. coli in October 2025 (<a href="https://cdn.com.do/nacionales/cierran-envasadoras-de-agua-por-presencia-de-bacterias/">CDN</a>).</dd>
+<dt>Needs</dt><dd>Delivery, storage out of the sun, and lifting a 41.7 lb (18.9 kg) jug, or a pump.</dd>
+<dt>How it fails</dt><dd class="f open"><b>Half visibly.</b> An empty jug is obvious. A bad batch is invisible.</dd>
+<dt>Cost</dt><dd>About RD$110 to 115 a jug (US$1.78 to 1.86) at colmados (<a href="https://ensegundos.do/2025/05/12/botellon-de-agua-aumenta-a-rd115">En Segundos</a>). RD$4,800 to 11,040 (US$78 to 179) a year for two people. Hand pump, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">RD$350 at Jumbo</a>. Bottom-load cooler, <a href="https://jumbo.com.do/electro-hogar/refrigeracion/dispensadores-de-agua">RD$15,295 to 17,995</a>.</dd>
+<dt>Fit here</dt><dd>The backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.</dd>
+</dl></div>
+</details>
+</section>
+
+<section id="labels">
+<h2>Reading the labels</h2>
+<p>A box that says "kills 99.99%" doesn't say of what, or at what flow. Certifications do. Two ideas unlock all of them.</p>
+<h3>What "log" means</h3>
+<p>Each log removes 90% of what's left. Four logs means one germ in 10,000 gets through.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Rating</th><th>Removes</th><th>Gets through</th><th aria-hidden="true"></th></tr></thead>
+<tbody>
+<tr><td>1-log</td><td>90%</td><td>1 in 10</td><td aria-hidden="true"><span class="bar10" style="width:80px"></span></td></tr>
+<tr><td>2-log</td><td>99%</td><td>1 in 100</td><td aria-hidden="true"><span class="bar10" style="width:60px"></span></td></tr>
+<tr><td>3-log</td><td>99.9%</td><td>1 in 1,000</td><td aria-hidden="true"><span class="bar10" style="width:40px"></span></td></tr>
+<tr><td>4-log</td><td>99.99%</td><td>1 in 10,000</td><td aria-hidden="true"><span class="bar10" style="width:20px"></span></td></tr>
+<tr><td>5-log</td><td>99.999%</td><td>1 in 100,000</td><td aria-hidden="true"><span class="bar10" style="width:6px"></span></td></tr>
+</tbody></table></div>
+<h3>The ratings worth knowing</h3>
+<dl class="defs">
+<dt>NSF/ANSI 42</dt><dd>Taste, odor and chlorine. Says nothing about germs.</dd>
+<dt>NSF/ANSI 53 "cyst"</dt><dd>Removes 99.95% of parasite-size particles. Parasites only, not bacteria or viruses.</dd>
+<dt>NSF/ANSI 58</dt><dd>Reverse osmosis. Chemical and cyst claims, not a disinfection rating.</dd>
+<dt>NSF/ANSI 55 Class B</dt><dd>UV at 16 mJ/cm². A top-up for water that's already safe, like city water.</dd>
+<dt>NSF/ANSI 55 Class A</dt><dd>UV at 40 mJ/cm², with a UV sensor and an alarm or automatic shutoff. Made for contaminated water (<a href="https://freshwatersystems.com/blogs/blog/nsf-class-a-and-class-b">explainer</a>).</dd>
+<dt>NSF P231</dt><dd>Purifiers: 6-log bacteria, 4-log viruses, 3-log cysts. Only four products are listed, all single-tap units (<a href="https://info.nsf.org/Certified/DWTU/Listings.asp?Standard=P231">NSF list</a>).</dd>
+<dt>WHO three stars</dt><dd>WHO's top household rating: at least 4-log bacteria, 5-log viruses and 4-log parasites, tested independently. LifeStraw Community and Family 1.0 have it, Family 2.0 got two stars, and no ceramic filter scored above one.</dd>
+</dl>
+<aside class="note">
+<p>One warning appears on nearly every NSF 42, 53 and 58 data sheet: don't use it on water that is microbiologically unsafe without disinfection before or after (<a href="https://aquasana.com/on/demandware.static/-/Sites-aquasana-Library/default/PDF/AQ-SFRO_Performance_Data.pdf">example</a>). A filter's claims alone don't make stream water safe.</p>
+</aside>
+</section>
+
+<section id="farm">
+<h2>Why this farm is different</h2>
+<p>Most advice from the US assumes a well with a pump and steady power. Four things here change the answers.</p>
+
+<h3>Water keeps coming when the power goes</h3>
+<p>Gravity pushes water down the hill day and night. The grid often drops at night, the batteries last about four hours, and then the cutoff box disconnects them. A powered barrier that loses power lets untreated water through unless it was built to stop the water. That leaves three ways a device can fail:</p>
+<ul class="fails">
+<li class="open"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="pipe" d="M2 24h12M34 24h6"/><rect class="dk" x="14" y="14" width="20" height="20" rx="3"/><path class="thin" d="M20 20l8 8M28 20l-8 8"/><path class="red" d="M44 31c0 3-2 5-2 5s-2-2-2-5 2-6 2-6 2 3 2 6z" stroke-width="1.5"/></svg><div><strong>Fails open</strong>The device goes dark and water keeps flowing, untreated, with no sign. Most UV units, and a forgotten chlorine dose.</div></li>
+<li class="closed"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="pipe" d="M2 24h14"/><circle class="pa" cx="24" cy="24" r="8"/><path d="M18.5 29.5l11-11"/><path class="thin" d="M32 24h12" stroke-dasharray="2 3"/></svg><div><strong>Fails closed</strong>A valve shuts and nothing comes out. Safe, but on the whole house it means a dry house every night, and soon someone opens the bypass for good.</div></li>
+<li class="seen"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="w" d="M12 4h24l-3 12H15z"/><rect class="pa" x="19" y="18" width="10" height="12" rx="3"/><path class="w" d="M25.6 38c0 1.6-1.6 2.6-1.6 2.6s-1.6-1-1.6-2.6 1.6-3 1.6-3 1.6 1.4 1.6 3z" stroke-width="1.5"/></svg><div><strong>Fails visibly</strong>The device slows or stops in a way people notice. A gravity purifier clogs gradually, and the LifeStraw Community stops at the end of its life.</div></li>
+</ul>
+
+<h3>Pressure swings with the valve mode</h3>
+<p>Straight from the hill, an estimated 50 to 64 psi, not yet checked with a gauge, and less with several taps open. From the tinaco, about 6 psi. Mercury UV wants about 15 psi and reverse osmosis 40 to 50. A gravity purifier needs none.</p>
+
+<h3>The filter station lives outside</h3>
+<figure class="photo"><img src="site/filters.jpg" width="420" height="317" alt="The filter station on the yellow outside wall: a brass spin-down screen and three blue filter housings" loading="lazy"><figcaption>The station sits on a sunny outside wall. Every UV unit researched is rated for indoor use, and most stop at 100 to 104°F air.</figcaption></figure>
+
+<h3>People beat hardware</h3>
+<p>Two older residents, a groundskeeper who handles simple tasks, and an owner who visits. Modeling shows that slipping from 100% to 90% use of treated water can erase up to 96% of the health benefit (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3346738">Brown and Clasen 2012</a>). A plan people follow every time beats a stronger device they use most of the time.</p>
+</section>
+
+<section id="uvf20">
+<h2>The iSpring UVF20 fits the pipes but fails the job</h2>
+<p class="price"><a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> at Tractor Supply. Not sold in the DR.</p>
+<ul class="verdict">
+<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><div><strong>Pressure.</strong> Rated to 80 psi on Home Depot's listing and 115 psi in the manual. The house runs about 50 to 64.</div></li>
+<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><div><strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99.</div></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><div><strong>Certification.</strong> None. Home Depot lists "No Certifications or Listings," and iSpring isn't on NSF's UV list.</div></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><div><strong>Dose.</strong> Not published. The only claim is 99.99% of E. coli at up to 6.6 gpm. From its stated light output, the most it could deliver at its 12 gpm rating is about 15 mJ/cm², below even Class B. That ceiling is our estimate, and real units deliver less.</div></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><div><strong>Warnings.</strong> Blue on standby, green while treating, red and a buzzer only when the LED wears out. No UV sensor, no low-UV alarm, and no way to close a valve (<a href="https://drive.google.com/file/d/1Kj1MqzcYQXU1qm8CZg2FjagKt6G64oXC/view">manual</a>).</div></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><div><strong>Night outages.</strong> It's sold for well water, where an outage also stops the pump. Here it goes dark while gravity keeps pushing untreated water through.</div></li>
+<li class="unk"><span class="mk" role="img" aria-label="Unknown">?</span><div><strong>Trickles.</strong> The flow that wakes it isn't published. Its smaller sibling needs about 0.4 gpm, and below that water passes untreated while the light shows normal standby.</div></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><div><strong>Location.</strong> Rated for indoor use. The station is on a sunny outside wall.</div></li>
+<li class="unk"><span class="mk" role="img" aria-label="Caution">?</span><div><strong>Life and warranty.</strong> The LED is rated 8,000 hours and can't be replaced. With the sprinklers and hose on the same line, that could mean a new unit in about four years. One-year warranty, and iSpring's UV warranty covers potable water only.</div></li>
+</ul>
+<p class="bottom"><strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.</p>
+</section>
+
+<section id="compare">
+<h2>All options compared</h2>
+<p>Turn on the filters that matter most to see which options are left.</p>
+<div class="chips" role="group" aria-label="Filter the options">
+<button type="button" data-f="nopower" aria-pressed="false">Needs no electricity</button>
+<button type="button" data-f="proven" aria-pressed="false">Proven against parasites</button>
+<button type="button" data-f="visible" aria-pressed="false">Fails visibly</button>
+<button type="button" data-f="dr" aria-pressed="false">Sold in the DR</button>
+</div>
+<p class="count" id="optCount" aria-live="polite"></p>
+
+<article class="opt v-pick" data-nopower="1" data-proven="1" data-visible="1" data-dr="0">
+<header><h3>Gravity membrane purifier</h3><span class="tag pick">The pick</span></header>
+<div class="meta"><span class="gtrio" data-g="fff"></span><span>Catches germs. LifeStraw Family or Community.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>Family US$69.09 (≈RD$4,270) each. Community US$399 (≈RD$24,658), out of stock.</dd><dt>Yearly</dt><dd>About US$15 to 25</dd><dt>Needs</dt><dd>No power, no pressure. Daily filling.</dd><dt>Fails</dt><dd>Slows or stops, so people notice.</dd></dl>
+<p class="fit">WHO's top rating against all three groups. <a href="#t-membrane">How it works</a></p>
+</article>
+
+<article class="opt v-backup" data-nopower="1" data-proven="0" data-visible="0" data-dr="1">
+<header><h3>Botellón delivery</h3><span class="tag backup">Backup</span></header>
+<div class="meta"><span class="gtrio" data-g="ppp"></span><span>Swaps the water.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>Hand pump RD$350 (US$5.66)</dd><dt>Yearly</dt><dd>RD$4,800 to 11,040 (US$78 to 179)</dd><dt>Needs</dt><dd>Delivery, and a pump or strong arms</dd><dt>Fails</dt><dd>An empty jug is obvious. A bad batch is invisible.</dd></dl>
+<p class="fit">Only as safe as the bottler. <a href="#t-botellon">How it works</a></p>
+</article>
+
+<article class="opt v-backup" data-nopower="1" data-proven="1" data-visible="0" data-dr="1">
+<header><h3>Boiling</h3><span class="tag backup">Emergency</span></header>
+<div class="meta"><span class="gtrio" data-g="fff"></span><span>Disables germs.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>Nothing</dd><dt>Yearly</dt><dd>The gas</dd><dt>Needs</dt><dd>A stove and time to cool</dd><dt>Fails</dt><dd>A skipped boil looks the same.</dd></dl>
+<p class="fit">The fallback when the purifier and jugs are both out. <a href="#t-boil">How it works</a></p>
+</article>
+
+<article class="opt v-later" data-nopower="0" data-proven="1" data-visible="1" data-dr="0">
+<header><h3>LED UV, Class A (AquiSense Deca 30C)</h3><span class="tag later">Later upgrade</span></header>
+<div class="meta"><span class="gtrio" data-g="fpf"></span><span>Disables germs. One drinking tap.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://thewaterguy.ca/catalog/view/aquisense-pearl-aqua-deca-30c-led-uv-with-dynamic-power-control-2791.htm">$659.99</a>, currency not labeled (up to ≈RD$40,787), plus a valve and wiring</dd><dt>Yearly</dt><dd>Pre-filters. LEDs rated 10,000 hours.</dd><dt>Needs</dt><dd>12 to 24 V DC or a wall outlet, up to 45 W. Clear water. Certified at 0.53 gpm.</dd><dt>Fails</dt><dd>Can close a valve when the UV drops, if wired that way.</dd></dl>
+<p class="fit">The only LED unit certified for untreated water. <a href="#t-uv-led">How it works</a></p>
+</article>
+
+<article class="opt" data-nopower="0" data-proven="1" data-visible="1" data-dr="0">
+<header><h3>Mercury UV, Class A with shutoff</h3><span class="tag skip">Not for this house</span></header>
+<div class="meta"><span class="gtrio" data-g="fpf"></span><span>Disables germs. Whole house. Viqua PRO10 or Luminor.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>US$2,350.70 to 3,813 (≈RD$145,273 to 235,643)</dd><dt>Yearly</dt><dd>Lamp US$152 to 310, plus 1.5 to 2.9 kWh a day</dd><dt>Needs</dt><dd>62 to 120 W around the clock, about 15 psi, indoors</dd><dt>Fails</dt><dd>Shuts the water, so the house goes dry each night.</dd></dl>
+<p class="fit">Proven, but it fights the power and the people. <a href="#t-uv-lamp">How it works</a></p>
+</article>
+
+<article class="opt v-no" data-nopower="0" data-proven="0" data-visible="0" data-dr="0">
+<header><h3>iSpring UVF20, whole-house LED UV</h3><span class="tag no">Not for drinking</span></header>
+<div class="meta"><span class="gtrio" data-g="ppp"></span><span>Disables germs, unproven.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>US$309.99 (≈RD$19,157)</dd><dt>Yearly</dt><dd>No parts. A new unit every 4 to 11 years.</dd><dt>Needs</dt><dd>23 W while flowing. Indoors.</dd><dt>Fails</dt><dd>Dark and silent in outages, trickles and muddy water.</dd></dl>
+<p class="fit">No certification, no published dose. <a href="#uvf20">Full verdict</a></p>
+</article>
+
+<article class="opt v-no" data-nopower="0" data-proven="0" data-visible="0" data-dr="0">
+<header><h3>One-tap LED UV (iSpring UVF8, Waterdrop)</h3><span class="tag skip">Skip</span></header>
+<div class="meta"><span class="gtrio" data-g="ppp"></span><span>Disables germs, unproven.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>US$106.99 to 129.99 (≈RD$6,612 to 8,033)</dd><dt>Yearly</dt><dd>Little</dd><dt>Needs</dt><dd>8 W. A narrow flow window. Very clear water.</dd><dt>Fails</dt><dd>Silently. The light is on the module, under the sink.</dd></dl>
+<p class="fit">Uncertified. Waterdrop's own listing says not for untreated well water.</p>
+</article>
+
+<article class="opt" data-nopower="0" data-proven="0" data-visible="1" data-dr="0">
+<header><h3>LED UV, Class B (Acuva ArrowMAX 2.0)</h3><span class="tag skip">Skip</span></header>
+<div class="meta"><span class="gtrio" data-g="ppp"></span><span>Disables germs. One drinking tap.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://shop.buildwithrise.com/products/arrowmax-2-0-uv-led-water-purifier-with-smart-faucet">US$599.99</a> (≈RD$37,079)</dd><dt>Yearly</dt><dd>LEDs rated only 1,000 hours</dd><dt>Needs</dt><dd>9 W, 12 psi, room air under 70% humidity</dd><dt>Fails</dt><dd>The faucet's blue glow goes out.</dd></dl>
+<p class="fit">Great warning light, but Class B is for water that's already safe.</p>
+</article>
+
+<article class="opt v-backup" data-nopower="1" data-proven="0" data-visible="0" data-dr="1">
+<header><h3>Chlorine batches in the tinaco</h3><span class="tag backup">Emergency and tank cleaning</span></header>
+<div class="meta"><span class="gtrio" data-g="ffp"></span><span>Disables germs.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>Bleach RD$85 to 125 a gallon (US$1.37 to 2.02). Strips US$29.89 for 50.</dd><dt>Yearly</dt><dd>A few hundred RD$ of bleach. Daily strips, about US$220.</dd><dt>Needs</dt><dd>Tank mode at 6 psi. Dose, wait an hour, test.</dd><dt>Fails</dt><dd>A missed dose is invisible without a test.</dd></dl>
+<p class="fit">Blind to Cryptosporidium. <a href="#t-chlorine">How it works</a></p>
+</article>
+
+<article class="opt v-later" data-nopower="1" data-proven="0" data-visible="1" data-dr="0">
+<header><h3>Cyst-rated carbon block, one tap</h3><span class="tag later">Part of the upgrade</span></header>
+<div class="meta"><span class="gtrio" data-g="pnf"></span><span>Catches germs.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>US$24.81 (≈RD$1,533) plus a housing, RD$1,025.68 at Ochoa</dd><dt>Yearly</dt><dd>6 to 12 blocks, US$149 to 298</dd><dt>Needs</dt><dd>A pressurized line. Loses 12 psi at 1 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. A bad seal is silent.</dd></dl>
+<p class="fit">Parasites only, so pair it with UV. <a href="#t-cyst">How it works</a></p>
+</article>
+
+<article class="opt" data-nopower="1" data-proven="1" data-visible="1" data-dr="0">
+<header><h3>NSF P231 purifier, one tap (Multipure)</h3><span class="tag skip">Strong but costly</span></header>
+<div class="meta"><span class="gtrio" data-g="fff"></span><span>Catches germs.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://www.multipure.com/nsf-p231-certified-water-filters.html">US$895 to 1,335</a> (≈RD$55,311 to 82,503)</dd><dt>Yearly</dt><dd>Cartridge price unpublished, 340 to 500 gal each</dd><dt>Needs</dt><dd>A pressurized line and its own faucet, about 0.7 gpm</dd><dt>Fails</dt><dd>Slows as it clogs.</dd></dl>
+<p class="fit">Certified for all three groups, but it needs steady pressure and imported cartridges.</p>
+</article>
+
+<article class="opt" data-nopower="1" data-proven="0" data-visible="1" data-dr="0">
+<header><h3>Under-sink ultrafilter (Waterdrop TSU-W)</h3><span class="tag skip">Skip</span></header>
+<div class="meta"><span class="gtrio" data-g="ppp"></span><span>Catches germs, unproven.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://www.waterdropfilter.com/products/3-stage-ultra-filtration-under-sink-water-filter-system">US$149.99</a> (≈RD$9,269)</dd><dt>Yearly</dt><dd>About US$139</dd><dt>Needs</dt><dd>Line pressure. Indoors. 0.6 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. Broken fibers are silent.</dd></dl>
+<p class="fit">The right pore size, but no germ claim or certification.</p>
+</article>
+
+<article class="opt" data-nopower="0" data-proven="1" data-visible="0" data-dr="0">
+<header><h3>Under-sink reverse osmosis</h3><span class="tag skip">Skip</span></header>
+<div class="meta"><span class="gtrio" data-g="ppf"></span><span>Catches germs and salts.</span></div>
+<dl class="facts"><dt>Upfront</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130)</dd><dt>Yearly</dt><dd>About US$145</dd><dt>Needs</dt><dd>40 to 50 psi or a powered pump, and a drain</dd><dt>Fails</dt><dd>Low output shows. A breached membrane doesn't.</dd></dl>
+<p class="fit">Overbuilt, and it fights the pressure and power. <a href="#t-ro">How it works</a></p>
+</article>
+</section>
+
+<section id="plan">
+<h2>The plan: one rule, one purifier, jugs as backup</h2>
+<h3>The rule</h3>
+<p>Nothing from the tap goes in a mouth or an ice tray. Label the taps <span class="es" lang="es">"NO PARA TOMAR NI PARA HIELO"</span>. Tap water stays for washing, showers and dishes, as in most Dominican homes. The habit that has to change is the ice.</p>
+<h3>The purifier</h3>
+<p>One spot in the kitchen supplies all drinking, coffee, cooking and ice water. Buy a LifeStraw Community and a spare cartridge once they're back in stock. Until then, run two LifeStraw Family units side by side, which doubles the output and keeps one working while the other is cleaned. Check that the Family you buy is the 1.0 model WHO tested; the 2.0 earned two stars. Collect the clean water in a covered container with a tap, and never dip into it (<a href="https://www.cdc.gov/ncezid/dfwed/PDFs/Ceramic_2011-final-508c.pdf">CDC</a>).</p>
+<h3>The filter station's real job</h3>
+<p>Spin-down screen, then 20 and 5 µm sediment cartridges to protect the fixtures and slow purifier clogging. Carbon only if you want it for taste. When the stream runs muddy, draw settled water from the tinaco and drink from the jugs.</p>
+
+<h3>Who does what</h3>
+<div class="roles">
+<div class="role"><h4>Residents</h4><p>Follow the one rule. Take water from the container. Say when it runs slow.</p><p class="when">Every day</p></div>
+<div class="role"><h4>Groundskeeper</h4><p>Fill the purifier. Backwash it when it slows. Rinse the spin-down screen. Swap sediment cartridges from a photo card. Buy jugs on muddy days.</p><p class="when">Mornings, and as needed</p></div>
+<div class="role"><h4>Owner</h4><p>Test purifier water for E. coli. Check the replacement date. Restock tests and cartridges. Read the log. Do the filter swaps, so the residents never handle used filters.</p><p class="when">Each visit</p></div>
+</div>
+
+<h3>What to buy</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th class="num">USD</th><th class="num">≈RD$</th></tr></thead>
+<tbody>
+<tr><td>Two <a href="https://www.lifestraw.com/products/lifestraw-family">LifeStraw Family</a> units</td><td class="num">138.18</td><td class="num">8,540</td></tr>
+<tr><td>Or one <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a> plus a spare cartridge, both out of stock now</td><td class="num">473.95</td><td class="num">29,290</td></tr>
+<tr><td>E. coli presence/absence test, <a href="https://www.battlbox.com/collections/all/products/aquagenx-alert-water-testing-kit-e-coli-total-coliform-test">Aquagenx</a>, per kit</td><td class="num">21.99</td><td class="num">1,359</td></tr>
+<tr><td>Or a <a href="https://www.fondriest.com/hach-presence-absence-broth-mug-ampules.htm">Hach 25-test pack</a>, which also needs a long-wave UV lamp</td><td class="num">165.00</td><td class="num">10,197</td></tr>
+<tr><td>Hand pump for the backup botellón, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">Jumbo</a></td><td class="num">5.66</td><td class="num">350 store price</td></tr>
+<tr><td>10 in sediment cartridge, <a href="https://ochoa.com.do/producto/carctucho-p-filtro-d-sedimento-10-01171238">Ochoa</a>, each</td><td class="num">1.27</td><td class="num">78.59 store price</td></tr>
+</tbody></table></div>
+<p>Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 for each backup jug. That matches or beats buying only botellones.</p>
+<p>Getting it there: two Family units fit under the US$200 courier exemption once you register in Aduanas' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).</p>
+
+<h3>How the plan fails</h3>
+<p>Mostly where people can see it. A clogging membrane slows and a backwash restores it, and the Community stops at the end of its life. Night outages don't touch it. The two silent risks are a broken fiber, which the visit tests catch, and a slipping routine, which the labels, the rule and the log catch.</p>
+
+<div class="later-box">
+<h3>Later, if needed</h3>
+<p>If the log shows the routine slipping, or the household needs more water than the purifier makes, add a dedicated kitchen drinking tap: 5 µm sediment, then a cyst-rated block, then a Class A UV such as the AquiSense Deca 30C, wired so a valve opens only while the UV reports it's working. The purifier stays as the outage backup, so the house has two independent barriers.</p>
+</div>
+</section>
+
+<section id="checks">
+<h2>Next visit: checks that settle the rest</h2>
+<p>Each check is cheap and changes a specific decision. Ticks are saved on this device.</p>
+<ul class="checks">
+<li><input type="checkbox" id="c1"><label for="c1"><strong>Pressure at the station,</strong> with taps closed and with two taps open, in both valve modes. <span>Decides whether any pressurized option can work.</span></label></li>
+<li><input type="checkbox" id="c2"><label for="c2"><strong>Flow at the kitchen tap:</strong> time how long a 1 gallon jug takes to fill, in both modes. <span>Sets purifier refill time, and whether a flow-switched UV would ever wake up.</span></label></li>
+<li><input type="checkbox" id="c3"><label for="c3"><strong>Cloudiness</strong> in a clear glass, on a dry day and after heavy rain. <span>A visible haze means 4 NTU or more. Decides how often to backwash and when to switch to jugs.</span></label></li>
+<li><input type="checkbox" id="c4"><label for="c4"><strong>E. coli tests</strong> on stream water, station water and purifier water. <span>Proves the purifier works, and shows how much worse rain makes the stream.</span></label></li>
+<li><input type="checkbox" id="c5"><label for="c5"><strong>Daily water use</strong> for drinking, coffee, cooking and ice, counted for a week, and where each comes from now. <span>Decides Family or Community, and how many jugs to keep.</span></label></li>
+<li><input type="checkbox" id="c6"><label for="c6"><strong>A walk above the intake:</strong> cattle access, and any homes or latrines upstream. <span>Decides whether to fence, and how much weight viruses deserve.</span></label></li>
+<li><input type="checkbox" id="c7"><label for="c7"><strong>Botellón supply:</strong> which brands reach Los Mogotes, at what price and how often. <span>Decides whether the backup is dependable.</span></label></li>
+<li><input type="checkbox" id="c8"><label for="c8"><strong>Tinaco volume</strong> and the strength printed on the bleach jug. <span>Sets the dose for the shock clean and for emergency batches.</span></label></li>
+<li><input type="checkbox" id="c9"><label for="c9"><strong>A shaded indoor spot</strong> near the kitchen sink with inverter power, and its afternoon temperature. <span>Decides whether a UV drinking tap has a home later.</span></label></li>
+<li><input type="checkbox" id="c10"><label for="c10"><strong>A yearly lab test</strong> at IIBI (809-566-8121) or Agrobiotek (809-221-5751). <span>Mailing samples to the US doesn't work, because coliform samples must be tested within 30 hours.</span></label></li>
+</ul>
+<h3>Calls and emails</h3>
+<ul>
+<li>LifeStraw: is the Family sold now the three-star 1.0, and when does the Community return?</li>
+<li>AquiSense: the Deca 30C's certified setup (IAPMO listing 29372) and its US price.</li>
+<li>Aduanas: register in the RUA before any courier shipment.</li>
+<li>iSpring, only if the UVF20 stays on the list: wake-up flow, air temperature limit, thread type and stream-water warranty.</li>
+</ul>
+</section>
+
+<section id="words">
+<h2>Words to know</h2>
+<dl class="defs">
+<dt>Micron (µm)</dt><dd>A thousandth of a millimeter. A human hair is about 70 µm wide.</dd>
+<dt>Nominal and absolute</dt><dd>A nominal rating means a filter catches most particles that size. An absolute rating means it catches essentially all of them. Only absolute or certified ratings count for germs.</dd>
+<dt>Log reduction</dt><dd>Each log removes 90% of what's left. 4-log is 99.99%, or 1 in 10,000 getting through.</dd>
+<dt>NTU</dt><dd>Turbidity, or cloudiness. Water looks hazy at about 4 NTU. UV and chlorine work best under 1.</dd>
+<dt>UVT</dt><dd>UV transmittance: how much UV light makes it through the water. Class A units are rated at 70%.</dd>
+<dt>mJ/cm²</dt><dd>UV dose. Class B delivers 16, Class A 40. A dose of 22 kills 99.99% of Cryptosporidium and Giardia.</dd>
+<dt>CT</dt><dd>Chlorine strength times contact time. Germs that resist chlorine need a higher CT.</dd>
+<dt>Fail open, fail closed</dt><dd>A device that fails open lets water keep flowing untreated. One that fails closed stops the water.</dd>
+<dt>Backwash</dt><dd>Pushing clean water backwards through a filter to clear out what it caught.</dd>
+<dt>Presence/absence test</dt><dd>A germ test that changes color if any E. coli or coliform bacteria are in the sample. No lab needed.</dd>
+<dt>Tinaco</dt><dd>The storage tank on the hill above the filters. It gives settled water at low pressure.</dd>
+</dl>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="src">
+<li>WHO, <a href="https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/dwq-guidelines-4/gdwq_4ed_with_third-addenda_microbial-aspects.pdf">Guidelines for Drinking-water Quality, microbial aspects</a></li>
+<li>WHO, <a href="https://www.who.int/tools/international-scheme-to-evaluate-household-water-treatment-technologies/products-evaluated">household water treatment products evaluated</a></li>
+<li>US EPA, <a href="https://www.law.cornell.edu/cfr/text/40/141.720">UV dose requirements, 40 CFR 141.720</a></li>
+<li>US EPA, <a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">emergency disinfection of drinking water</a></li>
+<li>CDC, <a href="https://cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html">choosing home water filters</a> and <a href="https://wwwnc.cdc.gov/travel/yellowbook/2024/preparing/water-disinfection">Yellow Book on water disinfection</a></li>
+<li>NSF, <a href="https://info.nsf.org/Certified/DWTU/Listings.asp?Standard=055">NSF/ANSI 55 listings</a> and <a href="https://info.nsf.org/Certified/DWTU/Listings.asp?Standard=P231">P231 listings</a></li>
+<li>iSpring, <a href="https://www.ispringfilter.com/ispring-uvf20-whole-house-led-uv-water-filter-system-up-to-12-gpm-long-life-led-uv-water-purifier-with-built-in-automatic-flow-sensor-mercury-free-uv-water-filter-34-mntp-inlet-outlet?keyword=UV">UVF20 product page</a>; Home Depot <a href="https://www.homedepot.com/p/ISPRING-Whole-House-LED-UV-Water-Filter-System-Up-to-12-GPM-Long-Life-LED-UV-Water-Filter-Automatic-Flow-Sensor-Mercury-Free-UVF20/342139862">listing and Q&amp;A</a></li>
+<li>Guselle and Olson, Alberta Agriculture, <a href="https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/epw8313/$FILE/chapter5.pdf">pathogens from cattle</a></li>
+<li>Brown and Clasen 2012, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3346738">adherence and health gains</a>; Tintle et al. 2021, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7780396">filter trial in Dominican villages</a></li>
+<li>US EPA, <a href="https://www.epa.gov/sites/default/files/2015-11/documents/drinking_water_sample_collection.pdf">sample collection and holding times</a>; Logistics Cluster, <a href="https://dlca.logcluster.org/node/4018">Dominican laboratories</a></li>
+<li>Why Berkey isn't on this page: an EPA stop-sale order on its filters stayed in place after a <a href="https://caselaw.findlaw.com/court/us-1st-circuit/416633.html">September 2026 appeals ruling</a>, and NSF lists none of its products.</li>
+</ul>
+<p class="small">The full research report, with every source, is in the Dominican House project as "Farm drinking water treatment options."</p>
+</section>
+</main>
+
+<footer><div class="wrap">Updated December 4, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.<br>Back to the <a href="https://cmiano1.github.io/Dominican-House/water/">plan, map and buy list</a> or the <a href="https://cmiano1.github.io/Dominican-House/water/work.html">work guide</a>.</div></footer>
+
+<script>
+(function(){
+ /* germ trios from data-g codes: f = stops, p = partly or unproven, n = no */
+ var GN=[['b','#gb','Bacteria'],['v','#gv','Viruses'],['p','#gp','Parasites']];
+ var ST={f:['full','stops it'],p:['part','partly or unproven'],n:['none','not stopped']};
+ [].forEach.call(document.querySelectorAll('.gtrio[data-g]'),function(s){
+  var code=s.getAttribute('data-g'),html='',lab=[];
+  for(var i=0;i<3;i++){var st=ST[code.charAt(i)]||ST.n;html+='<svg class="g '+GN[i][0]+' '+st[0]+'" aria-hidden="true"><use href="'+GN[i][1]+'"/></svg>';lab.push(GN[i][2]+': '+st[1]);}
+  s.innerHTML=html;s.setAttribute('role','img');s.setAttribute('aria-label',lab.join('. ')+'.');
+ });
+
+ /* size ladder */
+ var NS='http://www.w3.org/2000/svg',svg=document.getElementById('lad');
+ var T=36,S=62,X0=58,W=360,B=T+7*S;
+ function y(d){return T+(3-Math.log10(d))*S}
+ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+ var ZT=T-16,ZH=B+16-ZT;
+ var zone=el('rect',{x:X0+3,y:ZT,width:W-X0-9,height:ZH,'class':'zone'});
+ for(var e=3;e>=-4;e--){
+  var yy=y(Math.pow(10,e));
+  el('line',{x1:X0-5,x2:W-6,y1:yy,y2:yy,'class':'tick'});
+  var t=el('text',{x:X0-9,y:yy+4,'class':'tl','text-anchor':'end'});
+  t.textContent=e===3?'1,000':(e>=0?String(Math.pow(10,e)):Math.pow(10,e).toFixed(-e));
+ }
+ var u=el('text',{x:X0-9,y:T-18,'class':'tl','text-anchor':'end'});u.textContent='µm';
+ el('line',{x1:X0,x2:X0,y1:T-12,y2:B+12,'class':'axis'});
+ var gate=el('g',{'class':'gate'});
+ el('line',{x1:X0-3,x2:W-6,y1:0,y2:0,'class':'gl'},gate);
+ var gtx=el('text',{x:W-8,y:20,'class':'gt','text-anchor':'end'},gate);
+ var items=[
+  {n:'Sand',mn:63,mx:1000,c:'mud',x:74},
+  {n:'Silt',mn:2,mx:63,c:'mud',x:74},
+  {n:'Clay',mn:0.1,mx:2,c:'mud',x:74},
+  {n:'Dissolved salt',mn:0.0002,mx:0.001,c:'salt',x:74},
+  {n:'Giardia',s:'8–12',mn:8,mx:12,c:'p',x:160},
+  {n:'Cryptosporidium',l:'Crypto',s:'4–6',mn:4,mx:6,c:'p',x:160},
+  {n:'Bacteria',s:'0.5–3',mn:0.5,mx:3,c:'b',x:160},
+  {n:'Viruses',s:'0.02–0.1',mn:0.02,mx:0.1,c:'v',x:160}
+ ];
+ items.forEach(function(it){
+  var g=el('g',{'class':'it '+it.c}),y1=y(it.mx),y2=y(it.mn);
+  el('rect',{x:it.x-5,y:y1,width:10,height:Math.max(8,y2-y1),rx:5,'class':'bar'},g);
+  var tx=el('text',{x:it.x+13,y:(y1+y2)/2+5,'class':'lab'},g);
+  tx.textContent=(it.l||it.n)+(it.s?' '+it.s:'');
+  it.g=g;
+ });
+ var c1=el('text',{x:W-8,y:T-20,'class':'zt','text-anchor':'end'});c1.textContent='Caught';
+ var c2=el('text',{x:W-8,y:B+30,'class':'zt','text-anchor':'end'});c2.textContent='Gets through';
+ var F={
+  '500':['500 µm','Spin-down screen, about 500 µm.','Your station has one. It keeps grit and leaves out of the pipes, and every germ goes straight through.'],
+  '20':['20 µm','20 µm sediment cartridge.','Catches sand and coarse silt so finer filters last longer. Every germ goes through.'],
+  '5':['5 µm','5 µm sediment cartridge, the finest one planned for the station.','It catches most silt and much of the Giardia, but Cryptosporidium can slip by, and bacteria and viruses pass freely. Its rating is nominal, meaning most particles, not all. It protects fixtures, not people.'],
+  '1':['1 µm','Cyst-rated carbon block or ceramic, about 0.5 to 1 µm.','Catches both parasites and some bacteria. Viruses pass, so it still needs a disinfection step.'],
+  '0.02':['0.02 µm','Hollow-fiber membrane, about 0.02 µm, like a LifeStraw.','Catches parasites, bacteria and most viruses. WHO tested the LifeStraw Community and Family 1.0 against all three and gave them its top rating.'],
+  '0.0001':['0.0001 µm','Reverse osmosis, about 0.0001 µm.','Catches nearly everything, even dissolved salt. But it needs 40 to 50 psi or a pump, sends water down the drain, and isn’t certified as disinfection, because worn seals can leak.']
+ };
+ var res=document.getElementById('ladR');
+ function list(a){return a.length?a.map(function(i){return i.n}).join(', '):'nothing'}
+ function pick(key){
+  var f=F[key],cut=parseFloat(key),gy=y(cut);
+  gate.style.transform='translate(0px,'+gy+'px)';
+  zone.style.transform='scaleY('+((gy-ZT)/ZH)+')';
+  gtx.textContent=f[0];
+  var c=[],p=[],t=[];
+  items.forEach(function(it){var s=it.mn>=cut?'caught':(it.mx<cut?'thru':'part');it.g.setAttribute('class','it '+it.c+' '+s);(s==='caught'?c:s==='part'?p:t).push(it)});
+  res.innerHTML='<strong>'+f[1]+'</strong> '+f[2]+'<span class="tally"><span><b>Caught:</b> '+list(c)+'</span>'+(p.length?'<span><b>Partly:</b> '+list(p)+'</span>':'')+'<span><b>Gets through:</b> '+list(t)+'</span></span>';
+ }
+ var pb=[].slice.call(document.querySelectorAll('.picker button'));
+ pb.forEach(function(b){b.addEventListener('click',function(){pb.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});pick(b.getAttribute('data-cut'))})});
+ pick('5');
+
+ /* open all technology entries */
+ var ob=document.getElementById('openAll'),ds=[].slice.call(document.querySelectorAll('details.tech'));
+ ob.addEventListener('click',function(){var open=ob.getAttribute('aria-pressed')!=='true';ds.forEach(function(d){d.open=open});ob.setAttribute('aria-pressed',open?'true':'false');ob.textContent=open?'Close all entries':'Open all entries'});
+ function openHash(){var id=location.hash.slice(1),d=id&&document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true}}
+ window.addEventListener('hashchange',openHash);openHash();
+
+ /* comparison filters */
+ var chips=[].slice.call(document.querySelectorAll('.chips button')),cards=[].slice.call(document.querySelectorAll('.opt')),count=document.getElementById('optCount');
+ function apply(){
+  var on=chips.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.getAttribute('data-f')});
+  var n=0;cards.forEach(function(c){var ok=on.every(function(f){return c.getAttribute('data-'+f)==='1'});c.hidden=!ok;if(ok)n++});
+  count.textContent=n?'Showing '+n+' of '+cards.length+' options':'No option meets every filter. Turn one off to see the closest matches.';
+ }
+ chips.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply()})});
+ apply();
+
+ /* checklist ticks saved on this device */
+ var KEY='drinking-checks-v1',st={};
+ try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(err){st={}}
+ [].forEach.call(document.querySelectorAll('.checks input'),function(b){
+  b.checked=!!st[b.id];
+  b.addEventListener('change',function(){st[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}});
+ });
+})();
+</script>
+</body>
+</html>

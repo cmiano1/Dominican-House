@@ -382,3 +382,18 @@ P(3, "The existing drilled 3 in pipe, wrapped in plastic mesh with its open end 
 "Dec 4, 2026. Black tape wrap on the 1 1/2 in pipe.": "4 de dic. de 2026. Forro de cinta negra en el tubo de pulgada y media.",
 "Intake roughly 115 to 150 ft above the house.": "La toma está más o menos de 115 a 150 pies más arriba que la casa.",
 })
+
+# Dec 4, 2026: drinking water research, phase 3 now a gravity purifier
+_D = 'https://cmiano1.github.io/Dominican-House/water/drinking.html'
+ES_NEW.update({
+'<a class="go" href="%s">Drinking water: the options, explained</a>' % _D:
+ '<a class="go" href="%s">Agua de tomar: las opciones, explicadas (en inglés)</a>' % _D,
+'A gravity purifier in the kitchen for all drinking water <span class="chip p3">phase 3</span><br>Until then, the house drinks bottled or boiled water.':
+ 'Un purificador por gravedad en la cocina para toda el agua de tomar <span class="chip p3">fase 3</span><br>Mientras tanto, en la casa se toma agua de botellón o hervida.',
+'A gravity purifier in the kitchen makes all drinking, cooking and ice water. Taps get "not for drinking" labels, and botellones stay as backup. Cattle stay out of the last few hundred feet above the intake. <a href="%s">Why this option</a>' % _D:
+ 'Un purificador por gravedad en la cocina da toda el agua para tomar, cocinar y hacer hielo. Las plumas llevan letreros de "no para tomar" y los botellones quedan de respaldo. El ganado se mantiene fuera de los últimos cientos de pies arriba de la toma. <a href="%s">Por qué esta opción</a>' % _D,
+'Safe drinking water with no power or pressure needed, and one simple rule: nothing from the tap in a mouth or an ice tray.':
+ 'Agua segura para tomar sin necesitar luz ni presión, y una sola regla: nada de la pluma va a la boca ni a la cubeta de hielo.',
+'E. coli tests of the purifier water come back clean on every visit.':
+ 'Las pruebas de E. coli del agua del purificador salen limpias en cada visita.',
+})
