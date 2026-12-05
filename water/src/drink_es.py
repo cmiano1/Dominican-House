@@ -125,7 +125,7 @@ ES.update({
 119: 'La misma luz que revuelve los gérmenes, hecha con LED. Un sensor de flujo los prende en cuanto el agua se mueve, así que solo gastan electricidad mientras corre el agua y duran años.',
 120: 'Depende de la dosis, que casi ningún fabricante publica. En 2026 el AquiSense PearlAqua Deca 30C fue el primer equipo LED certificado NSF/ANSI 55 Clase A, pero solo a 0.53 galones por minuto (<a href="@1">AquiSense</a>). Los demás son Clase B, hechos para agua que ya es segura, o no tienen certificación.',
 121: 'Electricidad mientras corre el agua, de 8 a 45 W. Agua clara. Un lugar adentro o techado. Suficiente flujo para despertar el sensor.',
-122: '<b>Sin avisar, en casi todos.</b> Sin electricidad, con un chorrito por debajo del flujo que lo despierta o con agua turbia, todo se ve normal. La llave del Acuva ArrowMAX brilla azul solo mientras la UV funciona, el mejor diseño de aviso que se encontró. El Deca 30C tiene salidas que pueden cerrar una válvula.',
+122: '<b>Sin avisar, en casi todos.</b> Sin electricidad, con un chorrito por debajo del flujo que lo despierta o con agua turbia, todo se ve normal. La pluma del Acuva ArrowMAX brilla azul solo mientras la UV funciona, el mejor diseño de aviso que se encontró. El Deca 30C tiene salidas que pueden cerrar una válvula.',
 123: 'iSpring UVF20, US$309.99. iSpring UVF8, US$106.99. Acuva ArrowMAX 2.0, US$599.99. Deca 30C, $659.99 en un distribuidor de Canadá que no dice en qué moneda.',
 124: 'Una posible mejora más adelante: un Deca 30C en su propia pluma de tomar, conectado a una válvula que solo abre mientras la UV dice que está funcionando. Ver <a href="#uvf20">el UVF20</a> para saber por qué los equipos más baratos no califican.',
 125: 'Cambiar el agua',
@@ -245,7 +245,7 @@ ES.update({
 297: 'Sin certificación. El propio anuncio de Waterdrop dice que no es para agua de pozo sin tratar.',
 298: 'UV LED, Clase B (Acuva ArrowMAX 2.0)', 299: '=',
 300: 'LED de solo 1,000 horas según el fabricante', 301: '9 W, 12 psi, aire con menos de 70% de humedad',
-302: 'Se apaga el brillo azul de la llave.',
+302: 'Se apaga el brillo azul de la pluma.',
 303: 'Muy buena luz de aviso, pero la Clase B es para agua que ya es segura.',
 304: 'Tandas de cloro en el tinaco', 305: 'Emergencia y limpieza del tanque',
 306: 'Cloro de RD$85 a 125 el galón (US$1.37 a 2.02). Tiras a US$29.89 por 50.',
@@ -260,7 +260,7 @@ ES.update({
 319: 'Purificador NSF P231, una pluma (Multipure)', 320: 'Fuerte pero caro',
 321: '<a href="@1">US$895 a 1,335</a> (≈RD$55,311 a 82,503)',
 322: 'Precio del cartucho sin publicar, de 340 a 500 gal cada uno',
-323: 'Una línea con presión y su propia llave, unos 0.7 gpm', 324: 'Se pone lento cuando se tapa.',
+323: 'Una línea con presión y su propia pluma, unos 0.7 gpm', 324: 'Se pone lento cuando se tapa.',
 325: 'Certificado para los tres grupos, pero necesita presión estable y cartuchos importados.',
 326: 'Ultrafiltro bajo el fregadero (Waterdrop TSU-W)', 327: 'Atrapa gérmenes, sin probar.', 328: '=',
 329: 'Unos US$139', 330: 'Presión de la línea. Adentro. 0.6 gpm.',
@@ -277,7 +277,7 @@ ES.update({
 354: 'respaldo en días turbios', 355: 'no es para tomar', 356: 'La regla',
 357: 'Nada de la pluma va a la boca ni a la bandeja de hielo. Las plumas llevan un letrero que dice "NO PARA TOMAR NI PARA HIELO". El agua de la pluma queda para lavar, bañarse y fregar, como en casi todas las casas dominicanas. La costumbre que tiene que cambiar es la del hielo.',
 358: 'El purificador',
-359: 'Un solo lugar en la cocina da toda el agua para tomar, el café, cocinar y el hielo. Comprar un LifeStraw Community y un cartucho de repuesto cuando vuelvan a estar disponibles. Mientras tanto, usar dos LifeStraw Family uno al lado del otro, lo que duplica el agua que dan y deja uno trabajando mientras se limpia el otro. Confirmar que el Family que se compre sea el modelo 1.0 que probó la OMS; el 2.0 sacó dos estrellas. Recoger el agua limpia en un envase tapado con llave, y nunca meterle nada adentro para sacar agua (<a href="@1">CDC</a>).',
+359: 'Un solo lugar en la cocina da toda el agua para tomar, el café, cocinar y el hielo. Comprar un LifeStraw Community y un cartucho de repuesto cuando vuelvan a estar disponibles. Mientras tanto, usar dos LifeStraw Family uno al lado del otro, lo que duplica el agua que dan y deja uno trabajando mientras se limpia el otro. Confirmar que el Family que se compre sea el modelo 1.0 que probó la OMS; el 2.0 sacó dos estrellas. Recoger el agua limpia en un envase tapado con llavita, y nunca meterle nada adentro para sacar agua (<a href="@1">CDC</a>).',
 360: 'El trabajo real de la estación de filtros',
 361: 'Prefiltro de malla y después cartuchos de sedimento de 20 y 5 µm para proteger las piezas y que el purificador se tape menos. Carbón solo si se quiere por el sabor. Cuando el arroyo baja turbio, sacar agua asentada del tinaco y tomar de los botellones.',
 362: 'Quién hace qué', 363: 'Los residentes',
@@ -306,7 +306,7 @@ ES.update({
 400: 'Toda la casa: todas las capas',
 401: 'Ningún equipo solo hace segura el agua de un arroyo en todas las plumas para siempre. Las plantas de agua lo logran poniendo una barrera sobre otra, para que cuando una tenga un mal día la siguiente aguante. Así se vería esa pila en esta casa, de arriba hacia abajo.',
 402: '1  Proteger la fuente', 403: 'Cercar el último tramo; toma con gravilla', 404: 'Permanente',
-405: '2  Asentar', 406: 'El agua reposa en un tanque y el lodo se va al fondo', 407: 'Enjuagar cada año',
+405: '2  Asentar', 406: 'El agua reposa y el lodo se va al fondo', 407: 'Enjuagar cada año',
 408: '3  Filtro de arena', 409: 'Una capa viva se come y atrapa los gérmenes', 410: 'Raspar cada pocos meses',
 411: '4  Sedimento', 412: 'Cartuchos de 20 y 5 µm: la UV necesita agua clara', 413: 'Cambiar si se tapa',
 414: '5  UV Clase A con batería', 415: 'Mata lo que queda; cierra si baja la dosis', 416: 'Lámpara anual',
@@ -324,9 +324,9 @@ ES.update({
 440: '<strong>Un segundo tanque y arena.</strong> Un tanque pasa a ser el filtro de arena y el tinaco pasa a guardar agua limpia. La arena lavada y la gravilla se consiguen aquí.',
 441: '<strong>UV adentro, con su propia batería.</strong> Clase A con cierre cuesta de US$2,350 a 3,813 (≈RD$145,273 a 235,643). Una batería pequeña solo para ella evita que deje la casa sin agua cada noche.',
 442: '<strong>Pruebas.</strong> Pruebas de E. coli en una pluma después de la lluvia, porque un arroyo con ganado cambia con el tiempo.',
-443: '<strong>El cambio honesto.</strong> Las capas 1 y 3 son casi permanentes y no necesitan electricidad. La capa 5 es la que hace que todas las plumas sirvan para tomar, y también es la más cara, la más frágil y la única que depende de la electricidad. Empezar con la fuente, el asentado y el purificador para tomar. Añadir el filtro de arena y la UV solo si tener agua de tomar en todas las plumas vale el costo y el mantenimiento.',
+443: '<strong>El balance honesto.</strong> Las capas 1 y 3 son casi permanentes y no necesitan electricidad. La capa 5 es la que hace que todas las plumas sirvan para tomar, y también es la más cara, la más frágil y la única que depende de la electricidad. Empezar con la fuente, el asentado y el purificador para tomar. Añadir el filtro de arena y la UV solo si tener agua de tomar en todas las plumas vale el costo y el mantenimiento.',
 444: 'Próxima visita: pruebas que deciden lo demás',
-445: 'Cada prueba es barata y cambia una decisión concreta. Las marcas se guardan en este dispositivo.',
+445: 'Cada prueba es barata y cambia una decisión concreta. Las casillas marcadas se guardan en este dispositivo.',
 446: '<strong>Presión en la estación,</strong> con las plumas cerradas y con dos plumas abiertas, en los dos modos de las llaves. <span>Decide si alguna opción con presión puede funcionar.</span>',
 447: '<strong>Chorro en la pluma de la cocina:</strong> medir cuánto tarda en llenarse un galón, en los dos modos. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
 448: '<strong>Turbiedad</strong> en un vaso claro, un día seco y después de un aguacero. <span>Si se ve turbia son 4 NTU o más. Decide cada cuánto hacer retrolavado y cuándo pasar a los botellones.</span>',
@@ -377,4 +377,70 @@ ES.update({
 508: 'Recorrido del agua: del arroyo al prefiltro de malla y a los cartuchos de sedimento, y de ahí a las plumas de la casa para lavar. En la cocina, el agua de la pluma pasa por el purificador por gravedad a un envase tapado para tomar, el café, cocinar y el hielo. Los botellones son el respaldo.',
 509: 'Cinco capas una sobre otra: proteger la fuente, asentar, filtro lento de arena, cartuchos de sedimento y UV Clase A con batería, terminando en todas las plumas para tomar mientras la UV esté prendida.',
 })
-ES_NEW = {}
+ES_NEW = {
+# Dec 5, 2026: the rule starts now; only the purifier waits for phase 3. The plan moves to the top.
+'How each kind of water treatment works, what it stops, how it fails and what it costs, and why a simple gravity purifier is the right pick for the house at Los Mogotes.':
+ 'Cómo funciona cada tipo de tratamiento de agua, qué detiene, cómo falla y cuánto cuesta, y por qué un purificador por gravedad sencillo es la opción correcta para la casa en Los Mogotes.',
+'<strong>Starting now, tap water is for washing.</strong>Nothing from the tap goes in a mouth or an ice tray. Labels on the taps and the freezer say so.':
+ '<strong>Desde ya, el agua de la pluma es para lavar.</strong>Nada de la pluma va a la boca ni a la bandeja de hielo. Así lo dicen los letreros en las plumas y en el congelador.',
+'<strong>Drink and make ice from botellón.</strong>Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled.':
+ '<strong>Para tomar y para el hielo, agua de botellón.</strong>Hasta que llegue el purificador, el agua para tomar, el café, cocinar y el hielo sale de botellón, o se hierve.',
+'<strong>In phase 3, a gravity purifier makes the drinking water.</strong>One unit in the kitchen supplies drinking, coffee, cooking and ice water, with no power and no pressure. Botellones stay as the backup, and a germ test on each visit proves the purifier works.':
+ '<strong>En la fase 3, un purificador por gravedad hace el agua de tomar.</strong>Un solo equipo en la cocina da el agua para tomar, el café, cocinar y el hielo, sin electricidad ni presión. Los botellones quedan de respaldo, y una prueba de gérmenes en cada visita demuestra que el purificador funciona.',
+'The plan: the rule now, a purifier in phase 3': 'El plan: la regla desde ya, un purificador en la fase 3',
+'The rule, starting now': 'La regla, desde ya',
+'Nothing from the tap goes in a mouth or an ice tray. Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled.':
+ 'Nada de la pluma va a la boca ni a la bandeja de hielo. Hasta que llegue el purificador, el agua para tomar, el café, cocinar y el hielo sale de botellón, o se hierve.',
+'A label on each tap says <span class="es" lang="es">"NO PARA TOMAR NI PARA HIELO"</span>, and one on the freezer says <span class="es" lang="es">"HIELO SOLO CON AGUA DE BOTELLÓN"</span>. Tap water stays for washing, showers and dishes, as in most Dominican homes. The habit that has to change is the ice.':
+ 'Cada pluma lleva un letrero que dice "NO PARA TOMAR NI PARA HIELO", y el congelador otro que dice "HIELO SOLO CON AGUA DE BOTELLÓN". El agua de la pluma queda para lavar, bañarse y fregar, como en casi todas las casas dominicanas. La costumbre que tiene que cambiar es la del hielo.',
+'washing, showers': 'lavar, bañarse',
+'phase 3, no power': 'fase 3, sin corriente',
+'drink, cook, ice': 'tomar, cocinar, hielo',
+'now, then backup': 'ahora, luego respaldo',
+'The purifier, in phase 3': 'El purificador, en la fase 3',
+'Water runs through the brass spin-down pre-filter, about 500 µm, then three housings: a 20 µm sediment cartridge, then a 5 µm, then carbon for taste only. They protect the fixtures and slow purifier clogging, but none of them makes the water safe to drink. When the stream runs muddy, the house runs from the tinaco, and drinking water comes from botellones. The setup, and when each cartridge is swapped, is in the work guide\'s <a href="https://cmiano1.github.io/Dominican-House/water/work.html#station">filter station</a> section.':
+ 'El agua pasa por el prefiltro de bronce, de unos 500 µm, y después por tres vasos: un cartucho de sedimento de 20 µm, luego uno de 5 µm y luego carbón, solo para el sabor. Protegen las piezas y hacen que el purificador se tape menos, pero ninguno deja el agua buena para tomar. Cuando el arroyo baja sucio, la casa usa el agua del tinaco, y el agua de tomar sale de botellón. Cómo va todo, y cuándo se cambia cada cartucho, está en la parte de la <a href="@1">estación de filtros</a> de la guía de trabajo.',
+'<strong>Everyone at the house:</strong> follows the rule, and drinks and makes ice only from botellón, later from the purifier.':
+ '<strong>Todos en la casa:</strong> siguen la regla, y toman y hacen hielo solo con agua de botellón, y más adelante del purificador.',
+'<strong>Groundskeeper:</strong> once the purifier is in, fills it every morning and backwashes it when it slows. Swaps the sediment cartridges using the station card.':
+ '<strong>El encargado:</strong> cuando ya esté el purificador, lo llena cada mañana y le hace retrolavado cuando se pone lento. Cambia los cartuchos de sedimento con la tarjeta de la estación.',
+'<strong>Project lead (Chris):</strong> the purifier\'s parts, and the E. coli tests on each visit.':
+ '<strong>Quien dirige el proyecto (Chris):</strong> las piezas del purificador y las pruebas de E. coli en cada visita.',
+'The full list, with when to call Chris, is in the work guide under <a href="https://cmiano1.github.io/Dominican-House/water/work.html#roles">Who does what</a>.':
+ 'La lista completa, con cuándo llamar a Chris, está en la guía de trabajo, en <a href="@1">Quién hace qué</a>.',
+'The phase 1 parts, including the 20 µm and 5 µm sediment cartridges, are on the plan page\'s <a href="https://cmiano1.github.io/Dominican-House/water/#buy">buy list</a>.':
+ 'Las piezas de la fase 1, incluidos los cartuchos de sedimento de 20 y 5 µm, están en la <a href="@1">lista de compras</a> de la página del plan.',
+'The recommended drinking water source for phase 3. See <a href="#plan">the plan</a>.':
+ 'La fuente de agua de tomar recomendada para la fase 3. Ver <a href="@1">el plan</a>.',
+'Until the purifier arrives, the alternative to botellón. After that, the fallback when the purifier and the jugs are both out.':
+ 'Hasta que llegue el purificador, la otra opción aparte del botellón. Después, el último recurso cuando no hay ni purificador ni botellones.',
+'The drinking water until the purifier arrives, then the backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.':
+ 'El agua de tomar hasta que llegue el purificador, y después el respaldo para los días de agua turbia, los cambios del purificador y las pruebas que salgan mal. Escoger una marca registrada con el sello intacto.',
+'The pick, phase 3': 'La escogida, fase 3',
+'Now, then backup': 'Ahora, luego respaldo',
+'Now, then emergency': 'Ahora, luego emergencia',
+'Until the purifier arrives, the alternative to botellón. Later, the fallback when the purifier and jugs are both out. <a href="#t-boil">How it works</a>':
+ 'Hasta que llegue el purificador, la otra opción aparte del botellón. Después, el último recurso cuando no hay ni purificador ni botellones. <a href="@1">Cómo funciona</a>',
+# the UVF20 verdict now folds into its comparison card
+'No certification, no published dose.': 'Sin certificación, sin dosis publicada.',
+'Full verdict: it fits the pipes but fails the job': 'Veredicto completo: cabe en los tubos pero no hace el trabajo',
+# next visit: the measurement names and methods of the work guide's record
+'Every number goes in the wall log by the filters. Pressure, kitchen tap flow and line supply are measured the same way every time, as the work guide\'s <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains.':
+ 'Cada número se anota en el registro de la pared, junto a los filtros. La presión, el chorro de la pluma de la cocina y lo que trae la línea se miden siempre igual, como explica el <a href="@1">registro</a> de la guía de trabajo.',
+'<strong>Pressure:</strong> the gauge ahead of the filters, read with all taps closed and with two taps open, once it is in. <span>Decides whether any pressurized option can work.</span>':
+ '<strong>Presión:</strong> se lee el manómetro antes de los filtros con todas las plumas cerradas y con dos plumas abiertas, cuando ya esté puesto. <span>Decide si alguna opción con presión puede funcionar.</span>',
+'<strong>Kitchen tap flow:</strong> fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode. <span>Sets the purifier\'s refill time, and whether a flow-switched UV would ever wake up.</span>':
+ '<strong>Chorro de la pluma de la cocina:</strong> se llena un galón con la pluma de la cocina abierta del todo y se cuentan los segundos. Galones por minuto = 60 ÷ segundos. Se hace en modo Directo y en modo Tinaco. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
+'<strong>Line supply:</strong> the seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span>':
+ '<strong>Lo que trae la línea:</strong> los segundos que tarda en llenarse una cubeta de 5 galones en la entrada del tinaco. Menos de 2.5 minutos quiere decir que la línea mantiene el tinaco lleno. <span>Muestra si el tinaco se mantiene lleno para los días de agua sucia y para las tandas de cloro.</span>',
+'Updated December 5, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.':
+ 'Actualizado el 5 de diciembre de 2026. Precios leídos en las páginas en vivo el 4 y 5 de diciembre de 2026. Las cifras en RD$ son conversiones a RD$61.80 por US$1, salvo cuando una tienda dominicana daba el precio en pesos.',
+# bottom bar
+'Plan': '=', 'Germs': 'Gérmenes', 'Options': 'Opciones', 'Compare': 'Comparar', 'Visit': 'Visita', 'Sections': 'Secciones',
+# names for diagrams, notes and scrolling tables
+'Water path: stream to spin-down screen and sediment cartridges, then to the house taps for washing. In phase 3, kitchen tap water goes through a gravity purifier into a covered container for drinking, cooking and ice. Botellones supply the drinking water now and stay as the backup.':
+ 'Recorrido del agua: del arroyo al prefiltro de malla y a los cartuchos de sedimento, y de ahí a las plumas de la casa para lavar. En la fase 3, el agua de la pluma de la cocina pasa por un purificador por gravedad a un envase tapado para tomar, cocinar y el hielo. Los botellones dan el agua de tomar ahora y quedan de respaldo.',
+'A warning on data sheets': 'Un aviso de las hojas de datos',
+'The layers compared': 'Las capas comparadas',
+'The honest trade': 'El balance honesto',
+}

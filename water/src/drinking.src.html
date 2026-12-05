@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10242b;--mut:#44565d;--paper:#fff;--cal:#f4f7f3;--agua:#0e4f5c;--wat:#bfe0f5;--rule:#c9d3d1;--casa:#f2b632;--tubo:#1e6fd9;--mud:#8a6d3b;--salt:#7f8d93;--bac:#a86200;--vir:#5a45b5;--par:#b0244f;--open:#b42318;--seen:#2c7a4b;--gray:#97a3a8}
+:root{--ink:#10242b;--mut:#44565d;--paper:#fff;--cal:#f4f7f3;--agua:#0e4f5c;--wat:#bfe0f5;--rule:#c9d3d1;--casa:#f2b632;--tubo:#1e6fd9;--mud:#8a6d3b;--salt:#7f8d93;--bac:#a86200;--vir:#5a45b5;--par:#b0244f;--open:#b42318;--seen:#2c7a4b;--gray:#7d898e}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-bottom:72px}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-h1,h2,h3,button,.tag,.tname,.jump a,.mk,th{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1,h2,h3,button,.tag,.tname,.vname,.jump a,.mk,th,.tab{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
 h1{font-size:clamp(38px,9.5vw,56px);line-height:1;font-weight:700;margin:10px 0 14px}
 h1,h2{color:var(--agua)}
 h2{font-size:clamp(29px,6.6vw,36px);line-height:1.06;font-weight:700;margin:0 0 12px}
@@ -43,8 +43,8 @@ a{color:var(--agua);text-decoration-thickness:1.5px;text-underline-offset:2px}
 .jump a:hover{border-color:var(--agua)}
 
 /* sections */
-main section{padding:40px 0 16px;border-bottom:1px solid var(--rule)}
-main section:last-of-type{border-bottom:0}
+main>.wrap>section{padding:40px 0 16px;border-bottom:1px solid var(--rule)}
+main>.wrap>section:last-of-type{border-bottom:0}
 .note{background:var(--paper);border-left:6px solid var(--agua);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
 .note h3{margin-top:0}
 .note p:last-child{margin-bottom:0}
@@ -72,17 +72,17 @@ main section:last-of-type{border-bottom:0}
 .ladder text{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
 .ladder figcaption{padding:12px 14px;border-top:2px solid var(--ink);background:var(--cal);min-height:150px}
 .tally{display:grid;gap:2px;margin-top:8px;font-size:16px}
-.tick{stroke:var(--rule)}.tl{font-size:13px;fill:var(--mut)}.axis{stroke:var(--ink);stroke-width:1.5}
-.it{transition:opacity .3s}.it .bar{fill:currentColor}
+.tick{stroke:var(--rule)}.tl{font-size:14.5px;fill:var(--mut)}.axis{stroke:var(--ink);stroke-width:1.5}
+.it .bar{fill:currentColor;transition:opacity .3s}
 .it.mud{color:var(--mud)}.it.salt{color:var(--salt)}.it.b{color:var(--bac)}.it.v{color:var(--vir)}.it.p{color:var(--par)}
 .it .lab{fill:var(--ink);font-size:15.5px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
-.it.thru{opacity:.26}
+.it.thru .bar{opacity:.26}.it.thru .lab{fill:var(--mut);font-weight:500}
 .it.part .bar{fill-opacity:.35;stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 2}
 .it.caught .lab{font-weight:700}
 .zone{fill:var(--wat);opacity:.6;transform-box:fill-box;transform-origin:50% 0;transition:transform .35s ease}
 .gate{transition:transform .35s ease}
 .gl{stroke:var(--agua);stroke-width:3}.gt{font-size:17px;font-weight:700;fill:var(--agua)}
-.zt{font-size:14px;fill:var(--mut);font-weight:600}
+.zt{font-size:14.5px;fill:var(--mut);font-weight:600}
 
 /* technology entries */
 .grp{font-size:27px;margin:32px 0 2px;padding-bottom:5px;border-bottom:3px solid var(--ink)}
@@ -133,7 +133,7 @@ figure.photo figcaption{font-size:15px;color:var(--mut);margin-top:6px;max-width
 .fails li p,.verdict li p{margin:0}
 .mk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--paper);font-weight:700;font-size:18px;margin-top:1px}
 .mk svg{width:16px;height:16px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ok .mk{background:var(--seen)}.bad .mk{background:var(--open)}.unk .mk{background:var(--gray)}
+.ok .mk{background:var(--seen)}.bad .mk{background:var(--open)}.unk .mk{background:var(--mut)}
 .bottom{border-left:6px solid var(--open);background:var(--paper);padding:12px 16px;border-radius:0 6px 6px 0}
 
 /* compare */
@@ -153,11 +153,8 @@ figure.photo figcaption{font-size:15px;color:var(--mut);margin-top:6px;max-width
 .opt[hidden]{display:none}
 
 /* plan */
-.roles{display:grid;gap:10px;margin:12px 0}
-.role{background:var(--paper);border-left:6px solid var(--agua);padding:11px 15px;border-radius:0 6px 6px 0}
-.role h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:21px;margin:0 0 2px}
-.role p{margin:0}
-.role .when{font-size:15px;color:var(--mut);margin-top:4px}
+.duties{list-style:none;padding:0;margin:12px 0}
+.duties li{background:var(--paper);border-left:6px solid var(--agua);padding:10px 15px;margin:0 0 8px;border-radius:0 6px 6px 0}
 .later-box{border:2px dashed var(--vir);border-radius:6px;padding:12px 16px;margin:18px 0;background:var(--paper)}
 .later-box h3{margin-top:0;color:var(--vir)}
 .later-box p:last-child{margin-bottom:0}
@@ -171,7 +168,7 @@ figure.photo figcaption{font-size:15px;color:var(--mut);margin-top:6px;max-width
 .checks input:checked+label strong{text-decoration:line-through;color:var(--mut)}
 .src{padding-left:20px;font-size:15px}
 .src li{margin:4px 0}
-footer{font-size:14px;color:var(--mut);padding:18px 0 40px}
+footer{font-size:15px;color:var(--mut);padding:18px 0 40px}
 footer p{margin:0 0 6px}
 
 
@@ -179,9 +176,9 @@ footer p{margin:0 0 6px}
 .matrix{border-collapse:separate;border-spacing:3px;font-size:14px;background:transparent;min-width:520px}
 .matrix th{font-size:15px;border:0;padding:4px 6px;text-align:center;vertical-align:bottom;line-height:1.1}
 .matrix th:first-child{text-align:left}
-.matrix td{border:0;padding:6px 4px;text-align:center;border-radius:4px;font-weight:700;font-size:13px}
+.matrix td{border:0;padding:6px 4px;text-align:center;border-radius:4px;font-weight:700;font-size:14px}
 .matrix td:first-child{text-align:left;font-weight:600;font-size:15px;background:transparent;padding-left:0}
-.matrix .y{background:#d6efe0;color:var(--seen)}.matrix .pt{background:#fbe8c4;color:#7a4b00}.matrix .n{background:#eceff0;color:#6b7a80}
+.matrix .y{background:#d6efe0;color:#1d5e37}.matrix .pt{background:#fbe8c4;color:#7a4b00}.matrix .n{background:#eceff0;color:var(--mut)}
 .matrix tr.pick td:first-child{color:var(--agua)}
 .matrixwrap{overflow-x:auto;margin:12px 0}
 .costs{margin:14px 0;padding:12px 14px;background:var(--paper);border:2px solid var(--ink);border-radius:6px}
@@ -190,8 +187,9 @@ footer p{margin:0 0 6px}
 .cr .track{position:relative;height:20px}
 .cr .rng{position:absolute;top:3px;height:14px;border-radius:7px;background:var(--agua)}
 .cr.pick .rng{background:var(--casa);outline:1.5px solid var(--ink)}
-.cr .val{position:absolute;top:0;font-size:13px;white-space:nowrap;color:var(--mut);font-weight:700;line-height:20px}
-.costs .axisnote{font-size:13px;color:var(--mut);margin:8px 0 0}
+.cr .val{position:absolute;top:0;font-size:14px;white-space:nowrap;color:var(--mut);font-weight:700;line-height:20px}
+@media (max-width:380px){.cr{grid-template-columns:minmax(104px,34%) 1fr}.cr.tall .track{height:40px}.cr.tall .val{top:19px;right:1.9%!important}}
+.costs .axisnote{font-size:15px;color:var(--mut);margin:8px 0 0}
 .flow{display:block;width:100%;max-width:560px;height:auto;margin:12px 0}
 .flow text{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
 
@@ -204,9 +202,33 @@ footer p{margin:0 0 6px}
  .tbody dd{margin-top:12px}
  dl.defs{display:grid;grid-template-columns:200px 1fr;column-gap:18px}
  dl.defs dt,dl.defs dd{margin-top:12px}
- .roles{grid-template-columns:1fr 1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zone,.gate,.it,.tname::before{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zone,.gate,.it .bar,.tname::before,.vname::before{transition:none}}
+/* UVF20 verdict, folded into its comparison card */
+details.more{margin:10px 0 0;border-top:1px solid var(--rule);scroll-margin-top:16px}
+details.more summary{list-style:none;cursor:pointer;padding:10px 0 2px}
+details.more summary::-webkit-details-marker{display:none}
+.vname{font-size:20px;font-weight:700;line-height:1.15;color:var(--agua)}
+.vname::before{content:"";display:inline-block;border-left:8px solid var(--agua);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:10px;transform:translateY(-2px);transition:transform .2s}
+details.more[open] .vname::before{transform:translateY(-2px) rotate(90deg)}
+.morebody{padding:4px 0 2px}
+.morebody .verdict{margin:10px 0}
+.morebody .bottom{margin:0;border:1px solid var(--rule);border-left:6px solid var(--open)}
+
+/* scrolling tables can be reached and scrolled by keyboard */
+.tablewrap:focus-visible,.matrixwrap:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+
+/* bottom bar, as on the plan and work pages */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(5,1fr) 50px}
+.tab{color:#fff;text-decoration:none;text-align:center;font-size:1.1rem;font-weight:600;padding:13px 2px 15px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap;overflow:hidden}
+.tab:first-child{border-left:0}
+.tab:focus-visible,.tab.lg:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+.tab.lg{border:0;border-left:1px solid rgba(255,255,255,.25);background:var(--ink);cursor:pointer;padding:6px 0 8px;display:grid;gap:2px;align-content:center;justify-items:center;font-size:.95rem;line-height:1}
+.tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
+.tab.lg span.on{background:var(--casa);color:var(--ink)}
+html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
+@media (max-width:360px){.tab,html:lang(es) a.tab{font-size:.9rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
+.i18n-wait .tabs,.i18n-wait footer{visibility:hidden}
 /*site*//*/site*/
 </style>
 </head>
@@ -219,31 +241,99 @@ footer p{margin:0 0 6px}
 <symbol id="gp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" stroke-width="1.6"/><circle cx="9.4" cy="10" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/><circle cx="14.6" cy="10.8" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/><circle cx="11.6" cy="14.9" r="1.7" fill="#fff" fill-opacity="1" stroke="none"/></symbol>
 </svg>
 
-<header class="hero"><div class="wrap">
+<main>
+<div class="hero"><div class="wrap">
 <h1>Treat the water people drink, not the whole house</h1>
-<p class="lede">How each kind of water treatment works, what it stops, how it fails and what it costs, and why a simple gravity purifier is the right first step for the house at Los Mogotes.</p>
+<p class="lede">How each kind of water treatment works, what it stops, how it fails and what it costs, and why a simple gravity purifier is the right pick for the house at Los Mogotes.</p>
 
 <div class="answer">
  <div class="move">
   <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h16a8 8 0 0 1 8 8v3"/><path d="M16 20v-7M10 13h12"/><path class="w" d="M32 37.5c0 2.6-1.8 4.2-1.8 4.2s-1.8-1.6-1.8-4.2 1.8-4.6 1.8-4.6 1.8 2 1.8 4.6z" stroke-width="2"/><path class="x" d="M6 42L42 6"/></svg>
-  <p><strong>Tap water is for washing.</strong>Nothing from the tap goes in a mouth or an ice tray.</p>
- </div>
- <div class="move">
-  <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="w" d="M12 4h24l-3 12H15z"/><path d="M24 16v5"/><rect class="pa" x="19" y="21" width="10" height="12" rx="3"/><path class="thin" d="M21 25h6M21 29h6"/><path d="M24 33v3"/><rect class="pa" x="13" y="37" width="22" height="8" rx="2"/></svg>
-  <p><strong>A gravity purifier makes the drinking water.</strong>One unit in the kitchen supplies drinking, coffee, cooking and ice water. It needs no power and no pressure.</p>
+  <p><strong>Starting now, tap water is for washing.</strong>Nothing from the tap goes in a mouth or an ice tray. Labels on the taps and the freezer say so.</p>
  </div>
  <div class="move">
   <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="3" width="8" height="6" rx="1"/><path class="w" d="M15 11q-5 2-5 7v20q0 6 6 6h16q6 0 6-6V18q0-5-5-7z"/><path class="thin" d="M10 25h28M10 33h28"/></svg>
-  <p><strong>Botellones are the backup.</strong>They cover muddy days and purifier swaps. A germ test on each visit proves the purifier is working.</p>
+  <p><strong>Drink and make ice from botellón.</strong>Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled.</p>
+ </div>
+ <div class="move">
+  <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="w" d="M12 4h24l-3 12H15z"/><path d="M24 16v5"/><rect class="pa" x="19" y="21" width="10" height="12" rx="3"/><path class="thin" d="M21 25h6M21 29h6"/><path d="M24 33v3"/><rect class="pa" x="13" y="37" width="22" height="8" rx="2"/></svg>
+  <p><strong>In phase 3, a gravity purifier makes the drinking water.</strong>One unit in the kitchen supplies drinking, coffee, cooking and ice water, with no power and no pressure. Botellones stay as the backup, and a germ test on each visit proves the purifier works.</p>
  </div>
 </div>
 
 <nav class="jump" aria-label="On this page">
-<a href="#germs">The germs</a><a href="#ladder">Size ladder</a><a href="#tech">How each one works</a><a href="#labels">Reading the labels</a><a href="#farm">Why this farm is different</a><a href="#uvf20">The iSpring UVF20</a><a href="#compare">All options</a><a href="#plan">The plan</a><a href="#house">Whole house</a><a href="#checks">Next visit</a><a href="#words">Words to know</a>
+<a href="#plan">The plan</a><a href="#germs">The germs</a><a href="#ladder">Size ladder</a><a href="#tech">How each one works</a><a href="#labels">Reading the labels</a><a href="#farm">Why this farm is different</a><a href="#compare">All options</a><a href="#house">Whole house</a><a href="#checks">Next visit</a><a href="#words">Words to know</a>
 </nav>
-</div></header>
+</div></div>
 
-<main class="wrap">
+<div class="wrap">
+
+<section id="plan">
+<h2>The plan: the rule now, a purifier in phase 3</h2>
+<h3>The rule, starting now</h3>
+<p>Nothing from the tap goes in a mouth or an ice tray. Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled.</p>
+<p>A label on each tap says <span class="es" lang="es">"NO PARA TOMAR NI PARA HIELO"</span>, and one on the freezer says <span class="es" lang="es">"HIELO SOLO CON AGUA DE BOTELLÓN"</span>. Tap water stays for washing, showers and dishes, as in most Dominican homes. The habit that has to change is the ice.</p>
+<h3>Where the water goes</h3>
+<svg class="flow" viewBox="0 0 360 300" role="img" aria-label="Water path: stream to spin-down screen and sediment cartridges, then to the house taps for washing. In phase 3, kitchen tap water goes through a gravity purifier into a covered container for drinking, cooking and ice. Botellones supply the drinking water now and stay as the backup.">
+<g stroke="#10242b" stroke-width="2" fill="#fff">
+<rect x="4" y="8" width="104" height="48" rx="6" fill="#bfe0f5"/>
+<rect x="128" y="8" width="104" height="48" rx="6"/>
+<rect x="252" y="8" width="104" height="48" rx="6"/>
+<rect x="4" y="120" width="164" height="58" rx="6" fill="#eceff0"/>
+<rect x="192" y="120" width="164" height="58" rx="6" fill="#f2b632"/>
+<rect x="192" y="236" width="164" height="58" rx="6" fill="#d6efe0"/>
+<rect x="4" y="236" width="164" height="58" rx="6" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#1e6fd9" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M108 32h18M232 32h18"/><path d="M304 56v30H86v32M274 86v32"/><path d="M274 178v56"/>
+</g>
+<path d="M168 265h22" stroke="#44565d" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+<g font-size="16" font-weight="700" fill="#10242b" text-anchor="middle">
+<text x="56" y="29">Stream</text><text x="56" y="47" font-size="14.5" font-weight="500" fill="#44565d">gravity line</text>
+<text x="180" y="29">Spin-down</text><text x="180" y="47" font-size="14.5" font-weight="500" fill="#44565d">grit out</text>
+<text x="304" y="29">20 + 5 µm</text><text x="304" y="47" font-size="14.5" font-weight="500" fill="#44565d">silt out</text>
+<text x="86" y="144">House taps</text><text x="86" y="164" font-size="14.5" font-weight="500" fill="#44565d">washing, showers</text>
+<text x="274" y="144">Gravity purifier</text><text x="274" y="164" font-size="14.5" font-weight="500">phase 3, no power</text>
+<text x="274" y="260">Covered container</text><text x="274" y="280" font-size="14.5" font-weight="500" fill="#1d5e37">drink, cook, ice</text>
+<text x="86" y="260">Botellón</text><text x="86" y="280" font-size="14.5" font-weight="500" fill="#44565d">now, then backup</text>
+</g>
+<text x="96" y="108" font-size="14.5" fill="#b42318" font-weight="700">not for drinking</text>
+</svg>
+<h3>The purifier, in phase 3</h3>
+<p>One spot in the kitchen supplies all drinking, coffee, cooking and ice water. Buy a LifeStraw Community and a spare cartridge once they're back in stock. Until then, run two LifeStraw Family units side by side, which doubles the output and keeps one working while the other is cleaned. Check that the Family you buy is the 1.0 model WHO tested; the 2.0 earned two stars. Collect the clean water in a covered container with a tap, and never dip into it (<a href="https://www.cdc.gov/ncezid/dfwed/PDFs/Ceramic_2011-final-508c.pdf">CDC</a>).</p>
+<h3>The filter station's real job</h3>
+<p>Water runs through the brass spin-down pre-filter, about 500 µm, then three housings: a 20 µm sediment cartridge, then a 5 µm, then carbon for taste only. They protect the fixtures and slow purifier clogging, but none of them makes the water safe to drink. When the stream runs muddy, the house runs from the tinaco, and drinking water comes from botellones. The setup, and when each cartridge is swapped, is in the work guide's <a href="https://cmiano1.github.io/Dominican-House/water/work.html#station">filter station</a> section.</p>
+
+<h3>Who does what</h3>
+<ul class="duties">
+<li><strong>Everyone at the house:</strong> follows the rule, and drinks and makes ice only from botellón, later from the purifier.</li>
+<li><strong>Groundskeeper:</strong> once the purifier is in, fills it every morning and backwashes it when it slows. Swaps the sediment cartridges using the station card.</li>
+<li><strong>Project lead (Chris):</strong> the purifier's parts, and the E. coli tests on each visit.</li>
+</ul>
+<p>The full list, with when to call Chris, is in the work guide under <a href="https://cmiano1.github.io/Dominican-House/water/work.html#roles">Who does what</a>.</p>
+
+<h3 id="buyH">What to buy</h3>
+<section class="tablewrap" tabindex="0" aria-labelledby="buyH"><table>
+<thead><tr><th>Item</th><th class="num">USD</th><th class="num">≈RD$</th></tr></thead>
+<tbody>
+<tr><td>Two <a href="https://www.lifestraw.com/products/lifestraw-family">LifeStraw Family</a> units</td><td class="num">138.18</td><td class="num">8,540</td></tr>
+<tr><td>Or one <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a> plus a spare cartridge, both out of stock now</td><td class="num">473.95</td><td class="num">29,290</td></tr>
+<tr><td>E. coli presence/absence test, <a href="https://www.battlbox.com/collections/all/products/aquagenx-alert-water-testing-kit-e-coli-total-coliform-test">Aquagenx</a>, per kit</td><td class="num">21.99</td><td class="num">1,359</td></tr>
+<tr><td>Or a <a href="https://www.fondriest.com/hach-presence-absence-broth-mug-ampules.htm">Hach 25-test pack</a>, which also needs a long-wave UV lamp</td><td class="num">165.00</td><td class="num">10,197</td></tr>
+<tr><td>Hand pump for the backup botellón, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">Jumbo</a></td><td class="num">5.66</td><td class="num">350 store price</td></tr>
+</tbody></table></section>
+<p>The phase 1 parts, including the 20 µm and 5 µm sediment cartridges, are on the plan page's <a href="https://cmiano1.github.io/Dominican-House/water/#buy">buy list</a>.</p>
+<p>Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 for each backup jug. That matches or beats buying only botellones.</p>
+<p>Getting it there: two Family units fit under the US$200 courier exemption once you register in Aduanas' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).</p>
+
+<h3>How the plan fails</h3>
+<p>Mostly where people can see it. A clogging membrane slows and a backwash restores it, and the Community stops at the end of its life. Night outages don't touch it. The two silent risks are a broken fiber, which the visit tests catch, and a slipping routine, which the labels, the rule and the log catch.</p>
+
+<div class="later-box">
+<h3>Later, if needed</h3>
+<p>If the log shows the routine slipping, or the household needs more water than the purifier makes, add a dedicated kitchen drinking tap: 5 µm sediment, then a cyst-rated block, then a Class A UV such as the AquiSense Deca 30C, wired so a valve opens only while the UV reports it's working. The purifier stays as the outage backup, so the house has two independent barriers.</p>
+</div>
+</section>
 
 <section id="germs">
 <h2>Three kinds of germs, three different problems</h2>
@@ -268,8 +358,8 @@ footer p{margin:0 0 6px}
  <p>These set the bar. Young calves shed them in huge numbers. Cryptosporidium shrugs off chlorine: killing it takes 20 ppm held for almost 13 hours, far beyond anything drinkable (<a href="https://nj.gov/health/ceohs/documents/phss/hyperchlorination-to-kill-crypto-when-chlorine-stabilizer-is-not-in-the-water.pdf">CDC guidance</a>). It also survives freezing, so ice made from tap water isn't safe. The good news: UV kills it easily in clear water, and fine filters catch it because it is relatively large.</p>
 </div>
 
-<aside class="note warn">
-<h3>Rain stacks the risks</h3>
+<aside class="note warn" aria-labelledby="rainH">
+<h3 id="rainH">Rain stacks the risks</h3>
 <p>Rain washes manure into the stream and clouds the water at the same time. Cloudy water hides germs from UV light and uses up chlorine. Water only looks hazy at about 4 NTU, while UV and chlorine work best under 1 NTU, so "looks clear" is not proof. In a study of US waterborne outbreaks from 1948 to 1994, half followed unusually heavy rain (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1446745">Curriero 2001</a>).</p>
 </aside>
 </section>
@@ -350,7 +440,7 @@ footer p{margin:0 0 6px}
 <dt>Needs</dt><dd>No power and no pressure. Someone fills it, and muddy water makes it clog sooner.</dd>
 <dt>How it fails</dt><dd class="f seen"><b>Visibly.</b> It slows as it clogs, and the Community simply stops flowing at the end of its life. One silent risk remains: a broken fiber, which a germ test catches.</dd>
 <dt>Cost</dt><dd><a href="https://www.lifestraw.com/products/lifestraw-family">LifeStraw Family</a>, US$69.09 (≈RD$4,270), good for about 18,000 L (4,755 gal). <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a>, US$399 (≈RD$24,658), about 100,000 L, out of stock now. Under-sink membranes such as the Waterdrop TSU-W make no germ claims at all.</dd>
-<dt>Fit here</dt><dd>The recommended drinking water source. See <a href="#plan">the plan</a>.</dd>
+<dt>Fit here</dt><dd>The recommended drinking water source for phase 3. See <a href="#plan">the plan</a>.</dd>
 </dl></div>
 </details>
 
@@ -377,7 +467,7 @@ footer p{margin:0 0 6px}
 <dt>Needs</dt><dd>A stove, gas, a pot, and time to cool. Store the cooled water covered.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Silently.</b> A skipped or short boil looks exactly the same.</dd>
 <dt>Cost</dt><dd>The gas.</dd>
-<dt>Fit here</dt><dd>The fallback if the purifier and the jugs are both unavailable.</dd>
+<dt>Fit here</dt><dd>Until the purifier arrives, the alternative to botellón. After that, the fallback when the purifier and the jugs are both out.</dd>
 </dl></div>
 </details>
 
@@ -428,7 +518,7 @@ footer p{margin:0 0 6px}
 <dt>Needs</dt><dd>Delivery, storage out of the sun, and lifting a 41.7 lb (18.9 kg) jug, or a pump.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Half visibly.</b> An empty jug is obvious. A bad batch is invisible.</dd>
 <dt>Cost</dt><dd>About RD$110 to 115 a jug (US$1.78 to 1.86) at colmados (<a href="https://ensegundos.do/2025/05/12/botellon-de-agua-aumenta-a-rd115">En Segundos</a>). RD$4,800 to 11,040 (US$78 to 179) a year for two people. Hand pump, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">RD$350 at Jumbo</a>. Bottom-load cooler, <a href="https://jumbo.com.do/electro-hogar/refrigeracion/dispensadores-de-agua">RD$15,295 to 17,995</a>.</dd>
-<dt>Fit here</dt><dd>The backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.</dd>
+<dt>Fit here</dt><dd>The drinking water until the purifier arrives, then the backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.</dd>
 </dl></div>
 </details>
 </section>
@@ -436,9 +526,9 @@ footer p{margin:0 0 6px}
 <section id="labels">
 <h2>Reading the labels</h2>
 <p>A box that says "kills 99.99%" doesn't say of what, or at what flow. Certifications do. Two ideas unlock all of them.</p>
-<h3>What "log" means</h3>
+<h3 id="logH">What "log" means</h3>
 <p>Each log removes 90% of what's left. Four logs means one germ in 10,000 gets through.</p>
-<div class="tablewrap"><table>
+<section class="tablewrap" tabindex="0" aria-labelledby="logH"><table>
 <thead><tr><th>Rating</th><th>Removes</th><th>Gets through</th><th aria-hidden="true"></th></tr></thead>
 <tbody>
 <tr><td>1-log</td><td>90%</td><td>1 in 10</td><td aria-hidden="true"><span class="bar10" style="width:80px"></span></td></tr>
@@ -446,7 +536,7 @@ footer p{margin:0 0 6px}
 <tr><td>3-log</td><td>99.9%</td><td>1 in 1,000</td><td aria-hidden="true"><span class="bar10" style="width:40px"></span></td></tr>
 <tr><td>4-log</td><td>99.99%</td><td>1 in 10,000</td><td aria-hidden="true"><span class="bar10" style="width:20px"></span></td></tr>
 <tr><td>5-log</td><td>99.999%</td><td>1 in 100,000</td><td aria-hidden="true"><span class="bar10" style="width:6px"></span></td></tr>
-</tbody></table></div>
+</tbody></table></section>
 <h3>The ratings worth knowing</h3>
 <dl class="defs">
 <dt>NSF/ANSI 42</dt><dd>Taste, odor and chlorine. Says nothing about germs.</dd>
@@ -457,7 +547,7 @@ footer p{margin:0 0 6px}
 <dt>NSF P231</dt><dd>Purifiers: 6-log bacteria, 4-log viruses, 3-log cysts. Only four products are listed, all single-tap units (<a href="https://info.nsf.org/Certified/DWTU/Listings.asp?Standard=P231">NSF list</a>).</dd>
 <dt>WHO three stars</dt><dd>WHO's top household rating: at least 4-log bacteria, 5-log viruses and 4-log parasites, tested independently. LifeStraw Community and Family 1.0 have it, Family 2.0 got two stars, and no ceramic filter scored above one.</dd>
 </dl>
-<aside class="note">
+<aside class="note" aria-label="A warning on data sheets">
 <p>One warning appears on nearly every NSF 42, 53 and 58 data sheet: don't use it on water that is microbiologically unsafe without disinfection before or after (<a href="https://aquasana.com/on/demandware.static/-/Sites-aquasana-Library/default/PDF/AQ-SFRO_Performance_Data.pdf">example</a>). A filter's claims alone don't make stream water safe.</p>
 </aside>
 </section>
@@ -484,30 +574,13 @@ footer p{margin:0 0 6px}
 <p>Two older residents, a groundskeeper who handles simple tasks, and an owner who visits. Modeling shows that slipping from 100% to 90% use of treated water can erase up to 96% of the health benefit (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3346738">Brown and Clasen 2012</a>). A plan people follow every time beats a stronger device they use most of the time.</p>
 </section>
 
-<section id="uvf20">
-<h2>The iSpring UVF20 fits the pipes but fails the job</h2>
-<p class="price"><a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> at Tractor Supply. Not sold in the DR.</p>
-<ul class="verdict">
-<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Pressure.</strong> Rated to 80 psi on Home Depot's listing and 115 psi in the manual. The house runs about 50 to 64.</p></li>
-<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99.</p></li>
-<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Certification.</strong> None. Home Depot lists "No Certifications or Listings," and iSpring isn't on NSF's UV list.</p></li>
-<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Dose.</strong> Not published. The only claim is 99.99% of E. coli at up to 6.6 gpm. From its stated light output, the most it could deliver at its 12 gpm rating is about 15 mJ/cm², below even Class B. That ceiling is our estimate, and real units deliver less.</p></li>
-<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Warnings.</strong> Blue on standby, green while treating, red and a buzzer only when the LED wears out. No UV sensor, no low-UV alarm, and no way to close a valve (<a href="https://drive.google.com/file/d/1Kj1MqzcYQXU1qm8CZg2FjagKt6G64oXC/view">manual</a>).</p></li>
-<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Night outages.</strong> It's sold for well water, where an outage also stops the pump. Here it goes dark while gravity keeps pushing untreated water through.</p></li>
-<li class="unk"><span class="mk" role="img" aria-label="Unknown">?</span><p><strong>Trickles.</strong> The flow that wakes it isn't published. Its smaller sibling needs about 0.4 gpm, and below that water passes untreated while the light shows normal standby.</p></li>
-<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Location.</strong> Rated for indoor use. The station is on a sunny outside wall.</p></li>
-<li class="unk"><span class="mk" role="img" aria-label="Caution">?</span><p><strong>Life and warranty.</strong> The LED is rated 8,000 hours and can't be replaced. With the sprinklers and hose on the same line, that could mean a new unit in about four years. One-year warranty, and iSpring's UV warranty covers potable water only.</p></li>
-</ul>
-<p class="bottom"><strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.</p>
-</section>
-
 <section id="compare">
 <h2>All options compared</h2>
-<h3>At a glance</h3>
+<h3 id="glanceH">At a glance</h3>
 <p class="small">Green is yes, amber is partly or unproven, gray is no. Swipe sideways on a phone.</p>
-<div class="matrixwrap"><table class="matrix"><thead><tr><th>Option</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>No electricity</th><th>Fails visibly</th></tr></thead><tbody><tr class="pick"><td>Gravity membrane (LifeStraw)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Boiling</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Botellón</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Chlorine batches</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Cyst-rated block</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>P231 purifier</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Under-sink ultrafilter</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Reverse osmosis</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td><td class="pt">Partly</td></tr><tr><td>Mercury UV, Class A</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class A (Deca 30C)</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class B (Acuva)</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>iSpring UVF20</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="n">No</td></tr></tbody></table></div>
+<section class="matrixwrap" tabindex="0" aria-labelledby="glanceH"><table class="matrix"><thead><tr><th>Option</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>No electricity</th><th>Fails visibly</th></tr></thead><tbody><tr class="pick"><td>Gravity membrane (LifeStraw)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Boiling</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Botellón</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Chlorine batches</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Cyst-rated block</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>P231 purifier</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Under-sink ultrafilter</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Reverse osmosis</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td><td class="pt">Partly</td></tr><tr><td>Mercury UV, Class A</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class A (Deca 30C)</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class B (Acuva)</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>iSpring UVF20</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="n">No</td></tr></tbody></table></section>
 <h3>First-year cost, in US dollars</h3>
-<div class="costs" role="img" aria-label="First-year cost by option, from gas only for boiling to 2,500 to 4,120 dollars for mercury UV"><div class="cr"><span class="nm">Boiling</span><span class="track"><span class="rng" style="left:0.0%;width:1.6%"></span><span class="val" style="left:3.1%">gas only</span></span></div><div class="cr"><span class="nm">Botellón</span><span class="track"><span class="rng" style="left:2.0%;width:2.4%"></span><span class="val" style="left:5.9%">$85–185</span></span></div><div class="cr pick"><span class="nm">Two LifeStraw Family</span><span class="track"><span class="rng" style="left:3.7%;width:1.6%"></span><span class="val" style="left:6.8%">$155–165</span></span></div><div class="cr"><span class="nm">Chlorine batches</span><span class="track"><span class="rng" style="left:1.4%;width:4.5%"></span><span class="val" style="left:7.5%">$60–250</span></span></div><div class="cr"><span class="nm">Under-sink ultrafilter</span><span class="track"><span class="rng" style="left:6.9%;width:1.6%"></span><span class="val" style="left:10.0%">$289</span></span></div><div class="cr"><span class="nm">Cyst-rated block</span><span class="track"><span class="rng" style="left:4.5%;width:3.6%"></span><span class="val" style="left:9.6%">$190–340</span></span></div><div class="cr"><span class="nm">iSpring UVF20</span><span class="track"><span class="rng" style="left:7.4%;width:1.6%"></span><span class="val" style="left:10.5%">$310</span></span></div><div class="cr"><span class="nm">Reverse osmosis</span><span class="track"><span class="rng" style="left:11.7%;width:2.3%"></span><span class="val" style="left:15.4%">$490–585</span></span></div><div class="cr"><span class="nm">Acuva (Class B)</span><span class="track"><span class="rng" style="left:14.3%;width:1.6%"></span><span class="val" style="left:17.4%">$600</span></span></div><div class="cr"><span class="nm">Deca 30C (Class A)</span><span class="track"><span class="rng" style="left:16.7%;width:2.4%"></span><span class="val" style="left:20.5%">$700+</span></span></div><div class="cr"><span class="nm">P231 purifier</span><span class="track"><span class="rng" style="left:21.4%;width:10.4%"></span><span class="val" style="left:33.3%">$900–1,335+</span></span></div><div class="cr"><span class="nm">Mercury UV, Class A</span><span class="track"><span class="rng" style="left:59.5%;width:38.6%"></span><span class="val" style="right:42%">$2,500–4,120</span></span></div>
+<div class="costs" role="img" aria-label="First-year cost by option, from gas only for boiling to 2,500 to 4,120 dollars for mercury UV"><div class="cr"><span class="nm">Boiling</span><span class="track"><span class="rng" style="left:0.0%;width:1.6%"></span><span class="val" style="left:3.1%">gas only</span></span></div><div class="cr"><span class="nm">Botellón</span><span class="track"><span class="rng" style="left:2.0%;width:2.4%"></span><span class="val" style="left:5.9%">$85–185</span></span></div><div class="cr pick"><span class="nm">Two LifeStraw Family</span><span class="track"><span class="rng" style="left:3.7%;width:1.6%"></span><span class="val" style="left:6.8%">$155–165</span></span></div><div class="cr"><span class="nm">Chlorine batches</span><span class="track"><span class="rng" style="left:1.4%;width:4.5%"></span><span class="val" style="left:7.5%">$60–250</span></span></div><div class="cr"><span class="nm">Under-sink ultrafilter</span><span class="track"><span class="rng" style="left:6.9%;width:1.6%"></span><span class="val" style="left:10.0%">$289</span></span></div><div class="cr"><span class="nm">Cyst-rated block</span><span class="track"><span class="rng" style="left:4.5%;width:3.6%"></span><span class="val" style="left:9.6%">$190–340</span></span></div><div class="cr"><span class="nm">iSpring UVF20</span><span class="track"><span class="rng" style="left:7.4%;width:1.6%"></span><span class="val" style="left:10.5%">$310</span></span></div><div class="cr"><span class="nm">Reverse osmosis</span><span class="track"><span class="rng" style="left:11.7%;width:2.3%"></span><span class="val" style="left:15.4%">$490–585</span></span></div><div class="cr"><span class="nm">Acuva (Class B)</span><span class="track"><span class="rng" style="left:14.3%;width:1.6%"></span><span class="val" style="left:17.4%">$600</span></span></div><div class="cr"><span class="nm">Deca 30C (Class A)</span><span class="track"><span class="rng" style="left:16.7%;width:2.4%"></span><span class="val" style="left:20.5%">$700+</span></span></div><div class="cr"><span class="nm">P231 purifier</span><span class="track"><span class="rng" style="left:21.4%;width:10.4%"></span><span class="val" style="left:33.3%">$900–1,335+</span></span></div><div class="cr tall"><span class="nm">Mercury UV, Class A</span><span class="track"><span class="rng" style="left:59.5%;width:38.6%"></span><span class="val" style="right:42%">$2,500–4,120</span></span></div>
 <p class="axisnote">Purchase plus one year of parts, our estimate from the prices on this page. Bars run from $0 at left to about $4,200 at right. Two LifeStraw Family units are in yellow.</p></div>
 <h3>Every option, in detail</h3>
 <p>Turn on the filters that matter most to see which options are left.</p>
@@ -520,24 +593,24 @@ footer p{margin:0 0 6px}
 <p class="count" id="optCount" aria-live="polite"></p>
 
 <article class="opt v-pick" data-nopower="1" data-proven="1" data-visible="1" data-dr="0">
-<header><h3>Gravity membrane purifier</h3><span class="tag pick">The pick</span></header>
+<header><h3>Gravity membrane purifier</h3><span class="tag pick">The pick, phase 3</span></header>
 <div class="meta"><span class="gtrio" data-g="fff"></span><span>Catches germs. LifeStraw Family or Community.</span></div>
 <dl class="facts"><dt>Upfront</dt><dd>Family US$69.09 (≈RD$4,270) each. Community US$399 (≈RD$24,658), out of stock.</dd><dt>Yearly</dt><dd>About US$15 to 25</dd><dt>Needs</dt><dd>No power, no pressure. Daily filling.</dd><dt>Fails</dt><dd>Slows or stops, so people notice.</dd></dl>
 <p class="fit">WHO's top rating against all three groups. <a href="#t-membrane">How it works</a></p>
 </article>
 
 <article class="opt v-backup" data-nopower="1" data-proven="0" data-visible="0" data-dr="1">
-<header><h3>Botellón delivery</h3><span class="tag backup">Backup</span></header>
+<header><h3>Botellón delivery</h3><span class="tag backup">Now, then backup</span></header>
 <div class="meta"><span class="gtrio" data-g="ppp"></span><span>Swaps the water.</span></div>
 <dl class="facts"><dt>Upfront</dt><dd>Hand pump RD$350 (US$5.66)</dd><dt>Yearly</dt><dd>RD$4,800 to 11,040 (US$78 to 179)</dd><dt>Needs</dt><dd>Delivery, and a pump or strong arms</dd><dt>Fails</dt><dd>An empty jug is obvious. A bad batch is invisible.</dd></dl>
 <p class="fit">Only as safe as the bottler. <a href="#t-botellon">How it works</a></p>
 </article>
 
 <article class="opt v-backup" data-nopower="1" data-proven="1" data-visible="0" data-dr="1">
-<header><h3>Boiling</h3><span class="tag backup">Emergency</span></header>
+<header><h3>Boiling</h3><span class="tag backup">Now, then emergency</span></header>
 <div class="meta"><span class="gtrio" data-g="fff"></span><span>Disables germs.</span></div>
 <dl class="facts"><dt>Upfront</dt><dd>Nothing</dd><dt>Yearly</dt><dd>The gas</dd><dt>Needs</dt><dd>A stove and time to cool</dd><dt>Fails</dt><dd>A skipped boil looks the same.</dd></dl>
-<p class="fit">The fallback when the purifier and jugs are both out. <a href="#t-boil">How it works</a></p>
+<p class="fit">Until the purifier arrives, the alternative to botellón. Later, the fallback when the purifier and jugs are both out. <a href="#t-boil">How it works</a></p>
 </article>
 
 <article class="opt v-later" data-nopower="0" data-proven="1" data-visible="1" data-dr="0">
@@ -558,7 +631,25 @@ footer p{margin:0 0 6px}
 <header><h3>iSpring UVF20, whole-house LED UV</h3><span class="tag no">Not for drinking</span></header>
 <div class="meta"><span class="gtrio" data-g="ppp"></span><span>Disables germs, unproven.</span></div>
 <dl class="facts"><dt>Upfront</dt><dd>US$309.99 (≈RD$19,157)</dd><dt>Yearly</dt><dd>No parts. A new unit every 4 to 11 years.</dd><dt>Needs</dt><dd>23 W while flowing. Indoors.</dd><dt>Fails</dt><dd>Dark and silent in outages, trickles and muddy water.</dd></dl>
-<p class="fit">No certification, no published dose. <a href="#uvf20">Full verdict</a></p>
+<p class="fit">No certification, no published dose.</p>
+<details class="more" id="uvf20">
+<summary><span class="vname">Full verdict: it fits the pipes but fails the job</span></summary>
+<div class="morebody">
+<p class="price"><a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> at Tractor Supply. Not sold in the DR.</p>
+<ul class="verdict">
+<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Pressure.</strong> Rated to 80 psi on Home Depot's listing and 115 psi in the manual. The house runs about 50 to 64.</p></li>
+<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99.</p></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Certification.</strong> None. Home Depot lists "No Certifications or Listings," and iSpring isn't on NSF's UV list.</p></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Dose.</strong> Not published. The only claim is 99.99% of E. coli at up to 6.6 gpm. From its stated light output, the most it could deliver at its 12 gpm rating is about 15 mJ/cm², below even Class B. That ceiling is our estimate, and real units deliver less.</p></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Warnings.</strong> Blue on standby, green while treating, red and a buzzer only when the LED wears out. No UV sensor, no low-UV alarm, and no way to close a valve (<a href="https://drive.google.com/file/d/1Kj1MqzcYQXU1qm8CZg2FjagKt6G64oXC/view">manual</a>).</p></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Night outages.</strong> It's sold for well water, where an outage also stops the pump. Here it goes dark while gravity keeps pushing untreated water through.</p></li>
+<li class="unk"><span class="mk" role="img" aria-label="Unknown">?</span><p><strong>Trickles.</strong> The flow that wakes it isn't published. Its smaller sibling needs about 0.4 gpm, and below that water passes untreated while the light shows normal standby.</p></li>
+<li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Location.</strong> Rated for indoor use. The station is on a sunny outside wall.</p></li>
+<li class="unk"><span class="mk" role="img" aria-label="Caution">?</span><p><strong>Life and warranty.</strong> The LED is rated 8,000 hours and can't be replaced. With the sprinklers and hose on the same line, that could mean a new unit in about four years. One-year warranty, and iSpring's UV warranty covers potable water only.</p></li>
+</ul>
+<p class="bottom"><strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.</p>
+</div>
+</details>
 </article>
 
 <article class="opt v-no" data-nopower="0" data-proven="0" data-visible="0" data-dr="0">
@@ -611,79 +702,15 @@ footer p{margin:0 0 6px}
 </article>
 </section>
 
-<section id="plan">
-<h2>The plan: one rule, one purifier, jugs as backup</h2>
-<h3>Where the water goes</h3>
-<svg class="flow" viewBox="0 0 360 300" role="img" aria-label="Water path: stream to spin-down screen and sediment cartridges, then to the house taps for washing. In the kitchen, tap water goes through the gravity purifier into a covered container for drinking, coffee, cooking and ice. Botellones are the backup.">
-<g stroke="#10242b" stroke-width="2" fill="#fff">
-<rect x="10" y="10" width="100" height="44" rx="6" fill="#bfe0f5"/>
-<rect x="130" y="10" width="100" height="44" rx="6"/>
-<rect x="250" y="10" width="100" height="44" rx="6"/>
-<rect x="10" y="118" width="150" height="56" rx="6" fill="#eceff0"/>
-<rect x="200" y="118" width="150" height="56" rx="6" fill="#f2b632"/>
-<rect x="200" y="232" width="150" height="56" rx="6" fill="#d6efe0"/>
-<rect x="10" y="232" width="150" height="56" rx="6" stroke-dasharray="5 4"/>
-</g>
-<g stroke="#1e6fd9" stroke-width="4" fill="none" stroke-linecap="round">
-<path d="M110 32h18M230 32h18"/><path d="M300 54v30H85v32M300 84v32"/><path d="M275 174v56"/>
-</g>
-<path d="M160 260h36" stroke="#44565d" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
-<g font-size="15" font-weight="700" fill="#10242b" text-anchor="middle">
-<text x="60" y="30">Stream</text><text x="60" y="46" font-size="12" font-weight="500" fill="#44565d">gravity line</text>
-<text x="180" y="30">Spin-down</text><text x="180" y="46" font-size="12" font-weight="500" fill="#44565d">grit out</text>
-<text x="300" y="30">20 + 5 µm</text><text x="300" y="46" font-size="12" font-weight="500" fill="#44565d">silt out</text>
-<text x="85" y="142">House taps</text><text x="85" y="160" font-size="12" font-weight="500" fill="#44565d">washing, showers, dishes</text>
-<text x="275" y="142">Gravity purifier</text><text x="275" y="160" font-size="12" font-weight="500" fill="#10242b">germs out, no power</text>
-<text x="275" y="256">Covered container</text><text x="275" y="274" font-size="12" font-weight="500" fill="#2c7a4b">drink, coffee, cook, ice</text>
-<text x="85" y="256">Botellón</text><text x="85" y="274" font-size="12" font-weight="500" fill="#44565d">backup on muddy days</text>
-</g>
-<text x="92" y="104" font-size="12" fill="#b42318" font-weight="700">not for drinking</text>
-</svg>
-<h3>The rule</h3>
-<p>Nothing from the tap goes in a mouth or an ice tray. Label the taps <span class="es" lang="es">"NO PARA TOMAR NI PARA HIELO"</span>. Tap water stays for washing, showers and dishes, as in most Dominican homes. The habit that has to change is the ice.</p>
-<h3>The purifier</h3>
-<p>One spot in the kitchen supplies all drinking, coffee, cooking and ice water. Buy a LifeStraw Community and a spare cartridge once they're back in stock. Until then, run two LifeStraw Family units side by side, which doubles the output and keeps one working while the other is cleaned. Check that the Family you buy is the 1.0 model WHO tested; the 2.0 earned two stars. Collect the clean water in a covered container with a tap, and never dip into it (<a href="https://www.cdc.gov/ncezid/dfwed/PDFs/Ceramic_2011-final-508c.pdf">CDC</a>).</p>
-<h3>The filter station's real job</h3>
-<p>Spin-down screen, then 20 and 5 µm sediment cartridges to protect the fixtures and slow purifier clogging. Carbon only if you want it for taste. When the stream runs muddy, draw settled water from the tinaco and drink from the jugs.</p>
-
-<h3>Who does what</h3>
-<div class="roles">
-<div class="role"><h4>Residents</h4><p>Follow the one rule. Take water from the container. Say when it runs slow.</p><p class="when">Every day</p></div>
-<div class="role"><h4>Groundskeeper</h4><p>Fill the purifier. Backwash it when it slows. Rinse the spin-down screen. Swap sediment cartridges from a photo card. Buy jugs on muddy days.</p><p class="when">Mornings, and as needed</p></div>
-<div class="role"><h4>Owner</h4><p>Test purifier water for E. coli. Check the replacement date. Restock tests and cartridges. Read the log. Do the filter swaps, so the residents never handle used filters.</p><p class="when">Each visit</p></div>
-</div>
-
-<h3>What to buy</h3>
-<div class="tablewrap"><table>
-<thead><tr><th>Item</th><th class="num">USD</th><th class="num">≈RD$</th></tr></thead>
-<tbody>
-<tr><td>Two <a href="https://www.lifestraw.com/products/lifestraw-family">LifeStraw Family</a> units</td><td class="num">138.18</td><td class="num">8,540</td></tr>
-<tr><td>Or one <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a> plus a spare cartridge, both out of stock now</td><td class="num">473.95</td><td class="num">29,290</td></tr>
-<tr><td>E. coli presence/absence test, <a href="https://www.battlbox.com/collections/all/products/aquagenx-alert-water-testing-kit-e-coli-total-coliform-test">Aquagenx</a>, per kit</td><td class="num">21.99</td><td class="num">1,359</td></tr>
-<tr><td>Or a <a href="https://www.fondriest.com/hach-presence-absence-broth-mug-ampules.htm">Hach 25-test pack</a>, which also needs a long-wave UV lamp</td><td class="num">165.00</td><td class="num">10,197</td></tr>
-<tr><td>Hand pump for the backup botellón, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">Jumbo</a></td><td class="num">5.66</td><td class="num">350 store price</td></tr>
-<tr><td>10 in sediment cartridge, <a href="https://ochoa.com.do/producto/carctucho-p-filtro-d-sedimento-10-01171238">Ochoa</a>, each</td><td class="num">1.27</td><td class="num">78.59 store price</td></tr>
-</tbody></table></div>
-<p>Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 for each backup jug. That matches or beats buying only botellones.</p>
-<p>Getting it there: two Family units fit under the US$200 courier exemption once you register in Aduanas' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).</p>
-
-<h3>How the plan fails</h3>
-<p>Mostly where people can see it. A clogging membrane slows and a backwash restores it, and the Community stops at the end of its life. Night outages don't touch it. The two silent risks are a broken fiber, which the visit tests catch, and a slipping routine, which the labels, the rule and the log catch.</p>
-
-<div class="later-box">
-<h3>Later, if needed</h3>
-<p>If the log shows the routine slipping, or the household needs more water than the purifier makes, add a dedicated kitchen drinking tap: 5 µm sediment, then a cyst-rated block, then a Class A UV such as the AquiSense Deca 30C, wired so a valve opens only while the UV reports it's working. The purifier stays as the outage backup, so the house has two independent barriers.</p>
-</div>
-</section>
 
 <section id="house">
 <h2>Going whole-house: the full stack</h2>
 <p>No single device makes stream water safe at every tap for good. Water plants get there by stacking barriers, so when one has a bad day the next still holds. Here is how that stack would look at this house, top to bottom.</p>
-<svg class="stack" viewBox="0 0 360 446" role="img" aria-label="Five layers stacked: protect the source, settle, slow sand filter, sediment cartridges, Class A UV with battery, ending at every tap drinkable while the UV is on."><g font-family="Barlow Condensed, Arial Narrow, sans-serif"><rect x="8" y="8" width="344" height="58" rx="6" fill="#d6efe0" stroke="#10242b" stroke-width="2"/><text x="20" y="32" font-size="18" font-weight="700" fill="#10242b">1  Protect the source</text><text x="20" y="52" font-size="13.5" fill="#44565d">Fence cattle off the last stretch; gravel intake</text><text x="342" y="32" font-size="13" font-weight="700" fill="#0e4f5c" text-anchor="end">Permanent</text><path d="M180 66 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 72 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="86" width="344" height="58" rx="6" fill="#bfe0f5" stroke="#10242b" stroke-width="2"/><text x="20" y="110" font-size="18" font-weight="700" fill="#10242b">2  Settle</text><text x="20" y="130" font-size="13.5" fill="#44565d">Water rests in a tank so mud sinks</text><text x="342" y="110" font-size="13" font-weight="700" fill="#0e4f5c" text-anchor="end">Rinse yearly</text><path d="M180 144 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 150 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="164" width="344" height="58" rx="6" fill="#e9dcc3" stroke="#10242b" stroke-width="2"/><text x="20" y="188" font-size="18" font-weight="700" fill="#10242b">3  Slow sand filter</text><text x="20" y="208" font-size="13.5" fill="#44565d">A living sand layer eats and traps germs</text><text x="342" y="188" font-size="13" font-weight="700" fill="#0e4f5c" text-anchor="end">Scrape every few months</text><path d="M180 222 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 228 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="242" width="344" height="58" rx="6" fill="#ffffff" stroke="#10242b" stroke-width="2"/><text x="20" y="266" font-size="18" font-weight="700" fill="#10242b">4  Sediment cartridges</text><text x="20" y="286" font-size="13.5" fill="#44565d">20 then 5 µm, so the UV sees clear water</text><text x="342" y="266" font-size="13" font-weight="700" fill="#0e4f5c" text-anchor="end">Swap when slow</text><path d="M180 300 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 306 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="320" width="344" height="58" rx="6" fill="#f2b632" stroke="#10242b" stroke-width="2"/><text x="20" y="344" font-size="18" font-weight="700" fill="#10242b">5  Class A UV with battery</text><text x="20" y="364" font-size="13.5" fill="#44565d">Kills what is left; shuts off if the dose drops</text><text x="342" y="344" font-size="13" font-weight="700" fill="#0e4f5c" text-anchor="end">Yearly lamp</text><rect x="8" y="398" width="344" height="40" rx="6" fill="#0e4f5c"/><text x="180" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Every tap drinkable, while the UV is on</text></g></svg>
+<svg class="stack" viewBox="0 0 360 446" role="img" aria-label="Five layers stacked: protect the source, settle, slow sand filter, sediment cartridges, Class A UV with battery, ending at every tap drinkable while the UV is on."><g font-family="Barlow Condensed, Arial Narrow, sans-serif"><rect x="8" y="8" width="344" height="58" rx="6" fill="#d6efe0" stroke="#10242b" stroke-width="2"/><text x="20" y="32" font-size="17" font-weight="700" fill="#10242b">1  Protect the source</text><text x="20" y="52" font-size="14.5" fill="#44565d">Fence cattle off the last stretch; gravel intake</text><text x="342" y="32" font-size="14.5" font-weight="700" fill="#0e4f5c" text-anchor="end">Permanent</text><path d="M180 66 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 72 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="86" width="344" height="58" rx="6" fill="#bfe0f5" stroke="#10242b" stroke-width="2"/><text x="20" y="110" font-size="17" font-weight="700" fill="#10242b">2  Settle</text><text x="20" y="130" font-size="14.5" fill="#44565d">Water rests in a tank so mud sinks</text><text x="342" y="110" font-size="14.5" font-weight="700" fill="#0e4f5c" text-anchor="end">Rinse yearly</text><path d="M180 144 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 150 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="164" width="344" height="58" rx="6" fill="#e9dcc3" stroke="#10242b" stroke-width="2"/><text x="20" y="188" font-size="17" font-weight="700" fill="#10242b">3  Slow sand filter</text><text x="20" y="208" font-size="14.5" fill="#44565d">A living sand layer eats and traps germs</text><text x="342" y="188" font-size="14.5" font-weight="700" fill="#0e4f5c" text-anchor="end">Scrape every few months</text><path d="M180 222 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 228 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="242" width="344" height="58" rx="6" fill="#ffffff" stroke="#10242b" stroke-width="2"/><text x="20" y="266" font-size="17" font-weight="700" fill="#10242b">4  Sediment cartridges</text><text x="20" y="286" font-size="14.5" fill="#44565d">20 then 5 µm, so the UV sees clear water</text><text x="342" y="266" font-size="14.5" font-weight="700" fill="#0e4f5c" text-anchor="end">Swap when slow</text><path d="M180 300 v12" stroke="#1e6fd9" stroke-width="4"/><path d="M174 306 l6 7 6-7" fill="#1e6fd9"/><rect x="8" y="320" width="344" height="58" rx="6" fill="#f2b632" stroke="#10242b" stroke-width="2"/><text x="20" y="344" font-size="17" font-weight="700" fill="#10242b">5  Class A UV with battery</text><text x="20" y="364" font-size="14.5" fill="#10242b">Kills what is left; shuts off if the dose drops</text><text x="342" y="344" font-size="14.5" font-weight="700" fill="#0e4f5c" text-anchor="end">Yearly lamp</text><rect x="8" y="398" width="344" height="40" rx="6" fill="#0e4f5c"/><text x="180" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Every tap drinkable, while the UV is on</text></g></svg>
 <h3>The new piece: a slow sand filter</h3>
 <p>A tank of fine sand that water trickles down through slowly. Within a few weeks a thin living layer grows on top of the sand, and its microbes eat and trap germs. Nothing to buy after it's built: no power, no cartridges, no chemicals. Every few months someone scrapes or stirs the top inch to restore the flow.</p>
 <p>It's good but not complete. In real homes it removes around 99% of parasites and 90% of bacteria but few viruses (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10961906/table/T9">review</a>), and users had 44 to 47% less diarrhea (<a href="https://stacks.cdc.gov/view/cdc/41390">CDC fact sheet</a>). That's why the UV sits after it. A household-size unit only makes about 0.6 L a minute, so for the whole house it would be a bigger sand bed feeding a storage tank, and the house draws from the tank, not the sand.</p>
-<div class="tablewrap"><table class="layers">
+<section class="tablewrap" tabindex="0" aria-label="The layers compared"><table class="layers">
 <thead><tr><th>Layer</th><th>Upkeep</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th></tr></thead>
 <tbody>
 <tr><td>Protect the source</td><td>Check the fence and intake on visits</td><td>Fewer in</td><td>Fewer in</td><td>Fewer in</td></tr>
@@ -691,7 +718,7 @@ footer p{margin:0 0 6px}
 <tr><td>Slow sand filter</td><td>Scrape the top every few months</td><td>Most</td><td>Little</td><td>Most</td></tr>
 <tr><td>Sediment cartridges</td><td>Swap when flow drops, RD$78.59 (US$1.27) each</td><td>None</td><td>None</td><td>Some</td></tr>
 <tr><td>Class A UV</td><td>New lamp yearly, US$152 to 310, imported</td><td>All</td><td>Some</td><td>All</td></tr>
-</tbody></table></div>
+</tbody></table></section>
 <h3>What it would take</h3>
 <ul>
 <li><strong>Phase 2 first.</strong> Everyday water would run through the tanks, so the Truper pump has to come back to keep the pressure up, and the sprinklers get their own line.</li>
@@ -699,14 +726,16 @@ footer p{margin:0 0 6px}
 <li><strong>UV indoors, on its own battery.</strong> Class A with a shutoff runs US$2,350 to 3,813 (≈RD$145,273 to 235,643). A small dedicated battery keeps it from shutting the house off every night.</li>
 <li><strong>Testing.</strong> E. coli tests at a tap after rain, because a cattle stream changes with the weather.</li>
 </ul>
-<aside class="note"><p><strong>The honest trade.</strong> Layers 1 and 3 are close to permanent and need no power. Layer 5 is what makes every tap drinkable, and it's also the costliest, the most fragile, and the only one that depends on electricity. Start with the source, the settling and the purifier for drinking. Add the sand filter and UV only if drinkable water at every tap is worth the cost and upkeep.</p></aside>
+<aside class="note" aria-label="The honest trade"><p><strong>The honest trade.</strong> Layers 1 and 3 are close to permanent and need no power. Layer 5 is what makes every tap drinkable, and it's also the costliest, the most fragile, and the only one that depends on electricity. Start with the source, the settling and the purifier for drinking. Add the sand filter and UV only if drinkable water at every tap is worth the cost and upkeep.</p></aside>
 </section>
 <section id="checks">
 <h2>Next visit: checks that settle the rest</h2>
 <p>Each check is cheap and changes a specific decision. Ticks are saved on this device.</p>
+<p>Every number goes in the wall log by the filters. Pressure, kitchen tap flow and line supply are measured the same way every time, as the work guide's <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains.</p>
 <ul class="checks">
-<li><input type="checkbox" id="c1"><label for="c1"><strong>Pressure at the station,</strong> with taps closed and with two taps open, in both valve modes. <span>Decides whether any pressurized option can work.</span></label></li>
-<li><input type="checkbox" id="c2"><label for="c2"><strong>Flow at the kitchen tap:</strong> time how long a 1 gallon jug takes to fill, in both modes. <span>Sets purifier refill time, and whether a flow-switched UV would ever wake up.</span></label></li>
+<li><input type="checkbox" id="c1"><label for="c1"><strong>Pressure:</strong> the gauge ahead of the filters, read with all taps closed and with two taps open, once it is in. <span>Decides whether any pressurized option can work.</span></label></li>
+<li><input type="checkbox" id="c2"><label for="c2"><strong>Kitchen tap flow:</strong> fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode. <span>Sets the purifier's refill time, and whether a flow-switched UV would ever wake up.</span></label></li>
+<li><input type="checkbox" id="c11"><label for="c11"><strong>Line supply:</strong> the seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span></label></li>
 <li><input type="checkbox" id="c3"><label for="c3"><strong>Cloudiness</strong> in a clear glass, on a dry day and after heavy rain. <span>A visible haze means 4 NTU or more. Decides how often to backwash and when to switch to jugs.</span></label></li>
 <li><input type="checkbox" id="c4"><label for="c4"><strong>E. coli tests</strong> on stream water, station water and purifier water. <span>Proves the purifier works, and shows how much worse rain makes the stream.</span></label></li>
 <li><input type="checkbox" id="c5"><label for="c5"><strong>Daily water use</strong> for drinking, coffee, cooking and ice, counted for a week, and where each comes from now. <span>Decides Family or Community, and how many jugs to keep.</span></label></li>
@@ -759,9 +788,11 @@ footer p{margin:0 0 6px}
 </ul>
 <p class="small">The full research report, with every source, is in the Dominican House project as "Farm drinking water treatment options."</p>
 </section>
+</div>
 </main>
 
-<footer><div class="wrap"><p>Updated December 4, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.</p><p>Back to the <a href="https://cmiano1.github.io/Dominican-House/water/">plan, map and buy list</a> or the <a href="https://cmiano1.github.io/Dominican-House/water/work.html">work guide</a>.</p></div></footer>
+<footer><div class="wrap"><p>Updated December 5, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.</p><p>Back to the <a href="https://cmiano1.github.io/Dominican-House/water/">plan, map and buy list</a> or the <a href="https://cmiano1.github.io/Dominican-House/water/work.html">work guide</a>.</p></div></footer>
+<nav class="tabs" aria-label="Sections"><a class="tab" href="#plan">Plan</a><a class="tab" href="#germs">Germs</a><a class="tab" href="#tech">Options</a><a class="tab" href="#compare">Compare</a><a class="tab" href="#checks">Visit</a><button type="button" class="tab lg" aria-label="EN ES: English / Español"><span data-l="en">EN</span> <span data-l="es">ES</span></button></nav>
 
 <script>
 (function(){
@@ -784,7 +815,7 @@ footer p{margin:0 0 6px}
    germs:['Bacterias','Virus','Parásitos'],st:{f:'lo detiene',p:'en parte o sin probar',n:'no lo detiene'},
    items:{sand:'Arena',silt:'Limo',clay:'Arcilla',salt:'Sal disuelta',giardia:'Giardia',crypto:'Cryptosporidium',cryptoS:'Crypto',bac:'Bacterias',vir:'Virus'},
    caught:'Se queda',thru:'Pasa',partly:'En parte',nothing:'nada',open:'Abrir todas las fichas',close:'Cerrar todas las fichas',
-   showing:function(n,t){return 'Se ven '+n+' de '+t+' opciones'},none:'Ninguna opción cumple todos los filtros. Quita uno para ver las más cercanas.',
+   showing:function(n,t){return 'Se ven '+n+' de '+t+' opciones'},none:'Ninguna opción cumple todos los filtros. Al quitar uno se ven las más cercanas.',
    F:{
     '500':['500 µm','Malla del prefiltro de bronce, unos 500 µm.','La estación tiene uno. Mantiene la arena y las hojas fuera de los tubos, y todos los gérmenes pasan de largo.'],
     '20':['20 µm','Cartucho de sedimento de 20 µm.','Atrapa la arena y el limo grueso para que los filtros más finos duren más. Todos los gérmenes pasan.'],
@@ -793,14 +824,17 @@ footer p{margin:0 0 6px}
     '0.02':['0.02 µm','Membrana de fibra hueca, de unos 0.02 µm, como la de un LifeStraw.','Atrapa parásitos, bacterias y casi todos los virus. La OMS probó el LifeStraw Community y el Family 1.0 contra los tres y les dio su calificación más alta.'],
     '0.0001':['0.0001 µm','Ósmosis inversa, unos 0.0001 µm.','Atrapa casi todo, hasta la sal disuelta. Pero necesita de 40 a 50 psi o una bomba, bota agua por el desagüe y no está certificada para desinfectar, porque los sellos gastados pueden dejar pasar agua.']}}
  };
- var lang='en';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('wsg_lang')||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
+ /* language: a ?lang= link first, then the choice stored by any water page, then the phone's language.
+    Coming back with the back button, the stored choice wins, since it may have changed on another page. */
+ var q=null,back=false;try{q=new URLSearchParams(location.search).get('lang');back=performance.getEntriesByType('navigation')[0].type==='back_forward'}catch(e){}
+ var lang='en';try{lang=(!back&&q)||localStorage.getItem('wsg_lang')||q||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
  lang=lang==='es'?'es':'en';
 
  /* page text: each leaf element is keyed by a hash of its English HTML; the build fills ES with the Spanish */
  var ES=/*ES*/{}/*ES*/;
  function hsh(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
- var SEL='h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,caption,label,button,.tag,.tname,.tline,.jump a,svg text,.kt,.cr .nm,.cr .val,.meta>span:not(.gtrio)';
- var EX='#lad,#ladR,#optCount,#openAll,.gtrio,.site,.lang',EXA='.gtrio,.site,.lang',ATTRS=['alt','aria-label','title'];
+ var SEL='h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,caption,label,button,.tag,.tname,.vname,.tline,.jump a,a.tab,svg text,.kt,.cr .nm,.cr .val,.meta>span:not(.gtrio)';
+ var EX='#lad,#ladR,#optCount,#openAll,.gtrio,.site,.lang,.lg',EXA='.gtrio,.site,.lang,.lg',ATTRS=['alt','aria-label','title'];
  var TX=[].filter.call(document.querySelectorAll(SEL),function(e){return !e.closest(EX)&&!e.querySelector(SEL)}).map(function(e){return {e:e,en:e.innerHTML,k:hsh(e.innerHTML)}});
  var AT=[];[].forEach.call(document.querySelectorAll('[alt],[aria-label],[title]'),function(e){if(e.closest(EXA))return;ATTRS.forEach(function(a){var v=e.getAttribute(a);if(v)AT.push({e:e,a:a,en:v,k:hsh(v)})})});
  window.__dump=function(){var seen={},o=[];TX.concat(AT).forEach(function(t){if(!seen[t.k]){seen[t.k]=1;o.push([t.k,t.en])}});return o};
@@ -871,8 +905,6 @@ footer p{margin:0 0 6px}
  var ob=document.getElementById('openAll'),ds=[].slice.call(document.querySelectorAll('details.tech'));
  function openText(){ob.textContent=ob.getAttribute('aria-pressed')==='true'?L[lang].close:L[lang].open}
  ob.addEventListener('click',function(){var open=ob.getAttribute('aria-pressed')!=='true';ds.forEach(function(d){d.open=open});ob.setAttribute('aria-pressed',open?'true':'false');openText()});
- function openHash(){var id=location.hash.slice(1),d=id&&document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true}}
- window.addEventListener('hashchange',openHash);openHash();
 
  /* comparison filters */
  var chips=[].slice.call(document.querySelectorAll('.chips button')),cards=[].slice.call(document.querySelectorAll('.opt')),count=document.getElementById('optCount');
@@ -883,6 +915,14 @@ footer p{margin:0 0 6px}
  }
  chips.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply()})});
 
+ /* a link or address that points into a closed details element opens it; a card hidden by the filters comes back */
+ function openId(id){var d=id&&document.getElementById(id);if(!d)return;
+  var c=d.closest('.opt');if(c&&c.hidden){chips.forEach(function(b){b.setAttribute('aria-pressed','false')});apply()}
+  if(d.tagName==='DETAILS')d.open=true}
+ function openHash(){var id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(err){}openId(id)}
+ window.addEventListener('hashchange',openHash);openHash();
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openId(a.getAttribute('href').slice(1))});
+
  /* checklist ticks saved on this device */
  var KEY='drinking-checks-v1',st={};
  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(err){st={}}
@@ -891,18 +931,37 @@ footer p{margin:0 0 6px}
   b.addEventListener('change',function(){st[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}});
  });
 
+ /* bottom bar: the labels shrink together, and only if a fallback font is wider than Barlow Condensed */
+ function fitTabs(){var T=[].slice.call(document.querySelectorAll('a.tab'));if(!T.length)return;
+  T.forEach(function(a){a.style.fontSize=''});var f=parseFloat(getComputedStyle(T[0]).fontSize);
+  function over(){return T.some(function(a){return a.scrollWidth>a.clientWidth+1})}
+  while(over()&&f>12){f-=.5;T.forEach(function(a){a.style.fontSize=f+'px'})}}
+ window.addEventListener('resize',fitTabs);
+ try{document.fonts.ready.then(fitTabs);document.fonts.addEventListener('loadingdone',fitTabs)}catch(err){}
+
  /* language: same switch and stored choice as the plan and the work guide */
  function setLang(l,save){
-  lang=l==='es'?'es':'en';var es=lang==='es';
-  if(save)try{localStorage.setItem('wsg_lang',lang)}catch(err){}
-  root.lang=es?'es-DO':'en';document.title=L[lang].title;
-  TX.forEach(function(x){x.e.innerHTML=es&&ES[x.k]!==undefined?ES[x.k]:x.en});
-  AT.forEach(function(x){x.e.setAttribute(x.a,es&&ES[x.k]!==undefined?ES[x.k]:x.en)});
-  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang?'true':'false')});
-  trios();ladderText();pick(cur);openText();apply();
+  try{
+   lang=l==='es'?'es':'en';var es=lang==='es';
+   if(save)try{localStorage.setItem('wsg_lang',lang)}catch(err){}
+   /* a ?lang= in the address follows the choice, so a reload keeps it */
+   if(q!==null)try{var u=new URL(location.href);if(u.searchParams.get('lang')!==lang){u.searchParams.set('lang',lang);history.replaceState(history.state,'',u.href)}}catch(err){}
+   root.lang=es?'es-DO':'en';document.title=L[lang].title;
+   TX.forEach(function(x){x.e.innerHTML=es&&ES[x.k]!==undefined?ES[x.k]:x.en});
+   AT.forEach(function(x){x.e.setAttribute(x.a,es&&ES[x.k]!==undefined?ES[x.k]:x.en)});
+   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang?'true':'false')});
+   [].forEach.call(document.querySelectorAll('.lg span'),function(x){x.classList.toggle('on',x.getAttribute('data-l')===lang)});
+   trios();ladderText();pick(cur);openText();apply();fitTabs();
+  }finally{root.classList.remove('i18n-wait')}
  }
  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'),true)})});
- setLang(lang,false);
+ var lg=document.querySelector('.lg');if(lg)lg.addEventListener('click',function(){setLang(lang==='es'?'en':'es',true)});
+ /* a choice made on another page or in another tab shows here too: after the back button, and while open */
+ function stored(){try{return localStorage.getItem('wsg_lang')}catch(err){return null}}
+ window.addEventListener('pageshow',function(e){var s=e.persisted&&stored();if(s)setLang(s,false)});
+ window.addEventListener('storage',function(e){if(e.key==='wsg_lang'&&e.newValue)setLang(e.newValue,false)});
+ /* a ?lang= link is remembered, so the next page opens in the same language */
+ setLang(lang,q!==null&&!back);
 })();
 </script>
 </body>
