@@ -110,6 +110,7 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{font-size:18px;font-weight:700;border-bottom:2px solid var(--ink)}
 tr:last-child td{border-bottom:0}
 .num{text-align:right;white-space:nowrap}
+.num.free{white-space:normal}
 .tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:6px;margin:12px 0}
 .bar10{display:inline-block;height:10px;background:var(--agua);border-radius:2px;vertical-align:middle}
 dl.defs{margin:10px 0}
@@ -174,10 +175,10 @@ footer p{margin:0 0 6px}
 
 
 /* infographics */
-.matrix{border-collapse:separate;border-spacing:3px;font-size:14px;background:transparent;min-width:520px}
+.matrix{border-collapse:separate;border-spacing:3px;font-size:15px;background:transparent;min-width:520px}
 .matrix th{font-size:15px;border:0;padding:4px 6px;text-align:center;vertical-align:bottom;line-height:1.1}
 .matrix th:first-child{text-align:left}
-.matrix td{border:0;padding:6px 4px;text-align:center;border-radius:4px;font-weight:700;font-size:14px}
+.matrix td{border:0;padding:6px 4px;text-align:center;border-radius:4px;font-weight:700;font-size:15px}
 .matrix td:first-child{text-align:left;font-weight:600;font-size:15px;background:transparent;padding-left:0}
 .matrix .y{background:#d6efe0;color:#1d5e37}.matrix .pt{background:#fbe8c4;color:#7a4b00}.matrix .n{background:#eceff0;color:var(--mut)}
 .matrix tr.pick td:first-child{color:var(--agua)}
@@ -189,7 +190,8 @@ footer p{margin:0 0 6px}
 .cr .rng{position:absolute;top:3px;height:14px;border-radius:7px;background:var(--agua)}
 .cr.pick .rng{background:var(--casa);outline:1.5px solid var(--ink)}
 .cr .val{position:absolute;top:0;font-size:14px;white-space:nowrap;color:var(--mut);font-weight:700;line-height:20px}
-@media (max-width:380px){.cr{grid-template-columns:minmax(104px,34%) 1fr}.cr.tall .track{height:40px}.cr.tall .val{top:19px;right:1.9%!important}}
+/* on a narrow phone the two longest values go under their bars, right-aligned, so they stay inside the card */
+@media (max-width:380px){.cr{grid-template-columns:minmax(104px,34%) 1fr}.cr.tall .track{height:40px}.cr.tall .val{top:19px;left:auto!important;right:1.9%!important}}
 .costs .axisnote{font-size:15px;color:var(--mut);margin:8px 0 0}
 .flow{display:block;width:100%;max-width:560px;height:auto;margin:12px 0}
 .flow text{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
@@ -223,12 +225,14 @@ details.more[open] .vname::before{transform:translateY(-2px) rotate(90deg)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--agua);display:grid;grid-template-columns:repeat(5,1fr) 50px}
 .tab{color:#fff;text-decoration:none;text-align:center;font-size:1.1rem;font-weight:600;padding:13px 2px 15px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap;overflow:hidden}
 .tab:first-child{border-left:0}
+/* labels stay at 14px or more; a long one breaks onto two lines at a soft hyphen rather than shrink or spill */
+a.tab{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px 2px 8px;line-height:1.1;white-space:normal}
 .tab:focus-visible,.tab.lg:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
 .tab.lg{border:0;border-left:1px solid rgba(255,255,255,.25);background:var(--ink);cursor:pointer;padding:6px 0 8px;display:grid;gap:2px;align-content:center;justify-items:center;font-size:.95rem;line-height:1}
 .tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
 .tab.lg span.on{background:var(--casa);color:var(--ink)}
 html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
-@media (max-width:360px){.tab,html:lang(es) a.tab{font-size:.9rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
+@media (max-width:360px){.tab,html:lang(es) a.tab{font-size:.875rem}a.tab{padding-left:0;padding-right:0}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
 .i18n-wait .tabs,.i18n-wait footer{visibility:hidden}
 /*site*//*/site*/
 </style>
@@ -321,11 +325,11 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <tr><td>Or one <a href="https://lifestraw.com/products/lifestraw-community">LifeStraw Community</a> plus a spare cartridge, both out of stock now</td><td class="num">473.95</td><td class="num">29,290</td></tr>
 <tr><td>E. coli presence/absence test, <a href="https://www.battlbox.com/collections/all/products/aquagenx-alert-water-testing-kit-e-coli-total-coliform-test">Aquagenx</a>, per kit</td><td class="num">21.99</td><td class="num">1,359</td></tr>
 <tr><td>Or a <a href="https://www.fondriest.com/hach-presence-absence-broth-mug-ampules.htm">Hach 25-test pack</a>, which also needs a long-wave UV lamp</td><td class="num">165.00</td><td class="num">10,197</td></tr>
-<tr><td>Hand pump for the backup botellón, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">Jumbo</a></td><td class="num">5.66</td><td class="num">350 store price</td></tr>
+<tr><td>Hand pump for the backup botellón, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">Jumbo</a></td><td class="num">5.66</td><td class="num free">350 store price</td></tr>
 </tbody></table></section>
 <p>The phase 1 parts, including the 20 µm and 5 µm sediment cartridges, are on the plan page's <a href="https://cmiano1.github.io/Dominican-House/water/#buy">buy list</a>.</p>
-<p>Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 for each backup jug. That matches or beats buying only botellones.</p>
-<p>Getting it there: two Family units fit under the US$200 courier exemption once you register in Aduanas' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).</p>
+<p>Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 (US$1.78 to 1.86) for each backup jug. That matches or beats buying only botellones.</p>
+<p>Getting it there: two Family units fit under the US$200 (≈RD$12,360) courier exemption once you register in Aduanas' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 (≈RD$30,900) allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).</p>
 
 <h3>How the plan fails</h3>
 <p>Mostly where people can see it. A clogging membrane slows and a backwash restores it, and the Community stops at the end of its life. Night outages don't touch it. The two silent risks are a broken fiber, which the visit tests catch, and a slipping routine, which the labels, the rule and the log catch.</p>
@@ -428,7 +432,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <dt>Stops</dt><dd>Cryptosporidium and Giardia, when certified to NSF/ANSI 53 for cysts, which means 99.95% of parasite-size particles. Some bacteria. No viruses.</dd>
 <dt>Needs</dt><dd>A pressurized line. A common block loses about 12 psi at just 1 gallon per minute, so it belongs on one drinking tap, never on the whole house.</dd>
 <dt>How it fails</dt><dd class="f seen"><b>Mostly visibly,</b> as flow slows. A bad seal lets water slip around the block without any sign.</dd>
-<dt>Cost</dt><dd>Pentek CBC-10, <a href="https://www.freshwatersystems.com/products/9-3-4-pentek-cbc-10-carbon-block-cto-cyst-0-5-mic-filter">US$24.81</a> (≈RD$1,533), plus a 10 in housing, <a href="https://ochoa.com.do/producto/filtro-de-agua-tranparente-10-01171236">RD$1,025.68</a> at Ochoa. Its cyst claim rests on the maker's own tests. Doulton's ceramic is NSF certified, but only in Doulton's own housings.</dd>
+<dt>Cost</dt><dd>Pentek CBC-10, <a href="https://www.freshwatersystems.com/products/9-3-4-pentek-cbc-10-carbon-block-cto-cyst-0-5-mic-filter">US$24.81</a> (≈RD$1,533), plus a 10 in housing, <a href="https://ochoa.com.do/producto/filtro-de-agua-tranparente-10-01171236">RD$1,025.68</a> (US$16.60) at Ochoa. Its cyst claim rests on the maker's own tests. Doulton's ceramic is NSF certified, but only in Doulton's own housings.</dd>
 <dt>Fit here</dt><dd>A good middle stage for a future drinking tap, ahead of UV. Not enough on its own.</dd>
 </dl></div>
 </details>
@@ -452,7 +456,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <dt>Stops</dt><dd>Dissolved salts and chemicals, and cysts when certified to NSF/ANSI 58. It isn't rated as disinfection, because worn seals can leak around the membrane.</dd>
 <dt>Needs</dt><dd>About 40 to 50 psi, or a powered booster pump. Sends 0.5 to 2.7 gallons down the drain for each gallon it makes. Four or five cartridges a year, all imported.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Partly silently.</b> Low output is easy to see. A breached membrane or seal is not.</dd>
-<dt>Cost</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130) for under-sink units in the US. Used units ask RD$45,000 to 60,000 on <a href="https://www.corotos.com.do/k/osmosis%20inversa">Corotos</a>. About US$145 a year in cartridges.</dd>
+<dt>Cost</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130) for under-sink units in the US. Used units ask RD$45,000 to 60,000 (US$728 to 971) on <a href="https://www.corotos.com.do/k/osmosis%20inversa">Corotos</a>. About US$145 (≈RD$8,961) a year in cartridges.</dd>
 <dt>Fit here</dt><dd>Overbuilt for this problem, and a poor match for the pressure and power.</dd>
 </dl></div>
 </details>
@@ -479,7 +483,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <dt>Stops</dt><dd>Bacteria in seconds and viruses in minutes. Giardia takes about 45 to 54 minutes at 1 mg/L (<a href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/DRINKINGWATER/OPERATIONS/TREATMENT/Documents/CTTables.pdf">CT tables</a>). Cryptosporidium survives any drinkable dose; WHO calls chlorine "not effective" against it (<a href="https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/dwq-guidelines-4/gdwq_4ed_with_third-addenda_microbial-aspects.pdf">WHO</a>).</dd>
 <dt>Needs</dt><dd>Contact time in a tank. Everyday direct mode bypasses the tinaco, so dosing it means running the house from the tinaco at about 6 psi. The station's carbon would strip the chlorine back out. Every batch needs a test strip.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Silently.</b> A missed dose looks and tastes the same. In a Honduran program, half of all lapses were operator mistakes or tablets nobody bought (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10714393/">Lindmark 2023</a>).</dd>
-<dt>Cost</dt><dd>Unscented bleach, RD$85 to 125 a gallon (US$1.37 to 2.02) at <a href="https://supermercadosnacional.com/limpieza-y-desechables/cuidado-de-la-casa/cloro">Nacional</a> and Plaza Lama. Test strips, <a href="https://usabluebook.com/hach-free-1-total-chlorine-test-strips-0-10-mg-3-l-41264">US$29.89 for 50</a>. Skip "3 en 1" pool tablets, which add copper, aluminum and boron.</dd>
+<dt>Cost</dt><dd>Unscented bleach, RD$85 to 125 a gallon (US$1.38 to 2.02) at <a href="https://supermercadosnacional.com/limpieza-y-desechables/cuidado-de-la-casa/cloro">Nacional</a> and Plaza Lama. Test strips, <a href="https://usabluebook.com/hach-free-1-total-chlorine-test-strips-0-10-mg-3-l-41264">US$29.89 for 50</a> (≈RD$1,847). Skip "3 en 1" pool tablets, which add copper, aluminum and boron.</dd>
 <dt>Fit here</dt><dd>Two jobs. Emergency batches: 8 drops of 6% bleach per gallon, wait 30 minutes, and double it if the water is cloudy (<a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water">EPA</a>). And a one-time shock clean of the repaired tinaco: 3 cups of 5 to 9% bleach per 100 gallons for 12 hours, then flush (<a href="https://www.cdc.gov/water-emergency/es/about/cistern-safety-and-disasters-before-during-and-after.html">CDC</a>).</dd>
 </dl></div>
 </details>
@@ -489,7 +493,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <div class="tbody"><dl>
 <dt>How it works</dt><dd>Water flows through a steel chamber around a glass sleeve that holds a UV lamp. The light scrambles each germ's DNA so it can't multiply. Nothing is added to the water, and nothing protects it after it leaves the chamber.</dd>
 <dt>Stops</dt><dd>Parasites and bacteria at low doses: 22 mJ/cm² kills 99.99% of Cryptosporidium and Giardia (<a href="https://www.law.cornell.edu/cfr/text/40/141.720">EPA</a>). Some viruses need far more, up to 186. Certified Class A units deliver at least 40, with a UV sensor and an alarm or automatic shutoff.</dd>
-<dt>Needs</dt><dd>Clear water, under 1 NTU, after a 5 µm filter. Power around the clock, 30 to 120 W. An indoor spot. About 15 psi. A new lamp every year, US$152 to 310, imported.</dd>
+<dt>Needs</dt><dd>Clear water, under 1 NTU, after a 5 µm filter. Power around the clock, 30 to 120 W. An indoor spot. About 15 psi. A new lamp every year, US$152 to 310 (≈RD$9,394 to 19,158), imported.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Open, unless built not to.</b> If the power or lamp fails, water keeps flowing untreated. Class A units with a shutoff valve fail closed instead, which on the whole house would leave it dry every night once the batteries cut out.</dd>
 <dt>Cost</dt><dd>Class A with a shutoff, from US$2,350.70 for a <a href="https://www.prolampsales.com/products/luminor-lb6151a-blackcomb-uvc-water-purifier-79gpm-1inmnpt-inlet-outlet-nsfclassa">Luminor package</a> to US$3,813 for a <a href="https://cleanwaterstore.com/viqua-trojan-uv-max-disinfection-systems/viqua-pro10-class-a-monitored-uv-sterilizer-uvmax-10-gpm.html">Viqua PRO10 package</a> (≈RD$145,273 to 235,643).</dd>
 <dt>Fit here</dt><dd>The right engineering, the wrong fit for this whole house: too much power, an imported lamp every year, and a dry house at night.</dd>
@@ -503,7 +507,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <dt>Stops</dt><dd>Depends on the dose, which most makers don't publish. In 2026 the AquiSense PearlAqua Deca 30C became the first LED unit certified to NSF/ANSI 55 Class A, but only at 0.53 gallons per minute (<a href="https://aquisense.com/pearlaqua-deca-30c-becomes-first-uv-c-led-system-certified-to-nsf-ansi-55-class-a/">AquiSense</a>). Others are Class B, meant for water that's already safe, or not certified at all.</dd>
 <dt>Needs</dt><dd>Power while water flows, 8 to 45 W. Clear water. An indoor or sheltered spot. Enough flow to wake the sensor.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Silently, on most units.</b> No power, a trickle below the wake-up flow, or muddy water all look normal. The Acuva ArrowMAX's faucet glows blue only while the UV works, the best warning design found. The Deca 30C has outputs that can close a valve.</dd>
-<dt>Cost</dt><dd>iSpring UVF20, US$309.99. iSpring UVF8, US$106.99. Acuva ArrowMAX 2.0, US$599.99. Deca 30C, $659.99 at a Canadian dealer that doesn't say which currency.</dd>
+<dt>Cost</dt><dd>iSpring UVF20, US$309.99 (≈RD$19,157). iSpring UVF8, US$106.99 (≈RD$6,612). Acuva ArrowMAX 2.0, US$599.99 (≈RD$37,079). Deca 30C, 659.99 dollars at a Canadian dealer that doesn't say whether Canadian or US (up to ≈RD$40,787).</dd>
 <dt>Fit here</dt><dd>A possible later upgrade: a Deca 30C on its own drinking tap, wired to a valve that opens only while the UV reports it's working. See <a href="#uvf20">the UVF20</a> for why the cheaper units don't qualify.</dd>
 </dl></div>
 </details>
@@ -518,7 +522,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <dt>Stops</dt><dd>Whatever the bottler removed. 84.3% of Dominican households name it as their main drinking water (<a href="https://revistamercado.do/money-invest/daily-news/el-pais-del-botellon-cuanto-gastan-las-familias-en-rd-al-comprar-el-agua-que-toman/">Revista Mercado</a>). In 2024 only 194 bottlers held a sanitary registration while more than 2,000 operated (<a href="https://diariolibre.com/economia/consumo/2024/10/20/los-millones-que-genera-en-el-pais-el-negocio-del-agua-embotellada/2886088">Diario Libre</a>), and two Santiago plants were closed for E. coli in October 2025 (<a href="https://cdn.com.do/nacionales/cierran-envasadoras-de-agua-por-presencia-de-bacterias/">CDN</a>).</dd>
 <dt>Needs</dt><dd>Delivery, storage out of the sun, and lifting a 41.7 lb (18.9 kg) jug, or a pump.</dd>
 <dt>How it fails</dt><dd class="f open"><b>Half visibly.</b> An empty jug is obvious. A bad batch is invisible.</dd>
-<dt>Cost</dt><dd>About RD$110 to 115 a jug (US$1.78 to 1.86) at colmados (<a href="https://ensegundos.do/2025/05/12/botellon-de-agua-aumenta-a-rd115">En Segundos</a>). RD$4,800 to 11,040 (US$78 to 179) a year for two people. Hand pump, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">RD$350 at Jumbo</a>. Bottom-load cooler, <a href="https://jumbo.com.do/electro-hogar/refrigeracion/dispensadores-de-agua">RD$15,295 to 17,995</a>.</dd>
+<dt>Cost</dt><dd>About RD$110 to 115 a jug (US$1.78 to 1.86) at colmados (<a href="https://ensegundos.do/2025/05/12/botellon-de-agua-aumenta-a-rd115">En Segundos</a>). RD$4,800 to 11,040 (US$78 to 179) a year for two people. Hand pump, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">RD$350 (US$5.66) at Jumbo</a>. Bottom-load cooler, <a href="https://jumbo.com.do/electro-hogar/refrigeracion/dispensadores-de-agua">RD$15,295 to 17,995</a> (US$247 to 291).</dd>
 <dt>Fit here</dt><dd>The drinking water until the purifier arrives, then the backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.</dd>
 </dl></div>
 </details>
@@ -581,8 +585,8 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <p class="small">Green is yes, amber is partly or unproven, gray is no. Swipe sideways on a phone.</p>
 <section class="matrixwrap" tabindex="0" aria-labelledby="glanceH"><table class="matrix"><thead><tr><th>Option</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>No electricity</th><th>Fails visibly</th></tr></thead><tbody><tr class="pick"><td>Gravity membrane (LifeStraw)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Boiling</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Botellón</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Chlorine batches</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Cyst-rated block</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>P231 purifier</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Under-sink ultrafilter</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Reverse osmosis</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td><td class="pt">Partly</td></tr><tr><td>Mercury UV, Class A</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class A (Deca 30C)</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class B (Acuva)</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>iSpring UVF20</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="n">No</td></tr></tbody></table></section>
 <h3>First-year cost, in US dollars</h3>
-<div class="costs" role="img" aria-label="First-year cost by option, from gas only for boiling to 2,500 to 4,120 dollars for mercury UV"><div class="cr"><span class="nm">Boiling</span><span class="track"><span class="rng" style="left:0.0%;width:1.6%"></span><span class="val" style="left:3.1%">gas only</span></span></div><div class="cr"><span class="nm">Botellón</span><span class="track"><span class="rng" style="left:2.0%;width:2.4%"></span><span class="val" style="left:5.9%">$85–185</span></span></div><div class="cr pick"><span class="nm">Two LifeStraw Family</span><span class="track"><span class="rng" style="left:3.7%;width:1.6%"></span><span class="val" style="left:6.8%">$155–165</span></span></div><div class="cr"><span class="nm">Chlorine batches</span><span class="track"><span class="rng" style="left:1.4%;width:4.5%"></span><span class="val" style="left:7.5%">$60–250</span></span></div><div class="cr"><span class="nm">Under-sink ultrafilter</span><span class="track"><span class="rng" style="left:6.9%;width:1.6%"></span><span class="val" style="left:10.0%">$289</span></span></div><div class="cr"><span class="nm">Cyst-rated block</span><span class="track"><span class="rng" style="left:4.5%;width:3.6%"></span><span class="val" style="left:9.6%">$190–340</span></span></div><div class="cr"><span class="nm">iSpring UVF20</span><span class="track"><span class="rng" style="left:7.4%;width:1.6%"></span><span class="val" style="left:10.5%">$310</span></span></div><div class="cr"><span class="nm">Reverse osmosis</span><span class="track"><span class="rng" style="left:11.7%;width:2.3%"></span><span class="val" style="left:15.4%">$490–585</span></span></div><div class="cr"><span class="nm">Acuva (Class B)</span><span class="track"><span class="rng" style="left:14.3%;width:1.6%"></span><span class="val" style="left:17.4%">$600</span></span></div><div class="cr"><span class="nm">Deca 30C (Class A)</span><span class="track"><span class="rng" style="left:16.7%;width:2.4%"></span><span class="val" style="left:20.5%">$700+</span></span></div><div class="cr"><span class="nm">P231 purifier</span><span class="track"><span class="rng" style="left:21.4%;width:10.4%"></span><span class="val" style="left:33.3%">$900–1,335+</span></span></div><div class="cr tall"><span class="nm">Mercury UV, Class A</span><span class="track"><span class="rng" style="left:59.5%;width:38.6%"></span><span class="val" style="right:42%">$2,500–4,120</span></span></div>
-<p class="axisnote">Purchase plus one year of parts, our estimate from the prices on this page. Bars run from $0 at left to about $4,200 at right. Two LifeStraw Family units are in yellow.</p></div>
+<div class="costs" role="img" aria-label="First-year cost by option, from gas only for boiling to US$2,500 to 4,120 (≈RD$154,500 to 254,616) for mercury UV"><div class="cr"><span class="nm">Boiling</span><span class="track"><span class="rng" style="left:0.0%;width:1.6%"></span><span class="val" style="left:3.1%">gas only</span></span></div><div class="cr"><span class="nm">Botellón</span><span class="track"><span class="rng" style="left:2.0%;width:2.4%"></span><span class="val" style="left:5.9%">US$85–185</span></span></div><div class="cr pick"><span class="nm">Two LifeStraw Family</span><span class="track"><span class="rng" style="left:3.7%;width:1.6%"></span><span class="val" style="left:6.8%">US$155–165</span></span></div><div class="cr"><span class="nm">Chlorine batches</span><span class="track"><span class="rng" style="left:1.4%;width:4.5%"></span><span class="val" style="left:7.5%">US$60–250</span></span></div><div class="cr"><span class="nm">Under-sink ultrafilter</span><span class="track"><span class="rng" style="left:6.9%;width:1.6%"></span><span class="val" style="left:10.0%">US$289</span></span></div><div class="cr"><span class="nm">Cyst-rated block</span><span class="track"><span class="rng" style="left:4.5%;width:3.6%"></span><span class="val" style="left:9.6%">US$190–340</span></span></div><div class="cr"><span class="nm">iSpring UVF20</span><span class="track"><span class="rng" style="left:7.4%;width:1.6%"></span><span class="val" style="left:10.5%">US$310</span></span></div><div class="cr"><span class="nm">Reverse osmosis</span><span class="track"><span class="rng" style="left:11.7%;width:2.3%"></span><span class="val" style="left:15.4%">US$490–585</span></span></div><div class="cr"><span class="nm">Acuva (Class B)</span><span class="track"><span class="rng" style="left:14.3%;width:1.6%"></span><span class="val" style="left:17.4%">US$600</span></span></div><div class="cr"><span class="nm">Deca 30C (Class A)</span><span class="track"><span class="rng" style="left:16.7%;width:2.4%"></span><span class="val" style="left:20.5%">US$700+</span></span></div><div class="cr tall"><span class="nm">P231 purifier</span><span class="track"><span class="rng" style="left:21.4%;width:10.4%"></span><span class="val" style="left:33.3%">US$900–1,335+</span></span></div><div class="cr tall"><span class="nm">Mercury UV, Class A</span><span class="track"><span class="rng" style="left:59.5%;width:38.6%"></span><span class="val" style="right:42%">US$2,500–4,120</span></span></div>
+<p class="axisnote">Purchase plus one year of parts, our estimate from the prices on this page. Bars run from US$0 at left to about US$4,200 (≈RD$259,560) at right, and each US$100 is about RD$6,180. Two LifeStraw Family units are in yellow.</p></div>
 <h3>Every option, in detail</h3>
 <p>Turn on the filters that matter most to see which options are left.</p>
 <div class="chips" role="group" aria-label="Filter the options">
@@ -596,7 +600,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <article class="opt v-pick" data-nopower="1" data-proven="1" data-visible="1" data-dr="0">
 <header><h3>Gravity membrane purifier</h3><span class="tag pick">The pick, phase 3</span></header>
 <div class="meta"><span class="gtrio" data-g="fff"></span><span>Catches germs. LifeStraw Family or Community.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd>Family US$69.09 (≈RD$4,270) each. Community US$399 (≈RD$24,658), out of stock.</dd><dt>Yearly</dt><dd>About US$15 to 25</dd><dt>Needs</dt><dd>No power, no pressure. Daily filling.</dd><dt>Fails</dt><dd>Slows or stops, so people notice.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd>Family US$69.09 (≈RD$4,270) each. Community US$399 (≈RD$24,658), out of stock.</dd><dt>Yearly</dt><dd>About US$15 to 25 (≈RD$927 to 1,545)</dd><dt>Needs</dt><dd>No power, no pressure. Daily filling.</dd><dt>Fails</dt><dd>Slows or stops, so people notice.</dd></dl>
 <p class="fit">WHO's top rating against all three groups. <a href="#t-membrane">How it works</a></p>
 </article>
 
@@ -617,14 +621,14 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <article class="opt v-later" data-nopower="0" data-proven="1" data-visible="1" data-dr="0">
 <header><h3>LED UV, Class A (AquiSense Deca 30C)</h3><span class="tag later">Later upgrade</span></header>
 <div class="meta"><span class="gtrio" data-g="fpf"></span><span>Disables germs. One drinking tap.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd><a href="https://thewaterguy.ca/catalog/view/aquisense-pearl-aqua-deca-30c-led-uv-with-dynamic-power-control-2791.htm">$659.99</a>, currency not labeled (up to ≈RD$40,787), plus a valve and wiring</dd><dt>Yearly</dt><dd>Pre-filters. LEDs rated 10,000 hours.</dd><dt>Needs</dt><dd>12 to 24 V DC or a wall outlet, up to 45 W. Clear water. Certified at 0.53 gpm.</dd><dt>Fails</dt><dd>Can close a valve when the UV drops, if wired that way.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://thewaterguy.ca/catalog/view/aquisense-pearl-aqua-deca-30c-led-uv-with-dynamic-power-control-2791.htm">659.99 dollars</a>, Canadian or US, not stated (up to ≈RD$40,787), plus a valve and wiring</dd><dt>Yearly</dt><dd>Pre-filters. LEDs rated 10,000 hours.</dd><dt>Needs</dt><dd>12 to 24 V DC or a wall outlet, up to 45 W. Clear water. Certified at 0.53 gpm.</dd><dt>Fails</dt><dd>Can close a valve when the UV drops, if wired that way.</dd></dl>
 <p class="fit">The only LED unit certified for untreated water. <a href="#t-uv-led">How it works</a></p>
 </article>
 
 <article class="opt" data-nopower="0" data-proven="1" data-visible="1" data-dr="0">
 <header><h3>Mercury UV, Class A with shutoff</h3><span class="tag skip">Not for this house</span></header>
 <div class="meta"><span class="gtrio" data-g="fpf"></span><span>Disables germs. Whole house. Viqua PRO10 or Luminor.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd>US$2,350.70 to 3,813 (≈RD$145,273 to 235,643)</dd><dt>Yearly</dt><dd>Lamp US$152 to 310, plus 1.5 to 2.9 kWh a day</dd><dt>Needs</dt><dd>62 to 120 W around the clock, about 15 psi, indoors</dd><dt>Fails</dt><dd>Shuts the water, so the house goes dry each night.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd>US$2,350.70 to 3,813 (≈RD$145,273 to 235,643)</dd><dt>Yearly</dt><dd>Lamp US$152 to 310 (≈RD$9,394 to 19,158), plus 1.5 to 2.9 kWh a day</dd><dt>Needs</dt><dd>62 to 120 W around the clock, about 15 psi, indoors</dd><dt>Fails</dt><dd>Shuts the water, so the house goes dry each night.</dd></dl>
 <p class="fit">Proven, but it fights the power and the people. <a href="#t-uv-lamp">How it works</a></p>
 </article>
 
@@ -636,10 +640,10 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <details class="more" id="uvf20">
 <summary><span class="vname">Full verdict: it fits the pipes but fails the job</span></summary>
 <div class="morebody">
-<p class="price"><a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> at Tractor Supply. Not sold in the DR.</p>
+<p class="price"><a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> (≈RD$23,174) at Tractor Supply. Not sold in the DR.</p>
 <ul class="verdict">
 <li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Pressure.</strong> Rated to 80 psi on Home Depot's listing and 115 psi in the manual. The house runs about 50 to 64.</p></li>
-<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99.</p></li>
+<li class="ok"><span class="mk" role="img" aria-label="Works"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><p><strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99 (≈RD$1,544).</p></li>
 <li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Certification.</strong> None. Home Depot lists "No Certifications or Listings," and iSpring isn't on NSF's UV list.</p></li>
 <li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Dose.</strong> Not published. The only claim is 99.99% of E. coli at up to 6.6 gpm. From its stated light output, the most it could deliver at its 12 gpm rating is about 15 mJ/cm², below even Class B. That ceiling is our estimate, and real units deliver less.</p></li>
 <li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Warnings.</strong> Blue on standby, green while treating, red and a buzzer only when the LED wears out. No UV sensor, no low-UV alarm, and no way to close a valve (<a href="https://drive.google.com/file/d/1Kj1MqzcYQXU1qm8CZg2FjagKt6G64oXC/view">manual</a>).</p></li>
@@ -648,7 +652,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <li class="bad"><span class="mk" role="img" aria-label="Problem"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><p><strong>Location.</strong> Rated for indoor use. The station is on a sunny outside wall.</p></li>
 <li class="unk"><span class="mk" role="img" aria-label="Caution">?</span><p><strong>Life and warranty.</strong> The LED is rated 8,000 hours and can't be replaced. With the sprinklers and hose on the same line, that could mean a new unit in about four years. One-year warranty, and iSpring's UV warranty covers potable water only.</p></li>
 </ul>
-<p class="bottom"><strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.</p>
+<p class="bottom"><strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 (≈RD$19,158) buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.</p>
 </div>
 </details>
 </article>
@@ -670,14 +674,14 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <article class="opt v-backup" data-nopower="1" data-proven="0" data-visible="0" data-dr="1">
 <header><h3>Chlorine batches in the tinaco</h3><span class="tag backup">Emergency and tank cleaning</span></header>
 <div class="meta"><span class="gtrio" data-g="ffp"></span><span>Disables germs.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd>Bleach RD$85 to 125 a gallon (US$1.37 to 2.02). Strips US$29.89 for 50.</dd><dt>Yearly</dt><dd>A few hundred RD$ of bleach. Daily strips, about US$220.</dd><dt>Needs</dt><dd>Tank mode at 6 psi. Dose, wait an hour, test.</dd><dt>Fails</dt><dd>A missed dose is invisible without a test.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd>Bleach RD$85 to 125 a gallon (US$1.38 to 2.02). Strips US$29.89 (≈RD$1,847) for 50.</dd><dt>Yearly</dt><dd>A few hundred RD$ of bleach, under US$10. Daily strips, about US$220 (≈RD$13,596).</dd><dt>Needs</dt><dd>Tank mode at 6 psi. Dose, wait an hour, test.</dd><dt>Fails</dt><dd>A missed dose is invisible without a test.</dd></dl>
 <p class="fit">Blind to Cryptosporidium. <a href="#t-chlorine">How it works</a></p>
 </article>
 
 <article class="opt v-later" data-nopower="1" data-proven="0" data-visible="1" data-dr="0">
 <header><h3>Cyst-rated carbon block, one tap</h3><span class="tag later">Part of the upgrade</span></header>
 <div class="meta"><span class="gtrio" data-g="pnf"></span><span>Catches germs.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd>US$24.81 (≈RD$1,533) plus a housing, RD$1,025.68 at Ochoa</dd><dt>Yearly</dt><dd>6 to 12 blocks, US$149 to 298</dd><dt>Needs</dt><dd>A pressurized line. Loses 12 psi at 1 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. A bad seal is silent.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd>US$24.81 (≈RD$1,533) plus a housing, RD$1,025.68 (US$16.60) at Ochoa</dd><dt>Yearly</dt><dd>6 to 12 blocks, US$149 to 298 (≈RD$9,208 to 18,416)</dd><dt>Needs</dt><dd>A pressurized line. Loses 12 psi at 1 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. A bad seal is silent.</dd></dl>
 <p class="fit">Parasites only, so pair it with UV. <a href="#t-cyst">How it works</a></p>
 </article>
 
@@ -691,14 +695,14 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <article class="opt" data-nopower="1" data-proven="0" data-visible="1" data-dr="0">
 <header><h3>Under-sink ultrafilter (Waterdrop TSU-W)</h3><span class="tag skip">Skip</span></header>
 <div class="meta"><span class="gtrio" data-g="ppp"></span><span>Catches germs, unproven.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd><a href="https://www.waterdropfilter.com/products/3-stage-ultra-filtration-under-sink-water-filter-system">US$149.99</a> (≈RD$9,269)</dd><dt>Yearly</dt><dd>About US$139</dd><dt>Needs</dt><dd>Line pressure. Indoors. 0.6 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. Broken fibers are silent.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd><a href="https://www.waterdropfilter.com/products/3-stage-ultra-filtration-under-sink-water-filter-system">US$149.99</a> (≈RD$9,269)</dd><dt>Yearly</dt><dd>About US$139 (≈RD$8,590)</dd><dt>Needs</dt><dd>Line pressure. Indoors. 0.6 gpm.</dd><dt>Fails</dt><dd>Slows as it clogs. Broken fibers are silent.</dd></dl>
 <p class="fit">The right pore size, but no germ claim or certification.</p>
 </article>
 
 <article class="opt" data-nopower="0" data-proven="1" data-visible="0" data-dr="0">
 <header><h3>Under-sink reverse osmosis</h3><span class="tag skip">Skip</span></header>
 <div class="meta"><span class="gtrio" data-g="ppf"></span><span>Catches germs and salts.</span></div>
-<dl class="facts"><dt>Upfront</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130)</dd><dt>Yearly</dt><dd>About US$145</dd><dt>Needs</dt><dd>40 to 50 psi or a powered pump, and a drain</dd><dt>Fails</dt><dd>Low output shows. A breached membrane doesn't.</dd></dl>
+<dl class="facts"><dt>Upfront</dt><dd>US$344.99 to 439 (≈RD$21,320 to 27,130)</dd><dt>Yearly</dt><dd>About US$145 (≈RD$8,961)</dd><dt>Needs</dt><dd>40 to 50 psi or a powered pump, and a drain</dd><dt>Fails</dt><dd>Low output shows. A breached membrane doesn't.</dd></dl>
 <p class="fit">Overbuilt, and it fights the pressure and power. <a href="#t-ro">How it works</a></p>
 </article>
 </section>
@@ -718,7 +722,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <tr><td>Settle in a tank</td><td>Drain and rinse yearly</td><td>Some</td><td>Little</td><td>Some</td></tr>
 <tr><td>Slow sand filter</td><td>Scrape the top every few months</td><td>Most</td><td>Little</td><td>Most</td></tr>
 <tr><td>Sediment cartridges</td><td>Swap when flow drops, RD$78.59 (US$1.27) each</td><td>None</td><td>None</td><td>Some</td></tr>
-<tr><td>Class A UV</td><td>New lamp yearly, US$152 to 310, imported</td><td>All</td><td>Some</td><td>All</td></tr>
+<tr><td>Class A UV</td><td>New lamp yearly, US$152 to 310 (≈RD$9,394 to 19,158), imported</td><td>All</td><td>Some</td><td>All</td></tr>
 </tbody></table></section>
 <h3>What it would take</h3>
 <ul>
@@ -734,9 +738,9 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 <p>Each check is cheap and changes a specific decision. Ticks are saved on this device.</p>
 <p>Every number goes in the wall log by the filters. Pressure, kitchen tap flow and line supply are measured the same way every time, as the work guide's <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains.</p>
 <ul class="checks">
-<li><input type="checkbox" id="c1"><label for="c1"><strong>Pressure:</strong> the gauge ahead of the filters, read with all taps closed and with two taps open, once it is in. <span>Decides whether any pressurized option can work.</span></label></li>
-<li><input type="checkbox" id="c2"><label for="c2"><strong>Kitchen tap flow:</strong> fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode. <span>Sets the purifier's refill time, and whether a flow-switched UV would ever wake up.</span></label></li>
-<li><input type="checkbox" id="c11"><label for="c11"><strong>Line supply:</strong> the seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span></label></li>
+<li><input type="checkbox" id="c1"><label for="c1"><strong>Pressure,</strong> once the gauge is in. <span>Decides whether any pressurized option can work.</span></label></li>
+<li><input type="checkbox" id="c2"><label for="c2"><strong>Kitchen tap flow,</strong> in gallons per minute. <span>Sets the purifier's refill time, and whether a flow-switched UV would ever wake up.</span></label></li>
+<li><input type="checkbox" id="c11"><label for="c11"><strong>Line supply:</strong> under 2.5 minutes for the 5 gallon bucket means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span></label></li>
 <li><input type="checkbox" id="c3"><label for="c3"><strong>Cloudiness</strong> in a clear glass, on a dry day and after heavy rain. <span>A visible haze means 4 NTU or more. Decides how often to backwash and when to switch to jugs.</span></label></li>
 <li><input type="checkbox" id="c4"><label for="c4"><strong>E. coli tests</strong> on stream water, station water and purifier water. <span>Proves the purifier works, and shows how much worse rain makes the stream.</span></label></li>
 <li><input type="checkbox" id="c5"><label for="c5"><strong>Daily water use</strong> for drinking, coffee, cooking and ice, counted for a week, and where each comes from now. <span>Decides Family or Community, and how many jugs to keep.</span></label></li>
@@ -793,7 +797,7 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 </main>
 
 <footer><div class="wrap"><p>Updated December 5, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.</p><p>Back to the <a href="https://cmiano1.github.io/Dominican-House/water/">plan, map and buy list</a> or the <a href="https://cmiano1.github.io/Dominican-House/water/work.html">work guide</a>.</p></div></footer>
-<nav class="tabs" aria-label="Sections"><a class="tab" href="#plan">Plan</a><a class="tab" href="#germs">Germs</a><a class="tab" href="#tech">Options</a><a class="tab" href="#compare">Compare</a><a class="tab" href="#checks">Visit</a><button type="button" class="tab lg" aria-label="EN ES: English / Español"><span data-l="en">EN</span> <span data-l="es">ES</span></button></nav>
+<nav class="tabs" aria-label="Sections"><a class="tab" href="#plan">Plan</a><a class="tab" href="#germs">Germs</a><a class="tab" href="#tech">Op&shy;tions</a><a class="tab" href="#compare">Com&shy;pare</a><a class="tab" href="#checks">Visit</a><button type="button" class="tab lg" aria-label="EN ES: English / Español"><span data-l="en">EN</span> <span data-l="es">ES</span></button></nav>
 
 <script>
 (function(){
@@ -828,7 +832,9 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
  /* language: a ?lang= link first, then the choice stored by any water page, then the phone's language.
     Coming back with the back button, the stored choice wins, since it may have changed on another page. */
  var q=null,back=false;try{q=new URLSearchParams(location.search).get('lang');back=performance.getEntriesByType('navigation')[0].type==='back_forward'}catch(e){}
- var lang='en';try{lang=(!back&&q)||localStorage.getItem('wsg_lang')||q||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en')}catch(e){}
+ /* only the read of the stored choice is guarded: a phone that blocks storage still gets its own language */
+ var saved=null;try{saved=localStorage.getItem('wsg_lang')}catch(e){}
+ var lang=(!back&&q)||saved||q||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en');
  lang=lang==='es'?'es':'en';
 
  /* page text: each leaf element is keyed by a hash of its English HTML; the build fills ES with the Spanish */
@@ -932,11 +938,17 @@ html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
   b.addEventListener('change',function(){st[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}});
  });
 
- /* bottom bar: the labels shrink together, and only if a fallback font is wider than Barlow Condensed */
+ /* bottom bar: labels never go under 14px. Only a fallback font wider than Barlow Condensed needs this: the labels
+    shrink together, down to 14px, if that keeps every one on one line. If it can't, they keep their size and the
+    long ones break onto two lines at their soft hyphens. */
  function fitTabs(){var T=[].slice.call(document.querySelectorAll('a.tab'));if(!T.length)return;
-  T.forEach(function(a){a.style.fontSize=''});var f=parseFloat(getComputedStyle(T[0]).fontSize);
+  T.forEach(function(a){a.style.fontSize=''});var f0=parseFloat(getComputedStyle(T[0]).fontSize),f=f0;
+  function set(v){T.forEach(function(a){a.style.fontSize=v+'px'})}
   function over(){return T.some(function(a){return a.scrollWidth>a.clientWidth+1})}
-  while(over()&&f>12){f-=.5;T.forEach(function(a){a.style.fontSize=f+'px'})}}
+  function lines(a){var r=document.createRange(),n={};r.selectNodeContents(a);[].forEach.call(r.getClientRects(),function(x){n[Math.round(x.top)]=1});return Object.keys(n).length}
+  function wraps(){return T.some(function(a){return lines(a)>1})}
+  while((over()||wraps())&&f>14){f=Math.max(14,f-.5);set(f)}
+  if(wraps()){f=f0;set(f);while(over()&&f>14){f=Math.max(14,f-.5);set(f)}}}
  window.addEventListener('resize',fitTabs);
  try{document.fonts.ready.then(fitTabs);document.fonts.addEventListener('loadingdone',fitTabs)}catch(err){}
 

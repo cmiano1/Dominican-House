@@ -84,7 +84,7 @@ ES.update({
 78: 'Manojos de fibras huecas de plástico cuyas paredes están llenas de aberturas de unos 0.01 a 0.1 µm. El agua pasa por las paredes y los gérmenes se quedan atrás. Los modelos de gravedad, como el LifeStraw Family y el Community, cuelgan un envase de agua de la pluma por encima de la membrana, así que no necesitan electricidad ni presión. Apretar una pera empuja el agua al revés para limpiar las fibras, lo que se llama retrolavado.',
 79: 'Bacterias, virus y parásitos. La OMS probó el LifeStraw Community y el Family 1.0 y les dio tres estrellas a los dos, su calificación más alta (<a href="@1">OMS</a>). En un ensayo en 16 comunidades dominicanas, los filtros de fibra hueca en las casas bajaron la diarrea en el hogar de 25.6% a 9.76% (<a href="@2">Tintle 2021</a>).',
 80: 'Ni electricidad ni presión. Alguien lo llena, y el agua turbia hace que se tape más rápido.',
-81: '<b>A la vista.</b> Se pone lento a medida que se tapa, y el Community sencillamente deja de dar agua al final de su vida. Queda un riesgo silencioso: una fibra rota, que una prueba de gérmenes descubre.',
+81: '<b>A la vista.</b> Se pone lenta a medida que se tapa, y el Community sencillamente deja de dar agua al final de su vida. Queda un riesgo silencioso: una fibra rota, que una prueba de gérmenes descubre.',
 82: '<a href="@1">LifeStraw Family</a>, US$69.09 (≈RD$4,270), sirve para unos 18,000 L (4,755 gal). <a href="@2">LifeStraw Community</a>, US$399 (≈RD$24,658), unos 100,000 L, agotado por ahora. Las membranas bajo el fregadero, como la Waterdrop TSU-W, no prometen nada contra gérmenes.',
 83: 'La fuente de agua de tomar recomendada. Ver <a href="#plan">el plan</a>.',
 84: 'Atrapa casi todo, pero necesita presión, un desagüe y piezas importadas.',
@@ -403,7 +403,7 @@ ES_NEW = {
 '<strong>Everyone at the house:</strong> follows the rule, and drinks and makes ice only from botellón, later from the purifier.':
  '<strong>Todos en la casa:</strong> siguen la regla, y toman y hacen hielo solo con agua de botellón, y más adelante del purificador.',
 '<strong>Groundskeeper:</strong> once the purifier is in, fills it every morning and backwashes it when it slows. Swaps the sediment cartridges using the station card.':
- '<strong>El encargado:</strong> cuando ya esté el purificador, lo llena cada mañana y le hace retrolavado cuando se pone lento. Cambia los cartuchos de sedimento con la tarjeta de la estación.',
+ '<strong>El encargado:</strong> cuando ya esté el purificador, lo llena cada mañana y le hace retrolavado cuando se pone lento. Cambia los cartuchos de sedimento con la tarjeta de los filtros.',
 '<strong>Project lead (Chris):</strong> the purifier\'s parts, and the E. coli tests on each visit.':
  '<strong>Quien dirige el proyecto (Chris):</strong> las piezas del purificador y las pruebas de E. coli en cada visita.',
 'The full list, with when to call Chris, is in the work guide under <a href="https://cmiano1.github.io/Dominican-House/water/work.html#roles">Who does what</a>.':
@@ -416,7 +416,7 @@ ES_NEW = {
  'Hasta que llegue el purificador, la otra opción aparte del botellón. Después, el último recurso cuando no hay ni purificador ni botellones.',
 'The drinking water until the purifier arrives, then the backup for muddy days, purifier swaps and failed tests. Choose a registered brand with an intact seal.':
  'El agua de tomar hasta que llegue el purificador, y después el respaldo para los días de agua turbia, los cambios del purificador y las pruebas que salgan mal. Escoger una marca registrada con el sello intacto.',
-'The pick, phase 3': 'La escogida, fase 3',
+'The pick, phase 3': 'El escogido, fase 3',
 'Now, then backup': 'Ahora, luego respaldo',
 'Now, then emergency': 'Ahora, luego emergencia',
 'Until the purifier arrives, the alternative to botellón. Later, the fallback when the purifier and jugs are both out. <a href="#t-boil">How it works</a>':
@@ -424,23 +424,81 @@ ES_NEW = {
 # the UVF20 verdict now folds into its comparison card
 'No certification, no published dose.': 'Sin certificación, sin dosis publicada.',
 'Full verdict: it fits the pipes but fails the job': 'Veredicto completo: cabe en los tubos pero no hace el trabajo',
-# next visit: the measurement names and methods of the work guide's record
+# next visit: the measurement names; how each is measured is in the work guide's record
 'Every number goes in the wall log by the filters. Pressure, kitchen tap flow and line supply are measured the same way every time, as the work guide\'s <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains.':
  'Cada número se anota en el registro de la pared, junto a los filtros. La presión, el chorro de la pluma de la cocina y el agua que trae la línea se miden siempre igual, como explica el <a href="@1">registro</a> de la guía de trabajo.',
-'<strong>Pressure:</strong> the gauge ahead of the filters, read with all taps closed and with two taps open, once it is in. <span>Decides whether any pressurized option can work.</span>':
- '<strong>Presión:</strong> se lee el manómetro antes de los filtros con todas las plumas cerradas y con dos plumas abiertas, cuando ya esté puesto. <span>Decide si alguna opción con presión puede funcionar.</span>',
-'<strong>Kitchen tap flow:</strong> fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode. <span>Sets the purifier\'s refill time, and whether a flow-switched UV would ever wake up.</span>':
- '<strong>Chorro de la pluma de la cocina:</strong> se llena un galón con la pluma de la cocina abierta del todo y se cuentan los segundos. Galones por minuto = 60 ÷ segundos. Se hace en modo Directo y en modo Tinaco. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
-'<strong>Line supply:</strong> the seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span>':
- '<strong>Agua que trae la línea:</strong> los segundos que tarda en llenarse una cubeta de 5 galones en la entrada del tinaco. Menos de 2.5 minutos quiere decir que la línea mantiene el tinaco lleno. <span>Muestra si el tinaco se mantiene lleno para los días de agua sucia y para las tandas de cloro.</span>',
+# each check names its measurement and what it decides; the method is in the work guide's record
+'<strong>Pressure,</strong> once the gauge is in. <span>Decides whether any pressurized option can work.</span>':
+ '<strong>Presión,</strong> cuando ya esté puesto el manómetro. <span>Decide si alguna opción con presión puede funcionar.</span>',
+'<strong>Kitchen tap flow,</strong> in gallons per minute. <span>Sets the purifier\'s refill time, and whether a flow-switched UV would ever wake up.</span>':
+ '<strong>Chorro de la pluma de la cocina,</strong> en galones por minuto. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
+'<strong>Line supply:</strong> under 2.5 minutes for the 5 gallon bucket means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span>':
+ '<strong>Agua que trae la línea:</strong> menos de 2.5 minutos para la cubeta de 5 galones quiere decir que la línea mantiene el tinaco lleno. <span>Muestra si el tinaco se mantiene lleno para los días de agua sucia y para las tandas de cloro.</span>',
 'Updated December 5, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.':
  'Actualizado el 5 de diciembre de 2026. Precios leídos en las páginas en vivo el 4 y 5 de diciembre de 2026. Las cifras en RD$ son conversiones a RD$61.80 por US$1, salvo cuando una tienda dominicana daba el precio en pesos.',
 # bottom bar
-'Plan': '=', 'Germs': 'Gérmenes', 'Options': 'Opciones', 'Compare': 'Comparar', 'Visit': 'Visita', 'Sections': 'Secciones',
+# soft hyphens (\u00ad): on a narrow phone a long label breaks onto two lines instead of shrinking under 14px
+'Plan': '=', 'Germs': 'Gér\u00adme\u00adnes', 'Op\u00adtions': 'Op\u00adcio\u00adnes', 'Com\u00adpare': 'Com\u00adpa\u00adrar', 'Visit': 'Visita', 'Sections': 'Secciones',
 # names for diagrams, notes and scrolling tables
 'Water path: stream to spin-down screen and sediment cartridges, then to the house taps for washing. In phase 3, kitchen tap water goes through a gravity purifier into a covered container for drinking, cooking and ice. Botellones supply the drinking water now and stay as the backup.':
  'Recorrido del agua: del arroyo al prefiltro de malla y a los cartuchos de sedimento, y de ahí a las plumas de la casa para lavar. En la fase 3, el agua de la pluma de la cocina pasa por un purificador por gravedad a un envase tapado para tomar, cocinar y el hielo. Los botellones dan el agua de tomar ahora y quedan de respaldo.',
 'A warning on data sheets': 'Un aviso de las hojas de datos',
 'The layers compared': 'Las capas comparadas',
 'The honest trade': 'El balance honesto',
+# Dec 5, 2026: every price in both currencies (conversions at the rate in FACTS that day); the cost chart says US$ on each value
+'First-year cost, in US dollars': 'Costo del primer año, en dólares (US$)',
+'Running costs come to about US$55 to 130 a year (≈RD$3,400 to 8,000), plus RD$110 to 115 (US$1.78 to 1.86) for each backup jug. That matches or beats buying only botellones.':
+ 'Mantenerlo sale en unos US$55 a 130 al año (≈RD$3,400 a 8,000), más RD$110 a 115 (US$1.78 a 1.86) por cada botellón de respaldo. Eso iguala o le gana a comprar solo botellones.',
+'Getting it there: two Family units fit under the US$200 (≈RD$12,360) courier exemption once you register in Aduanas\' RUA registry (<a href="https://eldinero.com.do/369577/desde-ya-usuarios-de-courier-deben-registrarse-en-aduanas-para-recibir-paquetes/">elDinero</a>). A Community and its spare fit the US$500 (≈RD$30,900) allowance for new goods in luggage (<a href="https://listindiario.com/la-republica/20260903/puedes-traer-rd-declarar-debes-reportar-aduanas_920794.html">Listín Diario</a>).':
+ 'Cómo traerlo: dos Family caben en la exención de US$200 (≈RD$12,360) para courier después de registrarse en el RUA de Aduanas (<a href="@1">elDinero</a>). Un Community y su repuesto caben en la franquicia de US$500 (≈RD$30,900) para mercancía nueva en el equipaje (<a href="@2">Listín Diario</a>).',
+'Pentek CBC-10, <a href="https://www.freshwatersystems.com/products/9-3-4-pentek-cbc-10-carbon-block-cto-cyst-0-5-mic-filter">US$24.81</a> (≈RD$1,533), plus a 10 in housing, <a href="https://ochoa.com.do/producto/filtro-de-agua-tranparente-10-01171236">RD$1,025.68</a> (US$16.60) at Ochoa. Its cyst claim rests on the maker\'s own tests. Doulton\'s ceramic is NSF certified, but only in Doulton\'s own housings.':
+ 'Pentek CBC-10, <a href="@1">US$24.81</a> (≈RD$1,533), más un vaso de filtro de 10 pulgadas, <a href="@2">RD$1,025.68</a> (US$16.60) en Ochoa. Lo que dice de quistes se basa en pruebas del mismo fabricante. La cerámica Doulton tiene certificación NSF, pero solo en los vasos de la propia Doulton.',
+'US$344.99 to 439 (≈RD$21,320 to 27,130) for under-sink units in the US. Used units ask RD$45,000 to 60,000 (US$728 to 971) on <a href="https://www.corotos.com.do/k/osmosis%20inversa">Corotos</a>. About US$145 (≈RD$8,961) a year in cartridges.':
+ 'De US$344.99 a 439 (≈RD$21,320 a 27,130) por equipos bajo el fregadero en EE. UU. Los usados piden de RD$45,000 a 60,000 (US$728 a 971) en <a href="@1">Corotos</a>. Unos US$145 (≈RD$8,961) al año en cartuchos.',
+'Unscented bleach, RD$85 to 125 a gallon (US$1.38 to 2.02) at <a href="https://supermercadosnacional.com/limpieza-y-desechables/cuidado-de-la-casa/cloro">Nacional</a> and Plaza Lama. Test strips, <a href="https://usabluebook.com/hach-free-1-total-chlorine-test-strips-0-10-mg-3-l-41264">US$29.89 for 50</a> (≈RD$1,847). Skip "3 en 1" pool tablets, which add copper, aluminum and boron.':
+ 'Cloro sin olor, de RD$85 a 125 el galón (US$1.38 a 2.02) en <a href="@1">Nacional</a> y Plaza Lama. Tiras de prueba, <a href="@2">US$29.89 por 50</a> (≈RD$1,847). Evitar las pastillas de piscina "3 en 1", que le añaden cobre, aluminio y boro.',
+'Clear water, under 1 NTU, after a 5 µm filter. Power around the clock, 30 to 120 W. An indoor spot. About 15 psi. A new lamp every year, US$152 to 310 (≈RD$9,394 to 19,158), imported.':
+ 'Agua clara, por debajo de 1 NTU, después de un filtro de 5 µm. Electricidad día y noche, de 30 a 120 W. Un lugar adentro. Unos 15 psi. Una lámpara nueva cada año, de US$152 a 310 (≈RD$9,394 a 19,158), importada.',
+"iSpring UVF20, US$309.99 (≈RD$19,157). iSpring UVF8, US$106.99 (≈RD$6,612). Acuva ArrowMAX 2.0, US$599.99 (≈RD$37,079). Deca 30C, 659.99 dollars at a Canadian dealer that doesn't say whether Canadian or US (up to ≈RD$40,787).":
+ 'iSpring UVF20, US$309.99 (≈RD$19,157). iSpring UVF8, US$106.99 (≈RD$6,612). Acuva ArrowMAX 2.0, US$599.99 (≈RD$37,079). Deca 30C, 659.99 dólares en un distribuidor de Canadá que no dice si son canadienses o de EE. UU. (hasta ≈RD$40,787).',
+'<a href="https://thewaterguy.ca/catalog/view/aquisense-pearl-aqua-deca-30c-led-uv-with-dynamic-power-control-2791.htm">659.99 dollars</a>, Canadian or US, not stated (up to ≈RD$40,787), plus a valve and wiring':
+ '<a href="@1">659.99 dólares</a>, canadienses o de EE. UU., sin decir cuáles (hasta ≈RD$40,787), más una válvula y el cableado',
+'About RD$110 to 115 a jug (US$1.78 to 1.86) at colmados (<a href="https://ensegundos.do/2025/05/12/botellon-de-agua-aumenta-a-rd115">En Segundos</a>). RD$4,800 to 11,040 (US$78 to 179) a year for two people. Hand pump, <a href="https://jumbo.com.do/bomba-manual-para-botellon-de-agua-lider-3556416">RD$350 (US$5.66) at Jumbo</a>. Bottom-load cooler, <a href="https://jumbo.com.do/electro-hogar/refrigeracion/dispensadores-de-agua">RD$15,295 to 17,995</a> (US$247 to 291).':
+ 'Unos RD$110 a 115 el botellón (US$1.78 a 1.86) en los colmados (<a href="@1">En Segundos</a>). De RD$4,800 a 11,040 (US$78 a 179) al año para dos personas. Bomba de mano, <a href="@2">RD$350 (US$5.66) en Jumbo</a>. Dispensador de carga por abajo, <a href="@3">RD$15,295 a 17,995</a> (US$247 a 291).',
+'Purchase plus one year of parts, our estimate from the prices on this page. Bars run from US$0 at left to about US$4,200 (≈RD$259,560) at right, and each US$100 is about RD$6,180. Two LifeStraw Family units are in yellow.':
+ 'Compra más un año de piezas, cálculo nuestro con los precios de esta página. Las barras van de US$0 a la izquierda a unos US$4,200 (≈RD$259,560) a la derecha, y cada US$100 son unos RD$6,180. Los dos LifeStraw Family están en amarillo.',
+'About US$15 to 25 (≈RD$927 to 1,545)': 'Unos US$15 a 25 (≈RD$927 a 1,545)',
+'Lamp US$152 to 310 (≈RD$9,394 to 19,158), plus 1.5 to 2.9 kWh a day':
+ 'Lámpara de US$152 a 310 (≈RD$9,394 a 19,158), más 1.5 a 2.9 kWh al día',
+'<a href="https://www.homedepot.com/p/342139862">US$309.99</a> (≈RD$19,157) at iSpring and Home Depot, <a href="https://www.tractorsupply.com/tsc/product/ispring-whole-house-led-uv-water-filter-12-gdp">US$374.99</a> (≈RD$23,174) at Tractor Supply. Not sold in the DR.':
+ '<a href="@1">US$309.99</a> (≈RD$19,157) en iSpring y Home Depot, <a href="@2">US$374.99</a> (≈RD$23,174) en Tractor Supply. No se vende en RD.',
+'<strong>Power.</strong> 23 W, drawn only while water flows. A spare adapter costs US$24.99 (≈RD$1,544).':
+ '<strong>Electricidad.</strong> 23 W, solo mientras corre el agua. Un adaptador de repuesto cuesta US$24.99 (≈RD$1,544).',
+'<strong>Verdict:</strong> it would run, but it should never be the reason anyone drinks from the tap. A barrier that looks complete teaches people to trust the tap. The US$310 (≈RD$19,158) buys more safety as a purifier and germ tests. If it stays on the list, ask iSpring (678-801-9308) for the wake-up flow, the air temperature limit, the thread type and the warranty terms for stream water.':
+ '<strong>Veredicto:</strong> funcionaría, pero nunca debe ser la razón para que alguien tome de la pluma. Una barrera que parece completa le enseña a la gente a confiar en la pluma. Los US$310 (≈RD$19,158) compran más seguridad en un purificador y pruebas de gérmenes. Si sigue en la lista, preguntarle a iSpring (678-801-9308) por el flujo que lo despierta, el límite de temperatura del aire, el tipo de rosca y la garantía para agua de arroyo.',
+'Bleach RD$85 to 125 a gallon (US$1.38 to 2.02). Strips US$29.89 (≈RD$1,847) for 50.':
+ 'Cloro de RD$85 a 125 el galón (US$1.38 a 2.02). Tiras a US$29.89 (≈RD$1,847) por 50.',
+'A few hundred RD$ of bleach, under US$10. Daily strips, about US$220 (≈RD$13,596).':
+ 'Unos cientos de pesos de cloro, menos de US$10. Tiras diarias, unos US$220 (≈RD$13,596).',
+'US$24.81 (≈RD$1,533) plus a housing, RD$1,025.68 (US$16.60) at Ochoa':
+ 'US$24.81 (≈RD$1,533) más un vaso, RD$1,025.68 (US$16.60) en Ochoa',
+'6 to 12 blocks, US$149 to 298 (≈RD$9,208 to 18,416)':
+ 'De 6 a 12 bloques, US$149 a 298 (≈RD$9,208 a 18,416)',
+'About US$139 (≈RD$8,590)': 'Unos US$139 (≈RD$8,590)',
+'About US$145 (≈RD$8,961)': 'Unos US$145 (≈RD$8,961)',
+'New lamp yearly, US$152 to 310 (≈RD$9,394 to 19,158), imported':
+ 'Lámpara nueva cada año, de US$152 a 310 (≈RD$9,394 a 19,158), importada',
+'First-year cost by option, from gas only for boiling to US$2,500 to 4,120 (≈RD$154,500 to 254,616) for mercury UV':
+ 'Costo del primer año por opción, desde solo el gas para hervir hasta US$2,500 a 4,120 (≈RD$154,500 a 254,616) para la UV de mercurio',
+'US$85–185': '=',
+'US$155–165': '=',
+'US$60–250': '=',
+'US$289': '=',
+'US$190–340': '=',
+'US$310': '=',
+'US$490–585': '=',
+'US$600': '=',
+'US$700+': '=',
+'US$900–1,335+': '=',
+'US$2,500–4,120': '=',
 }

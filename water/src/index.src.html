@@ -71,8 +71,9 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .pv{fill:#fff;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
 .wa{fill:var(--wat)}.so{fill:var(--tierra)}.ro{fill:var(--roca);stroke:var(--ink);stroke-width:2}.ye{fill:var(--casa);stroke:var(--ink);stroke-width:2.5}.tk{fill:#2b3438}.ag{fill:var(--agua)}
 .fl{stroke:var(--tubo);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 14px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
-.lb{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.pn circle{fill:var(--casa);stroke:var(--ink);stroke-width:2}.pn text{font:700 16px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+/* drawing labels: 16 units render at 14px or more on a 390px phone (the drawings are 334 to 358px wide there) */
+.lb{font:700 16px "Barlow Condensed",sans-serif;fill:var(--ink)}
 .seg{stroke:var(--tubo);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
 [data-mode=direct] .tout,[data-mode=tank] .byp{stroke:var(--dry)}
 .vo{fill:var(--tubo);stroke:var(--ink);stroke-width:2}.vc{fill:var(--truper);stroke:var(--ink);stroke-width:2}
@@ -124,6 +125,8 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;z-index:2;font:700 1.1rem
 .tab.lg span{padding:2px 7px;border-radius:3px;color:rgba(255,255,255,.65)}
 .tab.lg span.on{background:var(--casa);color:var(--ink)}
 .tab{white-space:nowrap;overflow:hidden}
+/* labels stay at 14px or more; a long one breaks onto two lines at a soft hyphen rather than shrink or spill */
+a.tab{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px 2px 8px;line-height:1.1;white-space:normal}
 html:lang(es) a.tab{font-size:1.02rem;letter-spacing:-.01em}
 .go:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
 h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
@@ -135,7 +138,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 .jobs li{margin:10px 0}
 .dx{display:contents}html[lang^=es] .d-en,html:not([lang^=es]) .d-es{display:none!important}.chip.prg{background:var(--casa)}
 @media (max-width:480px){.phase dl,.cause dl{display:block}.phase dt,.cause dt{padding:8px 12px 0;border-top:1px solid var(--rule)}.phase dd,.cause dd{padding:2px 12px 9px;border-top:0}.phase dl>dt:first-child{border-top:0}}
-@media (max-width:360px){.two{grid-template-columns:1fr}.tab,html:lang(es) a.tab{font-size:.86rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
+@media (max-width:360px){.two{grid-template-columns:1fr}.tab,html:lang(es) a.tab{font-size:.875rem}a.tab{padding-left:0;padding-right:0}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
 /*site*//*/site*/
 </style>
 </head>
@@ -158,7 +161,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <path d="M266 144L300 182M300 144L266 182" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
 <path class="ag" d="M322 180L350 160L378 180Z"/><rect class="ye" x="328" y="180" width="46" height="42"/>
 <g fill="#1e6fd9" stroke="#10242b" stroke-width="1.5"><rect x="334" y="198" width="6" height="14" rx="2"/><rect x="343" y="198" width="6" height="14" rx="2"/><rect x="352" y="198" width="6" height="14" rx="2"/></g>
-<g class="pn"><circle cx="52" cy="38" r="12"/><text x="52" y="43">1</text><circle cx="108" cy="58" r="12"/><text x="108" y="63">2</text><circle cx="168" cy="104" r="12"/><text x="168" y="109">3</text><circle cx="283" cy="122" r="12"/><text x="283" y="127">4</text><circle cx="350" cy="140" r="12"/><text x="350" y="145">5</text></g>
+<g class="pn"><circle cx="52" cy="38" r="12"/><text x="52" y="44">1</text><circle cx="108" cy="58" r="12"/><text x="108" y="64">2</text><circle cx="168" cy="104" r="12"/><text x="168" y="110">3</text><circle cx="283" cy="122" r="12"/><text x="283" y="128">4</text><circle cx="350" cy="140" r="12"/><text x="350" y="146">5</text></g>
 <text class="lb" x="76" y="34">about 1,190 ft up</text><text class="lb" x="374" y="250" text-anchor="end">about 1,035 ft up</text>
 <text class="lb" x="150" y="210" text-anchor="middle">about 1,600 ft of pipe</text>
 </svg>
@@ -253,14 +256,15 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <dt>It worked if</dt><dd>E. coli tests of the purifier water come back clean on every visit.</dd></dl></li>
 </ol>
 <h3>Numbers that decide what comes next</h3>
+<p>Pressure, line supply and kitchen tap flow are measured the same way every time, as the work guide's <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains. Every number goes in the paper log on the wall by the filters.</p>
 <ul class="nums">
 <li><b>Pressure, all taps closed:</b> the true height of the stream above the house, about 23 ft for every 10 psi. Above 85 psi, work stops until the plan is checked: the pipe and the filter housings have limits.</li>
 <li><b>Pressure, two taps open:</b> above 30 psi, the pipe is fine. Below 15, the lower pipe is the choke, and the answer is bigger pipe or the pump.</li>
-<li><b>Line supply:</b> seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full.</li>
-<li><b>Kitchen tap flow:</b> seconds to fill a 1 gallon jug from the kitchen tap opened all the way, in Direct mode and in Tinaco mode. Gallons per minute = 60 ÷ seconds, the baseline for every later change.</li>
+<li><b>Line supply:</b> under 2.5 minutes for the 5 gallon bucket means the line keeps the tank full.</li>
+<li><b>Kitchen tap flow,</b> in gallons per minute: the baseline for every later change.</li>
 <li><b>Thumb test,</b> pressed hard beside the torn hole in the tinaco: plastic that flexes can be repaired; plastic that cracks or flakes means a new tank.</li>
 </ul>
-<p class="cap">Pressure is read on the gauge ahead of the filters, once it is in. Every number goes in the paper log on the wall by the filters. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">How each one is measured</a></p>
+<p class="cap">The pressure readings start once the gauge is in.</p>
 <h3>Who does what</h3>
 <p>Everyone at the house follows the rule and knows the three everyday valve positions. The groundskeeper builds phase 1 and keeps up the routines, and the project lead (Chris) decides, buys the parts and checks each job. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#roles">Who does what, in full</a></p>
 <h3>What changes day to day</h3>
@@ -272,7 +276,6 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <li><b>Part names vary.</b> The Spanish names here are the common ones. The photos are the backup.</li>
 </ul>
 <h2 id="buy">Buy list</h2>
-<div class="box alert"><p><b>Two numbers are still needed before the next trip to the store:</b> the steps from the tinaco to the filters (one 19 ft length of pipe is about 7 steps), and the widest part of the torn hole in the tinaco, which the repair fitting has to cover.</p></div>
 <h3>Opening line at the counter</h3>
 <span class="say long">Buenos días. Tengo una tubería de PVC de presión que baja agua de un arroyo. Me faltan unas piezas para terminar la toma, poner un manómetro y cambiar los cartuchos de los filtros.</span>
 <p class="cap">Yellow is what to say. Part names change from shop to shop, so each item has a photo that enlarges with a tap, ready to show the clerk. "Ver fotos" opens more. A ticked box marks an item as bought and stays ticked on this phone.</p>
@@ -306,12 +309,12 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <path id="v1" class="vo" d="M64 94h28l-28 28h28z"/><path id="v2" class="vo" d="M278 178h28l-28 28h28z"/><path id="v3" class="vo" d="M64 278h28l-28 28h28z"/>
 <text class="lb" x="100" y="113">V1</text><text class="lb" x="252" y="197">V2</text><text class="lb" x="100" y="297">V3</text>
 <circle class="ag" cx="180" cy="62" r="8"/><circle class="ag" cx="180" cy="306" r="8"/>
-<rect class="pv" x="104" y="332" width="152" height="40" rx="5"/><text class="lb" x="180" y="358" text-anchor="middle">Pre-filter and filters</text>
+<rect class="pv" x="92" y="332" width="176" height="40" rx="5"/><text class="lb" x="180" y="358" text-anchor="middle">Pre-filter and filters</text>
 <text class="lb" x="192" y="26">from the hill</text><text class="lb" x="192" y="408">to the house</text>
 </svg>
 <p class="modetxt" id="modetxt"></p>
 </div>
-<p>Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#test">The valve card</a></p>
+<p>Three positions for everyday life (normal, stream low, stream muddy) and one for repairs. Never V2 and V3 open at the same time. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#test-s4">The valve card</a></p>
 <p>The tinaco sits only about 15 ft above the filters, roughly 6 psi, while the hill gives 50 to 64 psi. That is why the tank sits beside the line and the house runs direct on normal days.</p>
 <h3>Order of work</h3>
 <ol class="jobs">
@@ -411,6 +414,18 @@ function renderLists(){
 const sch=document.getElementById('schem'),mt=document.getElementById('modetxt');
 function setMode(m){sch.dataset.mode=m;mt.textContent=MT[lang][m];sch.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 sch.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+// Bottom bar: labels never go under 14px. Only a fallback font wider than Barlow Condensed needs this: the labels
+// shrink together, down to 14px, if that keeps every one on one line. If it can't, they keep their size and the
+// long ones break onto two lines at their soft hyphens.
+function fitTabs(){const T=[...document.querySelectorAll('a.tab')];if(!T.length)return;
+ T.forEach(a=>{a.style.fontSize=''});const f0=parseFloat(getComputedStyle(T[0]).fontSize);let f=f0;
+ const set=v=>T.forEach(a=>{a.style.fontSize=v+'px'}),over=()=>T.some(a=>a.scrollWidth>a.clientWidth+1);
+ const lines=a=>{const r=document.createRange();r.selectNodeContents(a);return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size};
+ const wraps=()=>T.some(a=>lines(a)>1);
+ while((over()||wraps())&&f>14){f=Math.max(14,f-.5);set(f)}
+ if(wraps()){f=f0;set(f);while(over()&&f>14){f=Math.max(14,f-.5);set(f)}}}
+addEventListener('resize',fitTabs);
+try{document.fonts.ready.then(fitTabs);document.fonts.addEventListener('loadingdone',fitTabs)}catch(e){}
 function setLang(l,save){
  lang=l==='es'?'es':'en';const es=lang==='es',de=document.documentElement;
  if(save)try{localStorage.setItem('wsg_lang',lang)}catch(e){}
@@ -424,7 +439,7 @@ function setLang(l,save){
  for(const t of AT)t.e.setAttribute(t.a,es&&ES[t.k]!==undefined?ES[t.k]:t.en);
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  document.querySelectorAll('.lg span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));
- renderLists();setMode(sch.dataset.mode||'direct');
+ renderLists();setMode(sch.dataset.mode||'direct');fitTabs();
  de.classList.remove('i18n-wait')}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
 document.querySelector('.lg').addEventListener('click',()=>setLang(lang==='es'?'en':'es',true));
