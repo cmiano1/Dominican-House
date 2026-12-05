@@ -35,8 +35,11 @@ PARTS = {
  'sil': ("Clear silicone", "Silicón transparente", "Un silicón transparente"),
  'gau2': ("Pressure gauge, 1/4 in thread", "Manómetro, rosca de 1/4", "Un manómetro de agua de 150 libras, con rosca de un cuarto"),
  'cap2': ("PVC caps, 1/2 in and 3/4 in", "Tapones de PVC, de 1/2 y de 3/4", "Un tapón de PVC de media pulgada y uno de tres cuartos, lisos, de los de pegar"),
- 'cart': ("Sediment cartridge, 5 micron", "Cartucho de sedimento, 5 micras", "Cartucho de sedimento de diez pulgadas, de cinco micras"),
+ 'cart20': ("Sediment cartridge, 10 in, 20 micron", "Cartucho de sedimento, 10 pulgadas, 20 micras", "Cartucho de sedimento de diez pulgadas, de veinte micras"),
+ 'cart': ("Sediment cartridge, 10 in, 5 micron", "Cartucho de sedimento, 10 pulgadas, 5 micras", "Cartucho de sedimento de diez pulgadas, de cinco micras"),
 }
+# parts that share another part's photo (parts/<file>.jpg and parts_lg/<file>.jpg)
+PART_IMG = {'cart20': 'cart'}
 
 MISSING = ("still to find", "falta conseguir")
 NEXTTRIP = ("next store trip", "próximo viaje")
@@ -360,48 +363,51 @@ dict(id='test', n=5, tab=("Test", "Prueba"),
  chips=[(("half a day", "medio día"), ''), (("water on", "con agua"), 'ok'), (("the project lead and everyone at the house", "quien dirige el proyecto y todos en la casa"), '')],
  why=("The building is finished when the pipes are dry. The change is finished when the numbers are written down and everyone at the house can run the system without help.",
       "La construcción termina cuando los tubos están secos. El cambio termina cuando los números están apuntados y todos en la casa saben manejar el sistema sin ayuda."),
- photos=[('site/filters.jpg', ("The filter station", "Los filtros"), ("Brass pre-filter at the right, three housings, bypass loop above. Water runs from right to left.", "Prefiltro de bronce a la derecha, tres vasos de filtro y el bypass por arriba. El agua corre de derecha a izquierda."))],
+ photos=[('site/filters.jpg', ("The filter station", "Los filtros"), ("Brass pre-filter at the right, then housings 1, 2 and 3, with the bypass loop above. Water runs from right to left.", "Prefiltro de bronce a la derecha, después los vasos 1, 2 y 3, con el bypass por arriba. El agua corre de derecha a izquierda."))],
  gate=[
   ("Jobs 1 to 4 have passed their checks.", "Los Trabajos 1 al 4 pasaron sus revisiones."),
-  ("A bucket or container of known size is at the yard tap, with a phone to time it.", "Hay una cubeta o un envase de tamaño conocido en la pluma del patio, y un celular para tomar el tiempo."),
+  ("A 1 gallon jug is at the kitchen tap and a 5 gallon bucket at the tinaco inlet, with a phone to time them.", "Hay un galón vacío en la pluma de la cocina y una cubeta de 5 galones en la entrada del tinaco, con un celular para tomar el tiempo."),
  ],
- parts=[('cart', 'x1', None), ('gau2', 'x1', NEXTTRIP), ('tee', 'x1', NEXTTRIP), ('tef', 'x1', None)],
- tools=("Also: the marker, tape, and a card or a piece of board for the wall by the filters.", "Además: el marcador, cinta adhesiva, y una tarjeta o un pedazo de tabla para la pared de los filtros."),
+ parts=[('cart20', 'x2', NEXTTRIP), ('cart', 'x2', NEXTTRIP), ('gau2', 'x1', NEXTTRIP), ('tee', 'x1', NEXTTRIP), ('tef', 'x1', None)],
+ tools=("Also: the marker, tape, the paper wall log, and a card or a piece of board for the wall by the filters.", "Además: el marcador, cinta adhesiva, el registro de papel para la pared, y una tarjeta o un pedazo de tabla para la pared de los filtros."),
  figs=[],
  steps=[
-  dict(t=("The sediment cartridge goes first", "El cartucho de sedimento va de primero"),
-   how=("This step applies once the 5 micron sediment cartridge is in hand. V2 and V3 are closed and a tap is opened to let the pressure out. Water runs through the station from right to left, so the first housing is the one next to the brass pre-filter. Its carbon cartridge comes out and the sediment cartridge goes in. The rubber ring is wiped and wetted, and the housing goes back on hand tight. The carbon cartridge that came out is kept dry as a spare.",
-        "Este paso se hace cuando ya esté el cartucho de sedimento de 5 micras. Se cierran la V2 y la V3 y se abre una pluma para soltar la presión. El agua pasa por los filtros de derecha a izquierda, así que el primer vaso es el que está al lado del prefiltro de bronce. Se le saca el cartucho de carbón y se le pone el de sedimento. La goma del vaso se limpia y se moja, y el vaso se enrosca a mano. El cartucho de carbón que salió se guarda seco, de repuesto."),
-   why=("The first cartridge in line takes all the dirt. Sediment cartridges are cheap and made for that. Carbon cartridges are not.", "El primer cartucho de la fila se lleva todo el sucio. Los de sedimento son baratos y están hechos para eso. Los de carbón no."),
-   ok=("With the water back on, the housing does not drip.", "Con el agua otra vez puesta, el vaso no gotea."),
-   fig='filters'),
-  dict(t=("The bucket time", "El tiempo de la cubeta"),
-   how=("In direct mode, with every other tap closed, the yard tap fills the bucket and the seconds are written down. Then the same again with a second tap running in the house.",
-        "En directo, con todas las demás plumas cerradas, se llena la cubeta en la pluma del patio y se apuntan los segundos. Después se repite con una segunda pluma abierta dentro de la casa."),
-   why=("It is the baseline for today. Every later change, a bigger pipe or the pump, gets compared with it.", "Es la medida de base de hoy. Todo cambio que venga después, un tubo más gordo o la bomba, se compara con ella."),
-   ok=("Two numbers are in the record at the bottom of this page.", "Hay dos números en el registro al final de esta página.")),
+  dict(t=("The sediment cartridges go first", "Los cartuchos de sedimento van primero"),
+   how=("This step applies once the 20 micron and 5 micron sediment cartridges are in hand. V2 and V3 are closed and a tap is opened to let the pressure out. Water runs through the station from right to left, so housing 1 is the one next to the brass pre-filter. Its carbon cartridge comes out and the 20 micron sediment cartridge goes in. In housing 2 the carbon comes out and the 5 micron goes in. Housing 3 keeps its carbon block, for taste. Each rubber ring is wiped and wetted, and each housing goes back on hand tight. The carbon cartridges that come out are kept dry as spares.",
+        "Este paso se hace cuando ya estén los cartuchos de sedimento de 20 y de 5 micras. Se cierran la V2 y la V3 y se abre una pluma para soltar la presión. El agua pasa por los filtros de derecha a izquierda, así que el vaso 1 es el que está al lado del prefiltro de bronce. Se le saca el cartucho de carbón y se le pone el de sedimento de 20 micras. Al vaso 2 se le saca el de carbón y se le pone el de 5 micras. El vaso 3 se queda con su bloque de carbón, para el sabor. La goma de cada vaso se limpia y se moja, y cada vaso se enrosca a mano. Los cartuchos de carbón que salen se guardan secos, de repuesto."),
+   why=("The first cartridge in line takes most of the dirt. The 20 micron catches the coarse silt so the 5 micron behind it lasts longer, and the carbon is left for taste. Sediment cartridges are cheap and made for that. Carbon cartridges are not.", "El primer cartucho de la fila se lleva casi todo el sucio. El de 20 micras aguanta el sucio grueso para que el de 5 micras, que va detrás, dure más, y el carbón queda para el sabor. Los de sedimento son baratos y están hechos para eso. Los de carbón no."),
+   ok=("With the water back on, no housing drips. From right to left: pre-filter, 20 micron, 5 micron, carbon.", "Con el agua otra vez puesta, ningún vaso gotea. De derecha a izquierda: prefiltro, 20 micras, 5 micras, carbón."),
+   warn=("A 20 micron and a 5 micron cartridge look alike. The number on each label or box is checked before it goes in.", "Un cartucho de 20 micras y uno de 5 se parecen. Se revisa el número en la etiqueta o en la caja antes de ponerlo."),
+   fig='filters', link=('station', ("The filter station: setup and swaps", "Los filtros: cómo van y cuándo se cambian"))),
+  dict(t=("The flow tests", "Las pruebas del chorro"),
+   how=("The kitchen tap is opened all the way and a 1 gallon jug is filled while the seconds are counted: once in Direct mode and once in Tinaco mode. Gallons per minute = 60 ÷ seconds. Then the line supply: the seconds to fill a 5 gallon bucket at the tinaco inlet.",
+        "Se abre completa la pluma de la cocina y se llena un galón mientras se cuentan los segundos: una vez en modo Directo y otra en modo Tinaco. Galones por minuto = 60 ÷ segundos. Después, el agua que trae la línea: los segundos para llenar una cubeta de 5 galones en la entrada del tinaco."),
+   why=("It is the baseline for today. Every later change, a bigger pipe or the pump, gets compared with it, so it is measured the same way every time.", "Es la medida de base de hoy. Todo cambio que venga después, un tubo más gordo o la bomba, se compara con ella, por eso se mide siempre de la misma forma."),
+   ok=("Three numbers are in the wall log. Under 2.5 minutes for the bucket means the line keeps the tank full.", "Hay tres números en el registro de la pared. Menos de 2.5 minutos para la cubeta quiere decir que la línea mantiene el tinaco lleno."),
+   link=('record', ("The record: the measurements and the boxes", "El registro: las medidas y los cuadros"))),
   dict(t=("The gauge, when it arrives", "El manómetro, cuando llegue"),
-   how=("The gauge and its three pieces are still to be bought. Once they are in hand, V2 and V3 are closed and a tee is glued into the line just before the pre-filter, with the female adapter glued to its side opening. The bushing threads into the adapter and the gauge into the bushing, each with teflón. After 2 hours, two readings are taken: all taps closed, then two taps open.",
-        "El manómetro y sus tres piezas todavía hay que comprarlos. Cuando estén, se cierran la V2 y la V3 y se pega una tee en la línea justo antes del prefiltro, con el adaptador hembra pegado en la boca del lado. El bushing se enrosca en el adaptador y el manómetro en el bushing, cada uno con teflón. Después de 2 horas se toman dos lecturas: con todas las plumas cerradas y luego con dos abiertas."),
+   how=("The gauge and its three pieces are still to be bought. Once they are in hand, V2 and V3 are closed and a tee is glued into the line just before the pre-filter, with the female adapter glued to its side opening. The bushing threads into the adapter and the gauge into the bushing, each with teflón. After 2 hours, two readings are taken: all taps closed, then two taps open. Both go in the wall log.",
+        "El manómetro y sus tres piezas todavía hay que comprarlos. Cuando estén, se cierran la V2 y la V3 y se pega una tee en la línea justo antes del prefiltro, con el adaptador hembra pegado en la boca del lado. El bushing se enrosca en el adaptador y el manómetro en el bushing, cada uno con teflón. Después de 2 horas se toman dos lecturas: con todas las plumas cerradas y luego con dos abiertas. Las dos se apuntan en el registro de la pared."),
    why=("Taps closed shows the true height of the stream above the house. Two taps open shows whether the pipe can keep up. Those two numbers decide between bigger pipe and the pump in phase 2.", "Con las plumas cerradas se ve la altura real del arroyo sobre la casa. Con dos abiertas se ve si el tubo da abasto. Esos dos números deciden en la fase 2 entre tubo más gordo y la bomba."),
    ok=("30 psi or more with two taps open means the pipe is fine. Under 15 means the lower pipe is the choke.", "30 libras o más con dos plumas abiertas quiere decir que el tubo está bien. Menos de 15 quiere decir que el tubo de abajo es el que ahoga."),
    warn=("Above 85 psi with the taps closed, the work stops until the plan is checked: the thin pipe and the filter housings have limits. A metal bushing in a plastic adapter goes hand tight plus one turn at most, or the plastic splits.", "Si marca más de 85 libras con las plumas cerradas, el trabajo se para hasta revisar el plan: el tubo fino y los vasos de los filtros tienen su límite. Un bushing de metal en un adaptador plástico se aprieta a mano y una vuelta más como mucho, o el plástico se raja."),
    fig='gauge'),
-  dict(t=("Labels and the card", "Las marcas y la tarjeta"),
-   how=("Each valve carries its name. A card with the positions below goes on the wall by the filters.", "Cada llave tiene su nombre. En la pared de los filtros se pone una tarjeta con las posiciones de abajo."),
+  dict(t=("Labels, the card and the wall log", "Las marcas, la tarjeta y el registro de la pared"),
+   how=("Each valve carries its name. A card with the positions below goes on the wall by the filters, and the paper wall log goes up beside it.", "Cada llave tiene su nombre. En la pared de los filtros se pone una tarjeta con las posiciones de abajo, y al lado se pone el registro de papel."),
    why=("The system has to work when the people who built it are away.", "El sistema tiene que funcionar cuando los que lo armaron no estén."),
-   ok=("The card can be read from where a person stands at the filters.", "La tarjeta se puede leer desde donde uno se para frente a los filtros."),
+   ok=("The card and the log can be read from where a person stands at the filters.", "La tarjeta y el registro se pueden leer desde donde uno se para frente a los filtros."),
    card=True),
   dict(t=("Everyone switches it once", "Cada quien lo cambia una vez"),
-   how=("Each person at the house walks to the tinaco, switches to tinaco mode and back to direct, and says out loud which valve does what.", "Cada persona de la casa va hasta el tinaco, lo pasa a modo tinaco y lo devuelve a directo, y dice en voz alta qué hace cada llave."),
+   how=("Each person at the house walks to the tinaco and sets the three everyday positions in turn: normal, stream low, stream muddy, then back to normal. Each time a valve is closed before the next one is opened, and each person says out loud which valve does what.",
+        "Cada persona de la casa va hasta el tinaco y pone las tres posiciones del día a día, una tras otra: normal, arroyo bajito, arroyo sucio, y de vuelta a normal. Cada vez se cierra una llave antes de abrir la otra, y cada quien dice en voz alta qué hace cada llave."),
    why=("People keep what they have done with their own hands. A system that only one person understands stops working the day that person is away.", "A la gente se le queda lo que hace con sus propias manos. Un sistema que solo entiende una persona deja de funcionar el día que esa persona no está."),
-   ok=("Each person switches modes without looking at the card.", "Cada persona cambia de modo sin mirar la tarjeta.")),
+   ok=("Each person sets the three everyday positions without looking at the card.", "Cada persona pone las tres posiciones del día a día sin mirar la tarjeta.")),
   dict(t=("The routines start", "Empiezan las rutinas"),
-   how=("The upkeep is small, and it is what keeps the gain.", "El mantenimiento es poco, y es lo que conserva lo ganado."),
-   routines=True),
+   how=("The upkeep is small, and it is what keeps the gain. The routines table on the start page says what is done, when, and by whom.", "El mantenimiento es poco, y es lo que conserva lo ganado. La tabla de las rutinas, en la página de inicio, dice qué se hace, cuándo y quién lo hace."),
+   link=('routines', ("The routines", "Las rutinas"))),
  ],
- done=("The repair is dry and the tank is full. The taps run stronger in direct mode and the filters last weeks between changes. Everyone at the house can switch modes. Once the gauge is in: 30 psi or more with two taps open.",
-       "El arreglo está seco y el tinaco lleno. Las plumas tienen más fuerza en directo y los filtros duran semanas entre un cambio y otro. Todos en la casa saben cambiar de modo. Cuando esté el manómetro: 30 libras o más con dos plumas abiertas."),
+ done=("The repair is dry and the tank is full. The taps run stronger in direct mode and the filters last weeks between changes. Everyone at the house can set the three everyday positions. The numbers are in the wall log. Once the gauge is in: 30 psi or more with two taps open.",
+       "El arreglo está seco y el tinaco lleno. Las plumas tienen más fuerza en directo y los filtros duran semanas entre un cambio y otro. Todos en la casa saben poner las tres posiciones del día a día. Los números están en el registro de la pared. Cuando esté el manómetro: 30 libras o más con dos plumas abiertas."),
  wrong=[]),
 ]
 
@@ -456,10 +462,142 @@ CARD = [
  (("Repairs at the filters or in the house", "Arreglos en los filtros o en la casa"), ("House shut off", "Casa sin agua"), ("V2 closed, V3 closed", "V2 cerrada, V3 cerrada")),
 ]
 CARD_NEVER = ("Never: V2 and V3 open at the same time.", "Nunca: la V2 y la V3 abiertas a la vez.")
+# the approved wording for the valve card, used wherever the positions are counted
+CARD_WORDS = ("Three positions for everyday life (normal, stream low, stream muddy) and one for repairs.", "Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos.")
 
-ROUTINES = [
- (("After heavy rain", "Después de un aguacero"), ("The top gravel at the intake gets stirred and the brass pre-filter flushed.", "Se remueve la gravilla de arriba en la toma y se purga el prefiltro de bronce.")),
- (("Taps go weak", "Las plumas pierden fuerza"), ("The filters get checked first. Then the line gets walked for leaks.", "Primero se revisan los filtros. Después se camina la línea buscando botes de agua.")),
- (("Every month", "Cada mes"), ("One photo of the pool. One gauge reading.", "Una foto del charco. Una lectura del manómetro.")),
- (("Every three months", "Cada tres meses"), ("The tinaco drain is opened and the mud flushed out.", "Se abre el desagüe del tinaco y se bota el lodo.")),
+# ------------------------------------------------------------------ START PAGE: THE HOUSEHOLD PART
+# The work guide is the one home for these. Other pages link to work.html#roles, #call, #routines, #station, #record and #log.
+# The start page copy of the rule box also carries the anchor #rule.
+
+# The rule, effective now (approved wording). Shown on the start page and again at the end of Job 5.
+RULE = (("Still not drinking water.", "Todavía no es agua de tomar."),
+        ("Nothing from the tap goes in a mouth or an ice tray. Until the purifier arrives, drinking, coffee, cooking and ice water come from botellones, or the water is boiled. The purifier comes in phase 3. Nothing in phase 1 makes the water safe to drink: cattle graze above the intake, and carbon filters do not kill germs.",
+         "Nada de la pluma va a la boca ni a la bandeja de hielo. Hasta que llegue el purificador, el agua para tomar, el café, cocinar y el hielo sale de botellón, o se hierve. El purificador llega en la fase 3. Nada de la fase 1 deja el agua buena para tomar: arriba de la toma pastan vacas, y los filtros de carbón no matan microbios."))
+
+# Short links near the top of the start page: (anchor, label)
+JUMP_LABEL = ("Further down this page", "Más abajo en esta página")
+JUMP = [('roles', ("Who does what", "Quién hace qué")), ('call', ("Call Chris when", "Llamar a Chris si...")), ('routines', ("Routines", "Las rutinas")),
+        ('station', ("The filter station", "Los filtros")), ('record', ("The record", "El registro")), ('log', ("Day-by-day log", "Lo que se hizo, día por día"))]
+
+ROLES_H = ("Who does what", "Quién hace qué")
+ROLES = [
+ (("Everyone at the house", "Todos en la casa"), [
+  ("Follows the rule: nothing from the tap goes in a mouth or an ice tray.", "Cumplen la regla: nada de la pluma va a la boca ni a la bandeja de hielo."),
+  ("Drinks and makes ice only from botellón, and later from the purifier.", "Para tomar y para el hielo usan solo agua de botellón, y más adelante la del purificador."),
+  ("Knows the three everyday valve positions.", "Conocen las tres posiciones de las llaves para el día a día."),
+  ("Tells the groundskeeper when the taps go weak or the water looks cloudy.", "Le avisan al encargado cuando las plumas pierden fuerza o el agua se ve turbia.")]),
+ (("Groundskeeper", "El encargado"), [
+  ("Builds phase 1, and says so when a check does not pass.", "Hace el trabajo de la fase 1, y avisa cuando una revisión no pasa."),
+  ("Once the purifier is in: fills it every morning and backwashes it when it slows.", "Cuando esté el purificador: lo llena cada mañana y le hace retrolavado cuando se pone lento."),
+  ("After heavy rain: stirs the intake's top gravel and flushes the brass pre-filter.", "Después de un aguacero: remueve la gravilla de arriba en la toma y purga el prefiltro de bronce."),
+  ("When the taps go weak: checks the filters first, then walks the line.", "Cuando las plumas pierden fuerza: revisa primero los filtros y después camina la línea."),
+  ("Swaps the sediment cartridges using the station card.", "Cambia los cartuchos de sedimento con la tarjeta de los filtros."),
+  ("Monthly: a photo of the pool, a gauge reading and the kitchen tap flow test, all written in the wall log, then a photo of the log to WhatsApp.", "Cada mes: una foto del charco, una lectura del manómetro y la prueba del chorro en la pluma de la cocina, todo apuntado en el registro de la pared, y después una foto del registro al WhatsApp."),
+  ("Every three months: opens the tinaco drain and flushes the mud.", "Cada tres meses: abre el desagüe del tinaco y bota el lodo."),
+  ("Buys botellones on muddy days.", "Compra botellones los días que el arroyo está sucio.")]),
+ (("Project lead (Chris)", "Quien dirige el proyecto (Chris)"), [
+  ("Decides and buys the parts.", "Decide y compra las piezas."),
+  ("Checks each job's finish line before the next starts.", "Revisa la meta de cada trabajo antes de que empiece el siguiente."),
+  ("Takes photos and measurements on visits.", "Toma fotos y medidas en sus visitas."),
+  ("Owns the purifier's parts and the E. coli tests on each visit.", "Se encarga de las piezas del purificador y de las pruebas de E. coli en cada visita."),
+  ("Restocks tests and cartridges, reads the log, updates the site.", "Repone las pruebas y los cartuchos, lee el registro y pone al día la página.")]),
 ]
+AWAY = (("When the groundskeeper is away", "Cuando el encargado no está"), [
+  ("The valves stay where they are.", "Las llaves se quedan como están."),
+  ("Drinking water stays botellón.", "El agua de tomar sigue siendo de botellón."),
+  ("No cartridge swaps.", "No se cambian cartuchos."),
+  ("Call Chris if the house loses water.", "Si la casa se queda sin agua, se llama a Chris.")])
+
+CALL_H = ("Call Chris when", "Llamar a Chris si...")
+CALL = [
+ ("The house has no water, or a pipe is leaking.", "La casa no tiene agua, o un tubo está botando agua."),
+ ("The water stays cloudy for more than two days.", "El agua sigue turbia por más de dos días."),
+ ("The purifier is still slow after a backwash, once it is installed.", "El purificador sigue lento después del retrolavado, cuando ya esté puesto."),
+ ("An E. coli test comes out positive.", "Una prueba de E. coli sale positiva."),
+ ("A step on the valve card is unclear, or V2 and V3 end up open at the same time.", "Un paso de la tarjeta de las llaves no está claro, o la V2 y la V3 quedan abiertas a la vez."),
+ ("The tinaco overflows or stops filling.", "El tinaco bota agua por el rebose, o deja de llenarse."),
+]
+
+ROUTINES_H = ("Routines", "Las rutinas")
+ROUTINES_LEDE = ("One table for the water system and the drinking water together. It holds all of the groundskeeper's load, so the load can be checked with him before anything is added.",
+                 "Una sola tabla para el sistema de agua y el agua de tomar. Aquí está todo lo que le toca al encargado, para repasarlo con él antes de añadir algo más.")
+GK, CH = ("Groundskeeper", "Encargado"), ("Chris", "Chris")
+# (when, what, who)
+ROUTINES = [
+ (("Every day, once the purifier is in", "Cada día, cuando esté el purificador"), ("Fill it; backwash when it slows", "Se llena; se le hace retrolavado cuando se pone lento"), GK),
+ (("After heavy rain", "Después de un aguacero"), ("Stir the intake gravel; flush the pre-filter", "Se remueve la gravilla de la toma; se purga el prefiltro"), GK),
+ (("Taps go weak", "Las plumas pierden fuerza"), ("Check the filters first, then walk the line for leaks", "Primero se revisan los filtros, después se camina la línea buscando botes de agua"), GK),
+ (("Flow drops at the filters", "Baja el chorro en los filtros"), ("Swap the sediment cartridges (station card)", "Se cambian los cartuchos de sedimento (tarjeta de los filtros)"), GK),
+ (("Every month", "Cada mes"), ("Pool photo, gauge reading, kitchen tap flow test, log photo to WhatsApp", "Foto del charco, lectura del manómetro, prueba del chorro en la pluma de la cocina, foto del registro al WhatsApp"), GK),
+ (("Every three months", "Cada tres meses"), ("Open the tinaco drain and flush the mud", "Se abre el desagüe del tinaco y se bota el lodo"), GK),
+ (("Each visit", "Cada visita"), ("E. coli test of purifier water; purifier parts; restock; read the log; update the site", "Prueba de E. coli del agua del purificador; piezas del purificador; se repone lo que falta; se lee el registro; se pone al día la página"), CH),
+]
+
+# The filter station, decision D1. Prices from Ferretería Ochoa, as on the drinking page.
+OCHOA_SED = 'https://ochoa.com.do/producto/carctucho-p-filtro-d-sedimento-10-01171238'
+OCHOA_CARB = 'https://ochoa.com.do/producto/cartucho-para-filtro-de-carbon-01171240'
+STATION_H = ("The filter station", "Los filtros")
+STATION_LEDE = ("Water runs from right to left: the brass pre-filter, then three housings. Each one catches finer dirt than the one before, and the carbon at the end is only for taste. None of them makes the water safe to drink.",
+                "El agua corre de derecha a izquierda: el prefiltro de bronce y después tres vasos. Cada uno aguanta un sucio más fino que el anterior, y el carbón del final es solo para el sabor. Ninguno deja el agua buena para tomar.")
+STATION_KEY = [
+ ('P', ("Brass spin-down pre-filter, about 500 µm. Catches sand and leaves. Flushed after heavy rain.", "Prefiltro de bronce, de unas 500 micras. Aguanta la arena y las hojas. Se purga después de un aguacero.")),
+ ('1', ("Housing 1, next to the pre-filter: 20 µm sediment cartridge.", "Vaso 1, al lado del prefiltro: cartucho de sedimento de 20 micras.")),
+ ('2', ("Housing 2: 5 µm sediment cartridge.", "Vaso 2: cartucho de sedimento de 5 micras.")),
+ ('3', ("Housing 3: carbon block, for taste only.", "Vaso 3: bloque de carbón, solo para el sabor.")),
+]
+STATION_CAP = ("Water runs from right to left. Each stage catches finer dirt than the one before.", "El agua corre de derecha a izquierda. Cada parte aguanta un sucio más fino que la anterior.")
+STATION_WHEN_H = ("When they get changed", "Cuándo se cambian")
+STATION_WHEN = [
+ ("When the flow drops, the groundskeeper swaps the two sediment cartridges, using the filter station card.", "Cuando baja el chorro, el encargado cambia los dos cartuchos de sedimento, con la tarjeta de los filtros."),
+ ("The carbon is changed when the taste or smell comes back.", "El carbón se cambia cuando vuelve el sabor o el olor."),
+]
+STATION_HOW = ("How a swap is done: Job 5, step 1", "Cómo se hace el cambio: Trabajo 5, paso 1")
+STATION_BUY = (('At <a href="%s">Ferretería Ochoa</a>: sediment cartridge, 10 in, RD$78.59 (US$1.27) each; <a href="%s">carbon cartridge</a>, 10 in, RD$140.22 (US$2.27). The listing does not give the micron rating, so it is checked at the counter.' % (OCHOA_SED, OCHOA_CARB)),
+               ('En <a href="%s">Ferretería Ochoa</a>: cartucho de sedimento de 10 pulgadas, RD$78.59 (US$1.27) cada uno; <a href="%s">cartucho de carbón</a> de 10 pulgadas, RD$140.22 (US$2.27). La página de la tienda no dice las micras, así que se revisan en el mostrador.' % (OCHOA_SED, OCHOA_CARB)))
+
+# The record, decision D2 (names and methods) and D5 (the wall log is the shared record)
+REC_H = ("The record", "El registro")
+REC_LEDE = ("Three measurements, taken the same way every time so the numbers can be compared from visit to visit. They are written in the wall log by the filters.",
+            "Tres medidas, tomadas siempre de la misma forma para que los números se puedan comparar de una visita a otra. Se apuntan en el registro de la pared, junto a los filtros.")
+REC_WHEN = ("When:", "Cuándo:")
+# fields: (id, label, kind, gallons filled) -- kind 'sec' shows gallons per minute from the seconds typed
+MEASURES = [
+ dict(name=("Kitchen tap flow", "Chorro en la pluma de la cocina"),
+      how=("Fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode.",
+           "Se llena un galón en la pluma de la cocina, abierta completa, y se cuentan los segundos. Galones por minuto = 60 ÷ segundos. Se hace en modo Directo y en modo Tinaco."),
+      when=("Monthly, and after any change at the filters", "Cada mes, y después de cualquier cambio en los filtros"),
+      fields=[('kd', ("Direct mode: seconds to fill 1 gallon", "Modo Directo: segundos para llenar 1 galón"), 'sec', 1),
+              ('kt', ("Tinaco mode: seconds to fill 1 gallon", "Modo Tinaco: segundos para llenar 1 galón"), 'sec', 1)]),
+ dict(name=("Line supply", "Agua que trae la línea"),
+      how=("Seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full.",
+           "Segundos para llenar una cubeta de 5 galones en la entrada del tinaco. Menos de 2.5 minutos quiere decir que la línea mantiene el tinaco lleno."),
+      when=("Once after phase 1, and when the stream changes", "Una vez al terminar la fase 1, y cuando cambie el arroyo"),
+      fields=[('ls', ("Seconds to fill the 5 gallon bucket", "Segundos para llenar la cubeta de 5 galones"), 'sec', 5)]),
+ dict(name=("Pressure", "Presión"),
+      how=("Gauge ahead of the filters, with all taps closed and with two taps open.", "Manómetro antes de los filtros, con todas las plumas cerradas y con dos plumas abiertas."),
+      when=("Monthly, once the gauge is in", "Cada mes, cuando esté el manómetro"),
+      fields=[('p0', ("All taps closed (psi)", "Todas las plumas cerradas (libras)"), 'psi', None),
+              ('p2', ("Two taps open (psi)", "Dos plumas abiertas (libras)"), 'psi', None)]),
+]
+REC_MORE = [('date', ("Date of these readings", "Fecha de estas medidas"), 'date'), ('nt', ("Notes", "Notas"), 'text')]
+REC_NOTE = ("These boxes save on this phone only. The numbers also go in the wall log by the filters, and once a month a photo of the log goes to the family WhatsApp group.",
+            "Estos cuadros se guardan solo en este celular. Los números también se apuntan en el registro de la pared, junto a los filtros, y una vez al mes se manda una foto del registro al grupo de WhatsApp de la familia.")
+
+# The day-by-day log, newest first. Only facts the owner has stated.
+LOG_H = ("Day-by-day log", "Lo que se hizo, día por día")
+LOG_LEDE = ("Newest first.", "Lo más reciente arriba.")
+LOG = [
+ (("Dec 4, 2026", "4 de dic. de 2026"), [
+  ("The leak was repaired by cutting out the damaged piece and gluing in a new one with couplings. It no longer leaks.", "Se arregló el bote: se cortó el pedazo dañado y se pegó uno nuevo con coplings. Ya no bota agua."),
+  ("The valve near the intake was closed for about an hour, then reopened, and water reaches the house.", "La llave junto a la toma se cerró como una hora y se volvió a abrir, y el agua llega a la casa."),
+  ("The intake pipe was wrapped in mesh and capped.", "El tubo de la toma se forró con malla y se le puso tapón."),
+  ("An open side stub at the stream crossing was found and plugged with a branch for now; it gets a glued cap next.", "En el cruce del arroyo apareció un tubito abierto a un lado; por ahora tiene una rama metida, y lo próximo es pegarle un tapón."),
+  ("The walk up the hill was tracked with GPS.", "La subida por la loma se grabó con GPS.")]),
+ (("Dec 2, 2026", "2 de dic. de 2026"), [
+  ("Trip to the ferretería with the groundskeeper for the leak and intake parts.", "Viaje a la ferretería con el encargado, por las piezas del bote y de la toma.")]),
+ (("Dec 1, 2026", "1 de dic. de 2026"), [
+  ("Following the pipe toward the source, a leak was found in the supply line.", "Siguiendo el tubo loma arriba, se encontró un bote en la línea que trae el agua.")]),
+]
+
+OFFLINE = ("After one visit with signal, this guide and its photos work offline, so it is opened once at the house before the walk up the hill.",
+           "Después de abrirla una vez con señal, esta guía y sus fotos funcionan sin internet, así que se abre una vez en la casa antes de subir la loma.")
