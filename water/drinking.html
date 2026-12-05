@@ -171,6 +171,27 @@ figure.photo figcaption{font-size:15px;color:var(--mut);margin-top:6px;max-width
 .src li{margin:4px 0}
 footer{font-size:14px;color:var(--mut);padding:18px 0 40px}
 
+
+/* infographics */
+.matrix{border-collapse:separate;border-spacing:3px;font-size:14px;background:transparent;min-width:520px}
+.matrix th{font-size:15px;border:0;padding:4px 6px;text-align:center;vertical-align:bottom;line-height:1.1}
+.matrix th:first-child{text-align:left}
+.matrix td{border:0;padding:6px 4px;text-align:center;border-radius:4px;font-weight:700;font-size:13px}
+.matrix td:first-child{text-align:left;font-weight:600;font-size:15px;background:transparent;padding-left:0}
+.matrix .y{background:#d6efe0;color:var(--seen)}.matrix .pt{background:#fbe8c4;color:#7a4b00}.matrix .n{background:#eceff0;color:#6b7a80}
+.matrix tr.pick td:first-child{color:var(--agua)}
+.matrixwrap{overflow-x:auto;margin:12px 0}
+.costs{margin:14px 0;padding:12px 14px;background:var(--paper);border:2px solid var(--ink);border-radius:6px}
+.cr{display:grid;grid-template-columns:minmax(118px,34%) 1fr;gap:8px;align-items:center;margin:7px 0;font-size:15px}
+.cr .nm{line-height:1.15}
+.cr .track{position:relative;height:20px}
+.cr .rng{position:absolute;top:3px;height:14px;border-radius:7px;background:var(--agua)}
+.cr.pick .rng{background:var(--casa);outline:1.5px solid var(--ink)}
+.cr .val{position:absolute;top:0;font-size:13px;white-space:nowrap;color:var(--mut);font-weight:700;line-height:20px}
+.costs .axisnote{font-size:13px;color:var(--mut);margin:8px 0 0}
+.flow{display:block;width:100%;max-width:560px;height:auto;margin:12px 0}
+.flow text{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+
 @media (min-width:640px){
  .tbody dl{grid-template-columns:150px 1fr;column-gap:18px}
  .tbody dt{margin-top:12px}
@@ -475,6 +496,13 @@ footer{font-size:14px;color:var(--mut);padding:18px 0 40px}
 
 <section id="compare">
 <h2>All options compared</h2>
+<h3>At a glance</h3>
+<p class="small">Green is yes, amber is partly or unproven, gray is no. Swipe sideways on a phone.</p>
+<div class="matrixwrap"><table class="matrix"><thead><tr><th>Option</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>No electricity</th><th>Fails visibly</th></tr></thead><tbody><tr class="pick"><td>Gravity membrane (LifeStraw)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Boiling</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Botellón</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Chlorine batches</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td></tr><tr><td>Cyst-rated block</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>P231 purifier</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><td>Under-sink ultrafilter</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td></tr><tr><td>Reverse osmosis</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="y">Yes</td><td class="pt">Partly</td><td class="pt">Partly</td></tr><tr><td>Mercury UV, Class A</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class A (Deca 30C)</td><td class="y">Yes</td><td class="pt">Partly</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>LED UV, Class B (Acuva)</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="y">Yes</td></tr><tr><td>iSpring UVF20</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="pt">Partly</td><td class="n">No</td><td class="n">No</td></tr></tbody></table></div>
+<h3>First-year cost, in US dollars</h3>
+<div class="costs" role="img" aria-label="First-year cost by option, from gas only for boiling to 2,500 to 4,120 dollars for mercury UV"><div class="cr"><span class="nm">Boiling</span><span class="track"><span class="rng" style="left:0.0%;width:1.6%"></span><span class="val" style="left:3.1%">gas only</span></span></div><div class="cr"><span class="nm">Botellón</span><span class="track"><span class="rng" style="left:2.0%;width:2.4%"></span><span class="val" style="left:5.9%">$85–185</span></span></div><div class="cr pick"><span class="nm">Two LifeStraw Family</span><span class="track"><span class="rng" style="left:3.7%;width:1.6%"></span><span class="val" style="left:6.8%">$155–165</span></span></div><div class="cr"><span class="nm">Chlorine batches</span><span class="track"><span class="rng" style="left:1.4%;width:4.5%"></span><span class="val" style="left:7.5%">$60–250</span></span></div><div class="cr"><span class="nm">Under-sink ultrafilter</span><span class="track"><span class="rng" style="left:6.9%;width:1.6%"></span><span class="val" style="left:10.0%">$289</span></span></div><div class="cr"><span class="nm">Cyst-rated block</span><span class="track"><span class="rng" style="left:4.5%;width:3.6%"></span><span class="val" style="left:9.6%">$190–340</span></span></div><div class="cr"><span class="nm">iSpring UVF20</span><span class="track"><span class="rng" style="left:7.4%;width:1.6%"></span><span class="val" style="left:10.5%">$310</span></span></div><div class="cr"><span class="nm">Reverse osmosis</span><span class="track"><span class="rng" style="left:11.7%;width:2.3%"></span><span class="val" style="left:15.4%">$490–585</span></span></div><div class="cr"><span class="nm">Acuva (Class B)</span><span class="track"><span class="rng" style="left:14.3%;width:1.6%"></span><span class="val" style="left:17.4%">$600</span></span></div><div class="cr"><span class="nm">Deca 30C (Class A)</span><span class="track"><span class="rng" style="left:16.7%;width:2.4%"></span><span class="val" style="left:20.5%">$700+</span></span></div><div class="cr"><span class="nm">P231 purifier</span><span class="track"><span class="rng" style="left:21.4%;width:10.4%"></span><span class="val" style="left:33.3%">$900–1,335+</span></span></div><div class="cr"><span class="nm">Mercury UV, Class A</span><span class="track"><span class="rng" style="left:59.5%;width:38.6%"></span><span class="val" style="left:99.6%">$2,500–4,120</span></span></div>
+<p class="axisnote">Purchase plus one year of parts, our estimate from the prices on this page. Bars run from $0 at left to about $4,200 at right. Two LifeStraw Family units are in yellow.</p></div>
+<h3>Every option, in detail</h3>
 <p>Turn on the filters that matter most to see which options are left.</p>
 <div class="chips" role="group" aria-label="Filter the options">
 <button type="button" data-f="nopower" aria-pressed="false">Needs no electricity</button>
@@ -578,6 +606,32 @@ footer{font-size:14px;color:var(--mut);padding:18px 0 40px}
 
 <section id="plan">
 <h2>The plan: one rule, one purifier, jugs as backup</h2>
+<h3>Where the water goes</h3>
+<svg class="flow" viewBox="0 0 360 300" role="img" aria-label="Water path: stream to spin-down screen and sediment cartridges, then to the house taps for washing. In the kitchen, tap water goes through the gravity purifier into a covered container for drinking, coffee, cooking and ice. Botellones are the backup.">
+<g stroke="#10242b" stroke-width="2" fill="#fff">
+<rect x="10" y="10" width="100" height="44" rx="6" fill="#bfe0f5"/>
+<rect x="130" y="10" width="100" height="44" rx="6"/>
+<rect x="250" y="10" width="100" height="44" rx="6"/>
+<rect x="10" y="118" width="150" height="56" rx="6" fill="#eceff0"/>
+<rect x="200" y="118" width="150" height="56" rx="6" fill="#f2b632"/>
+<rect x="200" y="232" width="150" height="56" rx="6" fill="#d6efe0"/>
+<rect x="10" y="232" width="150" height="56" rx="6" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#1e6fd9" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M110 32h18M230 32h18"/><path d="M300 54v30H85v32M300 84v32"/><path d="M275 174v56"/>
+</g>
+<path d="M160 260h36" stroke="#44565d" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+<g font-size="15" font-weight="700" fill="#10242b" text-anchor="middle">
+<text x="60" y="30">Stream</text><text x="60" y="46" font-size="12" font-weight="500" fill="#44565d">gravity line</text>
+<text x="180" y="30">Spin-down</text><text x="180" y="46" font-size="12" font-weight="500" fill="#44565d">grit out</text>
+<text x="300" y="30">20 + 5 µm</text><text x="300" y="46" font-size="12" font-weight="500" fill="#44565d">silt out</text>
+<text x="85" y="142">House taps</text><text x="85" y="160" font-size="12" font-weight="500" fill="#44565d">washing, showers, dishes</text>
+<text x="275" y="142">Gravity purifier</text><text x="275" y="160" font-size="12" font-weight="500" fill="#10242b">germs out, no power</text>
+<text x="275" y="256">Covered container</text><text x="275" y="274" font-size="12" font-weight="500" fill="#2c7a4b">drink, coffee, cook, ice</text>
+<text x="85" y="256">Botellón</text><text x="85" y="274" font-size="12" font-weight="500" fill="#44565d">backup on muddy days</text>
+</g>
+<text x="92" y="104" font-size="12" fill="#b42318" font-weight="700">not for drinking</text>
+</svg>
 <h3>The rule</h3>
 <p>Nothing from the tap goes in a mouth or an ice tray. Label the taps <span class="es" lang="es">"NO PARA TOMAR NI PARA HIELO"</span>. Tap water stays for washing, showers and dishes, as in most Dominican homes. The habit that has to change is the ice.</p>
 <h3>The purifier</h3>
