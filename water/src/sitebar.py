@@ -40,7 +40,7 @@ def bar(cur):
     tabs = ''.join('<a class="pg" href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == cur else '', t(en, es))
                    for k, u, en, es in PAGES)
     return ('<header class="site"><div class="in">'
-            '<a class="brand" href="%s"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C4.4 4.6 0 8.6 0 12a7 7 0 0 0 14 0C14 8.6 9.6 4.6 7 0Z"/></svg>%s</a>'
+            '<a class="brand" href="%s"><svg viewBox="0 0 14 19" aria-hidden="true"><path d="M7 0C4.4 4.6 0 8.6 0 12a7 7 0 0 0 14 0C14 8.6 9.6 4.6 7 0Z"/></svg>%s</a>'
             '<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button>'
             '<button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div>'
             '<nav aria-label="Pages / Páginas">%s</nav></div></header>') % (URL, 'Los Mogotes', tabs)

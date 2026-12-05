@@ -477,6 +477,8 @@ def build():
 ''' % (TITLE[1], EARLY, html.escape(DESC[1], True), CSS, SPRITE, T(H1), T(LEDE), T(LEDE_PRINT), body, printed(),
        JS.replace('__TITLE__', json.dumps({'en': TITLE[0], 'es': TITLE[1]}, ensure_ascii=False)))
     page = sitebar.inject(page, 'casa')
+    import pagehead
+    page = pagehead.inject(page, 'casa')
     assert '\u2014' not in page, 'em dash in casa.html'
     out = os.path.join(H, '..', 'casa.html')
     open(out, 'w', encoding='utf-8').write(page)

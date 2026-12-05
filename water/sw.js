@@ -1,6 +1,6 @@
 /* Service worker for the water site. Written by water/src/sw_build.py: edit that file, not this one. */
 'use strict';
-const V = 'd0f067f20db5';
+const V = '3ad457e380fe';
 const SCOPE = new URL('./', self.location).href;
 // Cache Storage is shared by the whole github.io origin, so names carry this folder's path and
 // cleanup only ever touches this site's own caches.
@@ -9,10 +9,11 @@ const CACHE = PREFIX + V;          // this version: pages, images, icons, manife
 const FONTS = PREFIX + 'fonts';    // Google Fonts, kept from version to version
 // Saved on install: [path, first 16 hex digits of the file's SHA-256]
 const PRE = [
-  ["./", "a8cec924f00b3509"],
-  ["index.html", "a8cec924f00b3509"],
-  ["work.html", "14b142fed969aca7"],
-  ["drinking.html", "391a16d87d46b8c2"],
+  ["./", "326777e128dfbe5e"],
+  ["index.html", "326777e128dfbe5e"],
+  ["work.html", "3d1eefb1f37397a2"],
+  ["drinking.html", "c77670abd12efd9d"],
+  ["casa.html", "62eec804697c671f"],
   ["manifest.webmanifest", "41fcdcda43076131"],
   ["catchment.jpg", "bfa289623c138ab2"],
   ["catchment_es.jpg", "7a17143dfffc2d74"],

@@ -703,6 +703,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>%s</title>
+<!--head--><!--/head-->
 <script>%s</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -731,6 +732,8 @@ def build():
     out = os.path.join(H, '..', 'work.html')
     import sitebar
     page = sitebar.inject(page, 'work')
+    import pagehead
+    page = pagehead.inject(page, 'work')
     open(out, 'w', encoding='utf-8').write(page)
     print('built work.html', len(page), 'bytes')
 

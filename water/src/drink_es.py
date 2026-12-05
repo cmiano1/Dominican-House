@@ -328,7 +328,7 @@ ES.update({
 444: 'Próxima visita: pruebas que deciden lo demás',
 445: 'Cada prueba es barata y cambia una decisión concreta. Las casillas marcadas se guardan en este dispositivo.',
 446: '<strong>Presión en la estación,</strong> con las plumas cerradas y con dos plumas abiertas, en los dos modos de las llaves. <span>Decide si alguna opción con presión puede funcionar.</span>',
-447: '<strong>Chorro en la pluma de la cocina:</strong> medir cuánto tarda en llenarse un galón, en los dos modos. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
+447: '<strong>Chorro de la pluma de la cocina:</strong> medir cuánto tarda en llenarse un galón, en los dos modos. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
 448: '<strong>Turbiedad</strong> en un vaso claro, un día seco y después de un aguacero. <span>Si se ve turbia son 4 NTU o más. Decide cada cuánto hacer retrolavado y cuándo pasar a los botellones.</span>',
 449: '<strong>Pruebas de E. coli</strong> del agua del arroyo, de la estación y del purificador. <span>Demuestra que el purificador funciona, y cuánto empeora el arroyo con la lluvia.</span>',
 450: '<strong>El agua que se usa al día</strong> para tomar, el café, cocinar y el hielo, contada por una semana, y de dónde sale cada una ahora. <span>Decide entre Family o Community, y cuántos botellones tener.</span>',
@@ -426,13 +426,13 @@ ES_NEW = {
 'Full verdict: it fits the pipes but fails the job': 'Veredicto completo: cabe en los tubos pero no hace el trabajo',
 # next visit: the measurement names and methods of the work guide's record
 'Every number goes in the wall log by the filters. Pressure, kitchen tap flow and line supply are measured the same way every time, as the work guide\'s <a href="https://cmiano1.github.io/Dominican-House/water/work.html#record">record</a> explains.':
- 'Cada número se anota en el registro de la pared, junto a los filtros. La presión, el chorro de la pluma de la cocina y lo que trae la línea se miden siempre igual, como explica el <a href="@1">registro</a> de la guía de trabajo.',
+ 'Cada número se anota en el registro de la pared, junto a los filtros. La presión, el chorro de la pluma de la cocina y el agua que trae la línea se miden siempre igual, como explica el <a href="@1">registro</a> de la guía de trabajo.',
 '<strong>Pressure:</strong> the gauge ahead of the filters, read with all taps closed and with two taps open, once it is in. <span>Decides whether any pressurized option can work.</span>':
  '<strong>Presión:</strong> se lee el manómetro antes de los filtros con todas las plumas cerradas y con dos plumas abiertas, cuando ya esté puesto. <span>Decide si alguna opción con presión puede funcionar.</span>',
 '<strong>Kitchen tap flow:</strong> fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode. <span>Sets the purifier\'s refill time, and whether a flow-switched UV would ever wake up.</span>':
  '<strong>Chorro de la pluma de la cocina:</strong> se llena un galón con la pluma de la cocina abierta del todo y se cuentan los segundos. Galones por minuto = 60 ÷ segundos. Se hace en modo Directo y en modo Tinaco. <span>Marca el tiempo para rellenar el purificador, y si una UV con sensor de flujo llegaría a despertar.</span>',
 '<strong>Line supply:</strong> the seconds to fill a 5 gallon bucket at the tinaco inlet. Under 2.5 minutes means the line keeps the tank full. <span>Shows whether the tinaco stays full for muddy days and for chlorine batches.</span>':
- '<strong>Lo que trae la línea:</strong> los segundos que tarda en llenarse una cubeta de 5 galones en la entrada del tinaco. Menos de 2.5 minutos quiere decir que la línea mantiene el tinaco lleno. <span>Muestra si el tinaco se mantiene lleno para los días de agua sucia y para las tandas de cloro.</span>',
+ '<strong>Agua que trae la línea:</strong> los segundos que tarda en llenarse una cubeta de 5 galones en la entrada del tinaco. Menos de 2.5 minutos quiere decir que la línea mantiene el tinaco lleno. <span>Muestra si el tinaco se mantiene lleno para los días de agua sucia y para las tandas de cloro.</span>',
 'Updated December 5, 2026. Prices read from live pages on December 4 and 5, 2026. RD$ figures are conversions at RD$61.80 per US$1 unless a Dominican store listed the price in pesos.':
  'Actualizado el 5 de diciembre de 2026. Precios leídos en las páginas en vivo el 4 y 5 de diciembre de 2026. Las cifras en RD$ son conversiones a RD$61.80 por US$1, salvo cuando una tienda dominicana daba el precio en pesos.',
 # bottom bar

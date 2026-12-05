@@ -56,5 +56,7 @@ src = open(H + '/drinking.src.html', encoding='utf-8').read()
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 assert '/*ES*/{}/*ES*/' in src
 out = sitebar.inject(src.replace('/*ES*/{}/*ES*/', j(d)), 'drink')
+import pagehead
+out = pagehead.inject(out, 'drink')
 open(H + '/../drinking.html', 'w', encoding='utf-8').write(out)
 print('built drinking.html', len(out), 'bytes;', len(d), 'translated strings')

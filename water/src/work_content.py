@@ -562,7 +562,7 @@ REC_LEDE = ("Three measurements, taken the same way every time so the numbers ca
 REC_WHEN = ("When:", "Cuándo:")
 # fields: (id, label, kind, gallons filled) -- kind 'sec' shows gallons per minute from the seconds typed
 MEASURES = [
- dict(name=("Kitchen tap flow", "Chorro en la pluma de la cocina"),
+ dict(name=("Kitchen tap flow", "Chorro de la pluma de la cocina"),
       how=("Fill a 1 gallon jug from the kitchen tap opened all the way and count the seconds. Gallons per minute = 60 ÷ seconds. Do it in Direct mode and in Tinaco mode.",
            "Se llena un galón en la pluma de la cocina, abierta completa, y se cuentan los segundos. Galones por minuto = 60 ÷ segundos. Se hace en modo Directo y en modo Tinaco."),
       when=("Monthly, and after any change at the filters", "Cada mes, y después de cualquier cambio en los filtros"),
@@ -593,8 +593,8 @@ LOG = [
   ("The intake pipe was wrapped in mesh and capped.", "El tubo de la toma se forró con malla y se le puso tapón."),
   ("An open side stub at the stream crossing was found and plugged with a branch for now; it gets a glued cap next.", "En el cruce del arroyo apareció un tubito abierto a un lado; por ahora tiene una rama metida, y lo próximo es pegarle un tapón."),
   ("The walk up the hill was tracked with GPS.", "La subida por la loma se grabó con GPS.")]),
- (("Dec 2, 2026", "2 de dic. de 2026"), [
-  ("Trip to the ferretería with the groundskeeper for the leak and intake parts.", "Viaje a la ferretería con el encargado, por las piezas del bote y de la toma.")]),
+ (("Dec 2 and 3, 2026", "2 y 3 de dic. de 2026"), [
+  ("Trips to the ferretería with the groundskeeper for the leak, intake and tinaco parts. The clear silicone was bought, and a Brown pressure gauge was seen at the store.", "Viajes a la ferretería con el encargado, por las piezas del bote, de la toma y del tinaco. Se compró el silicón transparente y se vio un manómetro marca Brown en la tienda.")]),
  (("Dec 1, 2026", "1 de dic. de 2026"), [
   ("Following the pipe toward the source, a leak was found in the supply line.", "Siguiendo el tubo loma arriba, se encontró un bote en la línea que trae el agua.")]),
 ]
