@@ -1,10 +1,14 @@
-# Build ../index.html from index.src.html + es_strings.py.
+# Build ../index.html from index.src.html + es_strings.py, with the status, station chips and job states from site_data.py.
 # Run dump.py first if the English text changed:  python3 dump.py <abs path to index.src.html> <abs path to en.json>
 # en_base.json is the English dump that the ordered ES list was written against; en.json is the current dump.
 # A string that is new or reworded since then takes its Spanish from ES_NEW (keyed by the English text).
+# Text from site_data.py goes in empty placeholders, <span class="dx" data-d="..."></span>, which this build fills
+# with both languages (data_render.py). The Spanish of a string keeps the same placeholders as its English.
 import json, os, sys
 H=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,H)
+import data_render
+data_render.validate()
 from es_strings import ES, SRC_REPL, LES, ES_NEW
 base=json.load(open(H+'/en_base.json')); en=json.load(open(H+'/en.json'))
 assert len(base)==len(ES),(len(base),len(ES))
@@ -22,6 +26,9 @@ for k,e in en:
             if a in s: s=s.replace(a,b)
     if s!=e: d[k]=s
 assert not missing, 'No Spanish for:\n'+'\n'.join(missing)
+for k,s in d.items():
+    e=next(x for kk,x in en if kk==k)
+    assert sorted(data_render.PLACEHOLDER.findall(e))==sorted(data_render.PLACEHOLDER.findall(s)), 'The Spanish must keep the placeholders of the English:\n'+e+'\n'+s
 src=open(H+'/index.src.html',encoding='utf-8').read()
 j=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 assert '/*ES*/{}/*ES*/' in src and '/*LES*/{g:[],i:{}}/*LES*/' in src
@@ -42,6 +49,7 @@ for tag in re.findall(r'<img [^>]*>',re.sub(r'<script>.*?</script>','',src,flags
     a=dict(re.findall(r'([\w-]+)="([^"]*)"',tag))
     for f in [a[k] for k in ('src','data-en','data-es') if k in a and not a[k].startswith('data:')]:
         assert (int(a['width']),int(a['height']))==size(H+'/../'+f),(f,a['width'],a['height'],size(H+'/../'+f))
+out=data_render.fill_plan(out)
 import sitebar
 out=sitebar.inject(out,'plan')
 import pagehead

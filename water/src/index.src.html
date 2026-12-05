@@ -133,6 +133,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 .fold>summary:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
 .fold[open]>summary{margin-bottom:6px}
 .jobs li{margin:10px 0}
+.dx{display:contents}html[lang^=es] .d-en,html:not([lang^=es]) .d-es{display:none!important}.chip.prg{background:var(--casa)}
 @media (max-width:480px){.phase dl,.cause dl{display:block}.phase dt,.cause dt{padding:8px 12px 0;border-top:1px solid var(--rule)}.phase dd,.cause dd{padding:2px 12px 9px;border-top:0}.phase dl>dt:first-child{border-top:0}}
 @media (max-width:360px){.two{grid-template-columns:1fr}.tab,html:lang(es) a.tab{font-size:.86rem}.tabs{grid-template-columns:repeat(5,1fr) 42px}}
 /*site*//*/site*/
@@ -145,7 +146,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <h1>Water for the house at Los Mogotes</h1>
 <p class="lede">A plan to bring steady, clean, pressurized water from the stream to the taps. This page shows what is there now, why it falls short, and what changes in three phases.</p>
 <span class="chip p1 tag">Now: phase 1 of 3, the stopgap</span>
-<p class="stat">Latest, Dec 4: leak repaired, intake pipe meshed and capped. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#log">Day-by-day log</a></p>
+<p class="stat"><span class="dx" data-d="status"></span> <a href="https://cmiano1.github.io/Dominican-House/water/work.html#log">Day-by-day log</a></p>
 <svg viewBox="0 0 380 270" role="img" aria-label="Side view of the hillside: stream pool at the top, pipe running downhill past the leak repair and the offline tinaco to the house">
 <path class="so" d="M0 58L28 60L40 76L70 76L78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222V270H0Z"/>
 <path d="M78 60L110 84L150 128L200 150L250 166L290 184L318 214L380 222" fill="none" stroke="#5e8c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -162,11 +163,11 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <text class="lb" x="150" y="210" text-anchor="middle">about 1,600 ft of pipe</text>
 </svg>
 <ul class="stations">
-<li><span class="pin">1</span><span>Intake in the stream</span><span class="chip ok">mesh on Dec 4</span></li>
-<li><span class="pin">2</span><span>Upper line, 3 in stepping down</span><span class="chip bad">one open stub</span></li>
-<li><span class="pin">3</span><span>Leak in the 1 in pipe</span><span class="chip p1">repaired Dec 4</span></li>
-<li><span class="pin">4</span><span>Tinaco</span><span class="chip off">offline</span></li>
-<li><span class="pin">5</span><span>Filters and house</span><span class="chip ok">working</span></li>
+<li><span class="pin">1</span><span>Intake in the stream</span><span class="dx" data-d="station:1"></span></li>
+<li><span class="pin">2</span><span>Upper line, 3 in stepping down</span><span class="dx" data-d="station:2"></span></li>
+<li><span class="pin">3</span><span>Leak in the 1 in pipe</span><span class="dx" data-d="station:3"></span></li>
+<li><span class="pin">4</span><span>Tinaco</span><span class="dx" data-d="station:4"></span></li>
+<li><span class="pin">5</span><span>Filters and house</span><span class="dx" data-d="station:5"></span></li>
 </ul>
 </div></div>
 <div class="wrap">
@@ -179,7 +180,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <p>Every complaint about the water traces back to one of those two, or to what the stream carries in.</p>
 <div class="cause"><h3>Weak taps, worse when two are open</h3><dl>
 <dt>Because</dt><dd>Until Dec 4, a hole near the top of the line dumped water on the ground. What remains: the last 1,500 ft or so runs in pipe about 1 in wide, and an open side stub by the intake lets water out.</dd>
-<dt>The fix</dt><dd>Leak repair <span class="chip p1">done Dec 4</span><br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span></dd></dl></div>
+<dt>The fix</dt><dd>Leak repair <span class="dx" data-d="job:leak"></span><br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span></dd></dl></div>
 <div class="cause"><h3>Filters clog fast and get bypassed</h3><dl>
 <dt>Because</dt><dd>Leaves and silt enter at the intake, and a carbon cartridge sits first in line, taking all the dirt.</dd>
 <dt>The fix</dt><dd>Gravel screen at the intake, then a 20 µm and a 5 µm sediment cartridge ahead of the carbon, which stays for taste only <span class="chip p1">phase 1</span><br><a href="https://cmiano1.github.io/Dominican-House/water/work.html#station">Filter station setup</a></dd></dl></div>
@@ -193,11 +194,11 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <h2 id="system">The system today</h2>
 <p>Five parts in a line, each feeding the next. Any photo enlarges with a tap.</p>
 <div class="fig"><button type="button" class="zoom" data-cap="Where each part sits" data-sub="Satellite view. Dots are from phone GPS, good to about 100 to 150 ft."><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" data-en="system_map.jpg" data-es="system_map_es.jpg" alt="Where each part sits" width="1536" height="1024" loading="lazy" decoding="async"><script>(function(i){i.src=i.dataset[/^es/i.test(document.documentElement.lang)?"es":"en"]})(document.currentScript.previousElementSibling)</script></button><p class="cap">Dots come from phone photo GPS, which wandered under the trees. The blue line joins the photo stops; the real pipe route will differ.</p></div>
-<div class="st"><button type="button" class="zoom" data-cap="1. Intake" data-sub="Dec 4, 2026. The drilled pipe wrapped in mesh, end capped."><img src="site/mesh.jpg" alt="1. Intake" width="700" height="651" loading="lazy" decoding="async"></button><div><h3><span class="pin">1</span>Intake <span class="chip ok">mesh on Dec 4</span></h3><p>A 3 in pipe with half-inch holes, lying in the pool behind a small dam. Since Dec 4 it is wrapped in mesh with its end capped. The pool was nearly dry on Dec 1 and running again after rain on Dec 4.</p><p class="unk">Not known: how much the stream gives in February and March.</p></div></div>
-<div class="st"><button type="button" class="zoom" data-cap="2. Upper line" data-sub="Tees and a closed valve near the top of the line."><img src="site/upper.jpg" alt="2. Upper line" width="800" height="602" loading="lazy" decoding="async"></button><div><h3><span class="pin">2</span>Upper line <span class="chip bad">one open stub</span></h3><p>3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. It was walked part by part on Dec 4; the list is further down.</p></div></div>
-<div class="st"><button type="button" class="zoom" data-cap="3. The leak" data-sub="Dec 1, 2026. Jet from a hole in the small pipe."><img src="site/leak.jpg" alt="3. The leak" width="602" height="800" loading="lazy" decoding="async"></button><div><h3><span class="pin">3</span>Leak <span class="chip p1">repaired Dec 4</span></h3><p>A hole about 1/2 in across on top of the 1 in pipe, about 410 ft below the intake, threw a jet 3 to 6 ft high. On Dec 4 the damaged piece was cut out and a new one glued in with two couplings.</p></div></div>
-<div class="st"><button type="button" class="zoom" data-cap="4. Tinaco outlet" data-sub="Dec 1, 2026. The fitting tore out of the wall."><img src="site/tinaco.jpg" alt="4. Tinaco outlet" width="800" height="602" loading="lazy" decoding="async"></button><div><h3><span class="pin">4</span>Tinaco <span class="chip off">offline</span></h3><p>Empty. The outlet fitting tore out, leaving a ragged hole. All its pipework has been removed.</p><p class="unk">Not known: whether the plastic is still sound. The thumb test answers it.</p></div></div>
-<div class="st"><button type="button" class="zoom" data-cap="5. Filter station" data-sub="Brass pre-filter at right, three housings, bypass loop above."><img src="site/filters.jpg" alt="5. Filter station" width="420" height="317" loading="lazy" decoding="async"></button><div><h3><span class="pin">5</span>Filters and house <span class="chip ok">working</span></h3><p>A brass pre-filter, then three housings holding carbon cartridges, on the outside wall. Everything in the house and yard shares this one line. Phase 1 puts a 20 µm and a 5 µm sediment cartridge in the first two housings. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#station">Filter station setup</a></p></div></div>
+<div class="st"><button type="button" class="zoom" data-cap="1. Intake" data-sub="Dec 4, 2026. The drilled pipe wrapped in mesh, end capped."><img src="site/mesh.jpg" alt="1. Intake" width="700" height="651" loading="lazy" decoding="async"></button><div><h3><span class="pin">1</span>Intake <span class="dx" data-d="station:1"></span></h3><p>A 3 in pipe with half-inch holes, lying in the pool behind a small dam. Since Dec 4 it is wrapped in mesh with its end capped. The pool was nearly dry on Dec 1 and running again after rain on Dec 4.</p><p class="unk">Not known: how much the stream gives in February and March.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-cap="2. Upper line" data-sub="Tees and a closed valve near the top of the line."><img src="site/upper.jpg" alt="2. Upper line" width="800" height="602" loading="lazy" decoding="async"></button><div><h3><span class="pin">2</span>Upper line <span class="dx" data-d="station:2"></span></h3><p>3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. It was walked part by part on Dec 4; the list is further down.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-cap="3. The leak" data-sub="Dec 1, 2026. Jet from a hole in the small pipe."><img src="site/leak.jpg" alt="3. The leak" width="602" height="800" loading="lazy" decoding="async"></button><div><h3><span class="pin">3</span>Leak <span class="dx" data-d="station:3"></span></h3><p>A hole about 1/2 in across on top of the 1 in pipe, about 410 ft below the intake, threw a jet 3 to 6 ft high. On Dec 4 the damaged piece was cut out and a new one glued in with two couplings.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-cap="4. Tinaco outlet" data-sub="Dec 1, 2026. The fitting tore out of the wall."><img src="site/tinaco.jpg" alt="4. Tinaco outlet" width="800" height="602" loading="lazy" decoding="async"></button><div><h3><span class="pin">4</span>Tinaco <span class="dx" data-d="station:4"></span></h3><p>Empty. The outlet fitting tore out, leaving a ragged hole. All its pipework has been removed.</p><p class="unk">Not known: whether the plastic is still sound. The thumb test answers it.</p></div></div>
+<div class="st"><button type="button" class="zoom" data-cap="5. Filter station" data-sub="Brass pre-filter at right, three housings, bypass loop above."><img src="site/filters.jpg" alt="5. Filter station" width="420" height="317" loading="lazy" decoding="async"></button><div><h3><span class="pin">5</span>Filters and house <span class="dx" data-d="station:5"></span></h3><p>A brass pre-filter, then three housings holding carbon cartridges, on the outside wall. Everything in the house and yard shares this one line. Phase 1 puts a 20 µm and a 5 µm sediment cartridge in the first two housings. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#station">Filter station setup</a></p></div></div>
 <details class="fold"><summary>Seven more photos from the line and the house</summary>
 <div class="st"><button type="button" class="zoom" data-cap="The pool in January 2025" data-sub="The small dam holding a full pool."><img src="site/pool2025.jpg" alt="The pool in January 2025" width="800" height="389" loading="lazy" decoding="async"></button><div><h3>The same pool, January 2025</h3><p>The small rock-and-concrete dam held a full pool then. It still stands and can be patched to pool again.</p></div></div>
 <div class="st"><button type="button" class="zoom" data-cap="Shutoff valve" data-sub="Dec 4, 2026. Ball valve with a blue lever, just below the intake."><img src="site/valve.jpg" alt="Shutoff valve" width="700" height="651" loading="lazy" decoding="async"></button><div><h3>Shutoff valve <span class="chip ok">found Dec 4</span></h3><p>A ball valve with a blue lever on the pipe just below the intake. Closing it turns the water off for any work on the hill. Lever along the pipe is open, lever across is closed.</p></div></div>
@@ -216,7 +217,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <li><b>Cleanout tee.</b> A side opening closed with a threaded plug.</li>
 <li><b>1 1/2 in pipe, thin wall.</b> Printed SDR 41, rated 100 psi, which is plenty this close to the top of the line. An older wrap of black tape sits on it.</li>
 <li><b>Reducer and drain tap.</b> The line steps down to about 1 in. The tap leads nowhere and stays closed.</li>
-<li><b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class="chip p1">done Dec 4</span></li>
+<li><b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class="dx" data-d="job:leak"></span></li>
 <li><b>Tinaco.</b> About 1,000 ft further on. Offline. A garden hose carries the water on from here.</li>
 <li><b>Filters and house.</b> About 140 ft on from the tinaco.</li>
 </ol>
@@ -314,7 +315,7 @@ h3[id]{scroll-margin-top:12px}.line li{margin:8px 0}.line .chip{margin-left:4px}
 <p>The tinaco sits only about 15 ft above the filters, roughly 6 psi, while the hill gives 50 to 64 psi. That is why the tank sits beside the line and the house runs direct on normal days.</p>
 <h3>Order of work</h3>
 <ol class="jobs">
-<li><b>The leak.</b> Done Dec 4: the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#leak">Job 1, step by step</a></li>
+<li><b>The leak.</b> <span class="dx" data-d="job-lead:leak"></span> the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#leak">Job 1, step by step</a></li>
 <li><b>The intake.</b> A lidded bucket with 1/4 in holes, buried in the deepest spot of the pool and packed with washed gravel, keeps collecting water when the stream runs low. The dam gets patched, and the open side stub a glued cap. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#intake">Job 2, step by step</a></li>
 <li><b>The tinaco.</b> When the stream gives less than the house uses, stored water is the only answer. The torn hole becomes the drain, and a new outlet 4 in (10 cm) above the floor leaves the mud below it. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#tinaco">Job 3, step by step</a></li>
 <li><b>Valves and the pipe to the filters.</b> Three valves set the tank beside the line, and 1 in pipe replaces the garden hose. The water goes off only for the final tie-in. <a href="https://cmiano1.github.io/Dominican-House/water/work.html#valves">Job 4, step by step</a></li>
@@ -377,8 +378,11 @@ const UI={en:{bought:'Bought',big:'Enlarge photo',title:'Water for the house at 
 const PT={adp:199,cmp:164,pipe:197},PL={adp:[800,663],bag:503,bit:600,bkt:600,bulk:400,cap:800,cap2:800,cart:650,cmp:[490,335],cpl:400,elb:400,flt:800,gau2:900,glue:800,gmt:900,hole:400,mesh:800,pipe:[800,656],saw:800,sil:900,tee:800,tef:450,tie:800,uni:800,vlv:800};
 function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
 const SEL='h1,h2,h3,p,li,summary,.lever,dt,dd,th,td,.tag,.mode button,dialog .x,a.tab,text.lb',ATTRS=['alt','aria-label','data-cap','data-sub'];
-const TX=[...document.querySelectorAll(SEL)].filter(e=>!e.closest('#lists,#bought,.site')&&e.id!=='modetxt'&&!e.querySelector(SEL)).map(e=>({e,en:e.innerHTML,k:hsh(e.innerHTML)}));
-const AT=[];document.querySelectorAll('['+ATTRS.join('],[')+']').forEach(e=>{if(e.closest('#lists,#bought,.lang,.lg,.site'))return;for(const a of ATTRS)if(e.hasAttribute(a)){const v=e.getAttribute(a);if(v)AT.push({e,a,en:v,k:hsh(v)})}});
+// Text from site_data.py sits in .dx spans that the build fills with both languages (CSS shows one). The translator
+// leaves them alone: it keys each string with its .dx spans emptied, as in the source, and puts them back after a swap.
+function bare(e){if(!e.querySelector('.dx'))return e.innerHTML;const c=e.cloneNode(true);c.querySelectorAll('.dx').forEach(d=>{d.textContent=''});return c.innerHTML}
+const TX=[...document.querySelectorAll(SEL)].filter(e=>!e.closest('#lists,#bought,.site,.dx')&&e.id!=='modetxt'&&!e.querySelector(SEL)).map(e=>{const en=bare(e);return{e,en,k:hsh(en),dx:[...e.querySelectorAll('.dx')]}});
+const AT=[];document.querySelectorAll('['+ATTRS.join('],[')+']').forEach(e=>{if(e.closest('#lists,#bought,.lang,.lg,.site,.dx'))return;for(const a of ATTRS)if(e.hasAttribute(a)){const v=e.getAttribute(a);if(v)AT.push({e,a,en:v,k:hsh(v)})}});
 window.__dump=()=>{const seen=new Set(),o=[];for(const t of TX.concat(AT))if(!seen.has(t.k)){seen.add(t.k);o.push([t.k,t.en])}return o};
 // Language: ?lang= (saved for the next pages), then the saved choice, then the phone's language.
 const getS=()=>{try{return localStorage.getItem('wsg_lang')}catch(e){return null}};
@@ -416,7 +420,7 @@ function setLang(l,save){
  document.querySelectorAll('img[data-es]').forEach(i=>{const s=i.dataset[lang];if(i.getAttribute('src')===s)return;
   const n=document.createElement('img');for(const a of i.attributes)if(a.name!=='src')n.setAttribute(a.name,a.value);n.src=s;
   for(const t of AT)if(t.e===i)t.e=n;i.replaceWith(n)});
- for(const t of TX)t.e.innerHTML=es&&ES[t.k]!==undefined?ES[t.k]:t.en;
+ for(const t of TX){t.e.innerHTML=es&&ES[t.k]!==undefined?ES[t.k]:t.en;for(const d of t.dx){const s=t.e.querySelector('.dx[data-d="'+d.dataset.d+'"]');if(s)s.replaceWith(d)}}
  for(const t of AT)t.e.setAttribute(t.a,es&&ES[t.k]!==undefined?ES[t.k]:t.en);
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  document.querySelectorAll('.lg span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));

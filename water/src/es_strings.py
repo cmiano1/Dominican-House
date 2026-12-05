@@ -1,5 +1,8 @@
 # Dominican Spanish for the water guide. Order matches src/en.json (output of dump.py).
 P = lambda n, t, c=None: '<span class="pin">%s</span><span>%s</span>' % (n, t) + (c or '')
+# An empty placeholder the build fills from site_data.py (status, station chips, job states). The Spanish keeps it
+# exactly as the English has it; the page shows its contents in the reader's language.
+DX = lambda k: '<span class="dx" data-d="%s"></span>' % k
 ES = [
 "Agua para la casa en Los Mogotes",
 "Un plan para llevar agua limpia, constante y con presión desde el arroyo hasta las plumas. Aquí se ve lo que hay ahora, por qué no da abasto y qué cambia en tres fases.",
@@ -288,9 +291,11 @@ ES_NEW = {
 
 # Dec 4, 2026: leak repaired, intake screened, line walked part by part
 ES_NEW.update({
-P(1, "Intake in the stream", '<span class="chip ok">mesh on Dec 4</span>'): P(1, "Toma en el arroyo", '<span class="chip ok">con malla desde el 4 de dic.</span>'),
-P(2, "Upper line, 3 in stepping down", '<span class="chip bad">one open stub</span>'): P(2, "Línea de arriba, de 3 pulgadas y bajando", '<span class="chip bad">un tubito abierto</span>'),
-P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(3, "Bote de agua en el tubo de 1 pulgada", '<span class="chip p1">arreglado el 4 de dic.</span>'),
+P(1, "Intake in the stream", DX('station:1')): P(1, "Toma en el arroyo", DX('station:1')),
+P(2, "Upper line, 3 in stepping down", DX('station:2')): P(2, "Línea de arriba, de 3 pulgadas y bajando", DX('station:2')),
+P(3, "Leak in the 1 in pipe", DX('station:3')): P(3, "Bote de agua en el tubo de 1 pulgada", DX('station:3')),
+P(4, "Tinaco", DX('station:4')): P(4, "Tinaco", DX('station:4')),
+P(5, "Filters and house", DX('station:5')): P(5, "Filtros y casa", DX('station:5')),
 "<b>Update, Dec 4.</b> The leak is repaired: the damaged piece was cut out and a new one glued in with couplings, and water reaches the house. The inlet pipe at the stream has its mesh and its cap. The walk up the hill also mapped the line part by part and turned up an open side stub by the intake, which gets capped on the next trip.":
  "<b>Novedades del 4 de dic.</b> El bote de agua está arreglado: se cortó el pedazo dañado y se pegó uno nuevo con coplings, y a la casa le llega agua. El tubo de la toma en el arroyo ya tiene su malla y su tapón. En la subida también se recorrió la línea parte por parte y apareció un tubito abierto junto a la toma, que se tapa en la próxima subida.",
 '<a href="#line">The line from the stream down</a><br><a href="%s">Where each job stands</a>' % _W:
@@ -299,12 +304,12 @@ P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(
  "<b>Presión</b>Viene de la altura o de una bomba. El arroyo está de 115 a 150 pies más arriba que la casa, así que altura hay. Un bote de agua la desperdició hasta el 4 de dic. Un tubo largo y fino la sigue desperdiciando.",
 "Until Dec 4, a hole near the top of the line dumped water on the ground. What remains: the last 1,500 ft or so runs in pipe about 1 in wide, and an open side stub by the intake lets water out.":
  "Hasta el 4 de dic., un hoyo cerca del comienzo de la línea botaba el agua al suelo. Lo que queda: los últimos 1,500 pies, más o menos, van en un tubo de como 1 pulgada, y por un tubito abierto junto a la toma se bota agua.",
-'Leak repair <span class="chip p1">done Dec 4</span><br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span>':
- 'Reparación del bote de agua <span class="chip p1">hecho el 4 de dic.</span><br>Tapón en el tubito abierto <span class="chip p1">fase 1</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
-'<span class="pin">1</span>Intake <span class="chip ok">mesh on Dec 4</span>': '<span class="pin">1</span>Toma <span class="chip ok">con malla desde el 4 de dic.</span>',
+'Leak repair ' + DX('job:leak') + '<br>Cap on the side stub <span class="chip p1">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class="chip p2">phase 2</span>':
+ 'Reparación del bote de agua ' + DX('job:leak') + '<br>Tapón en el tubito abierto <span class="chip p1">fase 1</span><br>Lectura de presión, y después tubo más gordo o la bomba <span class="chip p2">fase 2</span>',
+'<span class="pin">1</span>Intake ' + DX('station:1'): '<span class="pin">1</span>Toma ' + DX('station:1'),
 "A 3 in pipe with half-inch holes, lying in the pool behind a small dam. Since Dec 4 it is wrapped in mesh with its end capped. The pool was nearly dry on Dec 1 and running again after rain on Dec 4.":
  "Un tubo de 3 pulgadas con hoyos de media pulgada, acostado en el charco detrás de una represita. Desde el 4 de dic. está forrado con malla y con la punta tapada. El charco estaba casi seco el 1 de dic. y el 4 volvió a correr después de la lluvia.",
-'<span class="pin">2</span>Upper line <span class="chip bad">one open stub</span>': '<span class="pin">2</span>Línea de arriba <span class="chip bad">un tubito abierto</span>',
+'<span class="pin">2</span>Upper line ' + DX('station:2'): '<span class="pin">2</span>Línea de arriba ' + DX('station:2'),
 "3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. It was walked part by part on Dec 4; the list is further down.":
  "Tubo de 3 pulgadas que baja a 2 y después a pulgada y media, con una llave de paso, un registro con tapón y una llavecita de desagüe en el camino. Se recorrió parte por parte el 4 de dic.; la lista está más abajo.",
 "Answered Dec 4: the second pipe lying alongside is a spare length, not part of the system.":
@@ -321,7 +326,9 @@ P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(
 'Older tape repair <span class="chip ok">watch it</span>': 'Arreglo viejo con cinta <span class="chip ok">echarle un ojo</span>',
 "A wrap of black tape about 14 in long on the 1 1/2 in pipe, just above the reducer. It was there before this trip and nobody knows its story. It gets a look for drips on every trip up.":
  "Un forro de cinta negra de unas 14 pulgadas de largo en el tubo de pulgada y media, un chin más arriba de la reducción. Ya estaba desde antes de este viaje y nadie sabe su historia. Se le echa un ojo por si gotea en cada subida.",
-'<span class="pin">3</span>Leak <span class="chip p1">repaired Dec 4</span>': '<span class="pin">3</span>Bote de agua <span class="chip p1">arreglado el 4 de dic.</span>',
+'<span class="pin">3</span>Leak ' + DX('station:3'): '<span class="pin">3</span>Bote de agua ' + DX('station:3'),
+'<span class="pin">4</span>Tinaco ' + DX('station:4'): '<span class="pin">4</span>Tinaco ' + DX('station:4'),
+'<span class="pin">5</span>Filters and house ' + DX('station:5'): '<span class="pin">5</span>Filtros y casa ' + DX('station:5'),
 "A hole about 1/2 in across on top of the 1 in pipe, about 410 ft below the intake, threw a jet 3 to 6 ft high. On Dec 4 the damaged piece was cut out and a new one glued in with two couplings.":
  "Un hoyo como de 1/2 pulgada en la parte de arriba del tubo de 1 pulgada, unos 410 pies más abajo de la toma, tiraba un chorro de 3 a 6 pies de alto. El 4 de dic. se cortó el pedazo dañado y se pegó uno nuevo con dos coplings.",
 "Still to do: a photo of the finished repair and a dry-finger check of its joints.":
@@ -341,8 +348,8 @@ P(3, "Leak in the 1 in pipe", '<span class="chip p1">repaired Dec 4</span>'): P(
  "<b>Tubo de pulgada y media, de pared fina.</b> Marcado SDR 41, de 100 libras, que sobra tan cerca del comienzo de la línea. Tiene un forro viejo de cinta negra.",
 "<b>Reducer and drain tap.</b> The line steps down to about 1 in. The tap leads nowhere and stays closed.":
  "<b>Reducción y llavecita de desagüe.</b> La línea baja a como 1 pulgada. La llavecita no va a ningún sitio y se queda cerrada.",
-'<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class="chip p1">done Dec 4</span>':
- '<b>Tubo de 1 pulgada loma abajo.</b> Unos 300 pies más abajo de la reducción está el arreglo del bote de agua. <span class="chip p1">hecho el 4 de dic.</span>',
+'<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. ' + DX('job:leak'):
+ '<b>Tubo de 1 pulgada loma abajo.</b> Unos 300 pies más abajo de la reducción está el arreglo del bote de agua. ' + DX('job:leak'),
 "<b>Tinaco.</b> About 1,000 ft further on. Offline. A garden hose carries the water on from here.":
  "<b>Tinaco.</b> Unos 1,000 pies más adelante. Fuera de servicio. De aquí en adelante el agua sigue por una manguera de jardín.",
 "<b>Filters and house.</b> About 140 ft on from the tinaco.":
@@ -403,8 +410,8 @@ ES_NEW.update({
 # roles and routines live on the work guide, status line in the hero, shorter "How it goes together".
 _L = lambda a, t: '<a href="%s%s">%s</a>' % (_W, a, t)
 ES_NEW.update({
-'Latest, Dec 4: leak repaired, intake pipe meshed and capped. ' + _L('#log', 'Day-by-day log'):
- 'Lo último, 4 de dic.: se arregló el bote de agua, y el tubo de la toma ya tiene malla y tapón. ' + _L('#log', 'Lo hecho, día por día'),
+DX('status') + ' ' + _L('#log', 'Day-by-day log'):
+ DX('status') + ' ' + _L('#log', 'Lo hecho, día por día'),
 'Side view of the hillside: stream pool at the top, pipe running downhill past the leak repair and the offline tinaco to the house':
  'Vista de lado de la loma: el charco del arroyo arriba y el tubo bajando, pasando por el arreglo del bote de agua y el tinaco fuera de servicio, hasta la casa',
 # Why change it
@@ -459,8 +466,8 @@ ES_NEW.update({
  'Tres posiciones para el día a día (normal, arroyo bajito, arroyo sucio) y una para arreglos. Nunca la V2 y la V3 abiertas a la vez. ' + _L('#test', 'La tarjeta de las llaves'),
 'The tinaco sits only about 15 ft above the filters, roughly 6 psi, while the hill gives 50 to 64 psi. That is why the tank sits beside the line and the house runs direct on normal days.':
  'El tinaco está solo unos 15 pies más arriba que los filtros, más o menos 6 libras, mientras que la loma da de 50 a 64 libras. Por eso el tinaco va al lado de la línea, y la casa va en directo los días normales.',
-'<b>The leak.</b> Done Dec 4: the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. ' + _L('#leak', 'Job 1, step by step'):
- '<b>El bote de agua.</b> Hecho el 4 de dic.: se cortó el pedazo dañado y se pegó uno nuevo con dos coplings. Falta: una foto y pasarle un dedo seco a las uniones. ' + _L('#leak', 'Trabajo 1, paso a paso'),
+'<b>The leak.</b> ' + DX('job-lead:leak') + ' the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. ' + _L('#leak', 'Job 1, step by step'):
+ '<b>El bote de agua.</b> ' + DX('job-lead:leak') + ' se cortó el pedazo dañado y se pegó uno nuevo con dos coplings. Falta: una foto y pasarle un dedo seco a las uniones. ' + _L('#leak', 'Trabajo 1, paso a paso'),
 '<b>The intake.</b> A lidded bucket with 1/4 in holes, buried in the deepest spot of the pool and packed with washed gravel, keeps collecting water when the stream runs low. The dam gets patched, and the open side stub a glued cap. ' + _L('#intake', 'Job 2, step by step'):
  '<b>La toma.</b> Una cubeta con tapa y hoyos de 1/4, enterrada en la parte más honda del charco y llena de gravilla lavada, sigue recogiendo agua cuando el arroyo está bajito. Se remienda la represita, y al tubito abierto se le pega un tapón. ' + _L('#intake', 'Trabajo 2, paso a paso'),
 '<b>The tinaco.</b> When the stream gives less than the house uses, stored water is the only answer. The torn hole becomes the drain, and a new outlet 4 in (10 cm) above the floor leaves the mud below it. ' + _L('#tinaco', 'Job 3, step by step'):

@@ -12,8 +12,8 @@
 "Now: phase 1 of 3, the stopgap"
 ],
 [
-"16r7uv5",
-"Latest, Dec 4: leak repaired, intake pipe meshed and capped. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#log\">Day-by-day log</a>"
+"14gl4fp",
+"<span class=\"dx\" data-d=\"status\"></span> <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#log\">Day-by-day log</a>"
 ],
 [
 "17u9z1y",
@@ -28,24 +28,24 @@
 "about 1,600 ft of pipe"
 ],
 [
-"1fdhci0",
-"<span class=\"pin\">1</span><span>Intake in the stream</span><span class=\"chip ok\">mesh on Dec 4</span>"
+"hx3111",
+"<span class=\"pin\">1</span><span>Intake in the stream</span><span class=\"dx\" data-d=\"station:1\"></span>"
 ],
 [
-"1ym9iwa",
-"<span class=\"pin\">2</span><span>Upper line, 3 in stepping down</span><span class=\"chip bad\">one open stub</span>"
+"1830dsz",
+"<span class=\"pin\">2</span><span>Upper line, 3 in stepping down</span><span class=\"dx\" data-d=\"station:2\"></span>"
 ],
 [
-"wgps5a",
-"<span class=\"pin\">3</span><span>Leak in the 1 in pipe</span><span class=\"chip p1\">repaired Dec 4</span>"
+"18k2p5w",
+"<span class=\"pin\">3</span><span>Leak in the 1 in pipe</span><span class=\"dx\" data-d=\"station:3\"></span>"
 ],
 [
-"qang8z",
-"<span class=\"pin\">4</span><span>Tinaco</span><span class=\"chip off\">offline</span>"
+"kfey2h",
+"<span class=\"pin\">4</span><span>Tinaco</span><span class=\"dx\" data-d=\"station:4\"></span>"
 ],
 [
-"1iiw9hv",
-"<span class=\"pin\">5</span><span>Filters and house</span><span class=\"chip ok\">working</span>"
+"s01xt9",
+"<span class=\"pin\">5</span><span>Filters and house</span><span class=\"dx\" data-d=\"station:5\"></span>"
 ],
 [
 "3mgwww",
@@ -84,8 +84,8 @@
 "The fix"
 ],
 [
-"r3y463",
-"Leak repair <span class=\"chip p1\">done Dec 4</span><br>Cap on the side stub <span class=\"chip p1\">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class=\"chip p2\">phase 2</span>"
+"f9qdd6",
+"Leak repair <span class=\"dx\" data-d=\"job:leak\"></span><br>Cap on the side stub <span class=\"chip p1\">phase 1</span><br>Pressure reading, then bigger pipe or the pump <span class=\"chip p2\">phase 2</span>"
 ],
 [
 "6vub9b",
@@ -136,8 +136,8 @@
 "Dots come from phone photo GPS, which wandered under the trees. The blue line joins the photo stops; the real pipe route will differ."
 ],
 [
-"1f2o07x",
-"<span class=\"pin\">1</span>Intake <span class=\"chip ok\">mesh on Dec 4</span>"
+"806rsa",
+"<span class=\"pin\">1</span>Intake <span class=\"dx\" data-d=\"station:1\"></span>"
 ],
 [
 "hcztx5",
@@ -148,24 +148,24 @@
 "Not known: how much the stream gives in February and March."
 ],
 [
-"1d9he17",
-"<span class=\"pin\">2</span>Upper line <span class=\"chip bad\">one open stub</span>"
+"mq88xw",
+"<span class=\"pin\">2</span>Upper line <span class=\"dx\" data-d=\"station:2\"></span>"
 ],
 [
 "1etv32k",
 "3 in pipe stepping down to 2 in, then 1 1/2 in, with a shutoff valve, a capped cleanout and a small drain tap along the way. It was walked part by part on Dec 4; the list is further down."
 ],
 [
-"hieya1",
-"<span class=\"pin\">3</span>Leak <span class=\"chip p1\">repaired Dec 4</span>"
+"tlrvan",
+"<span class=\"pin\">3</span>Leak <span class=\"dx\" data-d=\"station:3\"></span>"
 ],
 [
 "12xchux",
 "A hole about 1/2 in across on top of the 1 in pipe, about 410 ft below the intake, threw a jet 3 to 6 ft high. On Dec 4 the damaged piece was cut out and a new one glued in with two couplings."
 ],
 [
-"13tnu58",
-"<span class=\"pin\">4</span>Tinaco <span class=\"chip off\">offline</span>"
+"1phdedu",
+"<span class=\"pin\">4</span>Tinaco <span class=\"dx\" data-d=\"station:4\"></span>"
 ],
 [
 "g5ydoq",
@@ -176,8 +176,8 @@
 "Not known: whether the plastic is still sound. The thumb test answers it."
 ],
 [
-"x8v64s",
-"<span class=\"pin\">5</span>Filters and house <span class=\"chip ok\">working</span>"
+"10q9see",
+"<span class=\"pin\">5</span>Filters and house <span class=\"dx\" data-d=\"station:5\"></span>"
 ],
 [
 "n7utn3",
@@ -276,8 +276,8 @@
 "<b>Reducer and drain tap.</b> The line steps down to about 1 in. The tap leads nowhere and stays closed."
 ],
 [
-"xbg31u",
-"<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class=\"chip p1\">done Dec 4</span>"
+"i2lq0x",
+"<b>1 in pipe down the hill.</b> About 300 ft below the reducer is the leak repair. <span class=\"dx\" data-d=\"job:leak\"></span>"
 ],
 [
 "bp39s7",
@@ -596,8 +596,8 @@
 "Order of work"
 ],
 [
-"bnry66",
-"<b>The leak.</b> Done Dec 4: the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#leak\">Job 1, step by step</a>"
+"1xsu9qx",
+"<b>The leak.</b> <span class=\"dx\" data-d=\"job-lead:leak\"></span> the damaged piece was cut out and a new one glued in with two couplings. Left: a photo and a dry-finger check of the joints. <a href=\"https://cmiano1.github.io/Dominican-House/water/work.html#leak\">Job 1, step by step</a>"
 ],
 [
 "1t7jc04",

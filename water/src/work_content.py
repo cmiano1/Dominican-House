@@ -47,30 +47,11 @@ BACKUP = ("backup", "respaldo")
 IFNEEDED = ("only if needed", "solo si hace falta")
 
 # ------------------------------------------------------------------ PROGRESS
-# What is published as done. Steps listed in DONE_STEPS show ticked on every phone (a tick changed on a phone still wins there).
-ASOF = ("Dec 4, 2026", "4 de dic. de 2026")
-DONE_STEPS = {'leak': [1, 2, 3, 4, 5, 6, 7, 8], 'intake': [3]}
-# job id: (chip class, chip text, what was done, what is left)
-STATUS = {
- 'leak': ('dn', ("done Dec 4", "hecho el 4 de dic."),
-  [("The water was shut off at the blue-lever valve by the intake. Lifting the intake out of the pool was not needed.", "El agua se cortó en la llave de palanca azul que está junto a la toma. No hizo falta sacar la toma del charco."),
-   ("The hole was about 1/2 in (12 mm) across, on top of 1 in pipe.", "El hoyo tenía como 1/2 pulgada (12 mm) de ancho, arriba de un tubo de 1 pulgada."),
-   ("The damaged section was cut out and a new piece of 1 in pipe was glued in with two couplings.", "Se cortó el pedazo dañado y se pegó un pedazo nuevo de tubo de 1 pulgada con dos coplings."),
-   ("The water went back on the same afternoon, within the hour, sooner than the 2 hours of step 7. The joints held and the house has water.", "El agua volvió esa misma tarde, en menos de una hora, antes de las 2 horas del paso 7. Las uniones aguantaron y la casa tiene agua.")],
-  ("Left for the next trip up: a photo of the finished repair, and a dry finger around the four joints with all taps closed.", "Queda para la próxima subida: una foto del arreglo terminado, y pasar un dedo seco por las cuatro uniones con todas las plumas cerradas.")),
- 'intake': ('prg', ("started Dec 4", "empezado el 4 de dic."),
-  [("The drilled inlet pipe has its cap and its mesh, held with three black zip ties (step 3).", "El tubo con hoyos de la toma ya tiene su tapón y su malla, amarrada con tres tie wraps negros (paso 3)."),
-   ("After rain, the pool held water again and the stream was running.", "Después de la lluvia, el charco volvió a tener agua y el arroyo estaba corriendo."),
-   ("Found: an open side stub just below the valve that lets water out. A branch is jammed in it for now.", "Se encontró un tubito abierto a un lado, un chin más abajo de la llave, por donde se bota el agua. Por ahora tiene una rama metida a presión.")],
-  ("Left: cap the side stub (next trip up, steps further down this page), find the bucket, wash the gravel, dig the bucket in and patch the dam.", "Queda: taparle la punta al tubito (próxima subida, los pasos están más abajo en esta página), conseguir la cubeta, lavar la gravilla, enterrar la cubeta y remendar la represita.")),
- 'tinaco': ('', ("not started", "sin empezar"), [], None),
- 'valves': ('', ("not started", "sin empezar"), [], None),
- 'test': ('', ("not started", "sin empezar"), [], None),
-}
+# What is done, started and next, the dates, and the day-by-day log live in site_data.py, shared with the plan page.
 
 JOBS = [
 # ------------------------------------------------------------------ 1 LEAK
-dict(id='leak', n=1, tab=("Leak", "Bote"),
+dict(id='leak', n=1, tab=("Leak", "Bote"), short=("the leak", "el bote de agua"),
  title=("Job 1: The leak", "Trabajo 1: El bote de agua"),
  chips=[(("about 2 hours of work", "unas 2 horas de trabajo"), ''), (("then 2 hours to overnight of waiting", "después, de 2 horas a una noche de espera"), ''), (("2 people", "2 personas"), ''), (("water off", "sin agua"), 'bad')],
  why=("A hole on top of the small pipe throws water onto the hill before it reaches the house. Until it is closed, nothing further down can be judged: not the pressure, not the pipe size, not the pump.",
@@ -140,7 +121,7 @@ dict(id='leak', n=1, tab=("Leak", "Bote"),
   (("The water comes back weak, or not at all", "El agua vuelve floja o no vuelve"), ("Air is trapped in the line. The lowest tap stays open for a few minutes. At the stream, the intake end has to be fully under water.", "Hay aire atrapado en la línea. La pluma más baja se deja abierta unos minutos. En el arroyo, la punta de la toma tiene que estar completa debajo del agua.")),
  ]),
 # ------------------------------------------------------------------ 2 INTAKE
-dict(id='intake', n=2, tab=("Intake", "Toma"),
+dict(id='intake', n=2, tab=("Intake", "Toma"), short=("the intake", "la toma"),
  title=("Job 2: The intake", "Trabajo 2: La toma"),
  chips=[(("half a day", "medio día"), ''), (("water off for part of it", "sin agua un rato"), 'bad'), (("2 people", "2 personas"), ''), (("mortar needs a night to harden", "la mezcla necesita una noche"), '')],
  why=("Today a pipe with half-inch holes lies in the pool. Leaves plug it, sand gets in, and when the pool drops it draws air. A buried bucket of gravel filters the water and keeps collecting what moves under the stream bed.",
@@ -208,7 +189,7 @@ dict(id='intake', n=2, tab=("Intake", "Toma"),
  ]),
 # ------------------------------------------------------------------ SIDE JOB: OPEN STUB (shown inside Job 2)
 # ------------------------------------------------------------------ 3 TINACO
-dict(id='tinaco', n=3, tab=("Tinaco", "Tinaco"),
+dict(id='tinaco', n=3, tab=("Tinaco", "Tinaco"), short=("the tinaco", "el tinaco"),
  title=("Job 3: The tinaco", "Trabajo 3: El tinaco"),
  chips=[(("one day", "un día"), ''), (("no outage", "sin corte de agua"), 'ok'), (("2 people", "2 personas"), '')],
  why=("The tinaco is the reserve for dry and muddy days. Its outlet tore out because rigid pipe hung from it, and the outlet sat so low that it drew the mud that settles on the floor. This repair deals with both causes, not only the hole.",
@@ -283,7 +264,7 @@ dict(id='tinaco', n=3, tab=("Tinaco", "Tinaco"),
   (("No bit matches the float valve's neck", "Ninguna broca sirve para el cuello de la boya"), ("The hole is started small and widened with the knife or a round file until the neck just passes.", "El hoyo se empieza chiquito y se va agrandando con el cuchillo o una lima redonda hasta que el cuello pase justo.")),
  ]),
 # ------------------------------------------------------------------ 4 VALVES
-dict(id='valves', n=4, tab=("Valves", "Llaves"),
+dict(id='valves', n=4, tab=("Valves", "Llaves"), short=("the valves", "las llaves"),
  title=("Job 4: Valves and the pipe to the filters", "Trabajo 4: Las llaves y el tubo a los filtros"),
  chips=[(("a day of preparation, water on", "un día de preparación, con agua"), 'ok'), (("then half a day, water off", "después medio día, sin agua"), 'bad'), (("2 people", "2 personas"), '')],
  why=("From its height the tinaco gives only about 6 psi, and the hill gives far more. So the tank does not go in the line: it goes beside it. Three valves choose where the house draws from, and the garden hose gives way to 1 in pipe that a pump can use later.",
@@ -358,7 +339,7 @@ dict(id='valves', n=4, tab=("Valves", "Llaves"),
   (("No water in tank mode", "No sale agua en modo tinaco"), ("The tank valve is closed, the level is below the outlet, or air is in the pipe. A tap stays open for a few minutes.", "La llave del tinaco está cerrada, el nivel está por debajo de la salida o hay aire en el tubo. Se deja una pluma abierta unos minutos.")),
  ]),
 # ------------------------------------------------------------------ 5 TEST
-dict(id='test', n=5, tab=("Test", "Prueba"),
+dict(id='test', n=5, tab=("Test", "Prueba"), short=("the test", "la prueba"),
  title=("Job 5: Test and handover", "Trabajo 5: Prueba y entrega"),
  chips=[(("half a day", "medio día"), ''), (("water on", "con agua"), 'ok'), (("the project lead and everyone at the house", "quien dirige el proyecto y todos en la casa"), '')],
  why=("The building is finished when the pipes are dry. The change is finished when the numbers are written down and everyone at the house can run the system without help.",
@@ -583,21 +564,9 @@ REC_MORE = [('date', ("Date of these readings", "Fecha de estas medidas"), 'date
 REC_NOTE = ("These boxes save on this phone only. The numbers also go in the wall log by the filters, and once a month a photo of the log goes to the family WhatsApp group.",
             "Estos cuadros se guardan solo en este celular. Los números también se apuntan en el registro de la pared, junto a los filtros, y una vez al mes se manda una foto del registro al grupo de WhatsApp de la familia.")
 
-# The day-by-day log, newest first. Only facts the owner has stated.
+# The day-by-day log: its entries are in site_data.py (LOG), newest first. Only facts the owner has stated.
 LOG_H = ("Day-by-day log", "Lo que se hizo, día por día")
 LOG_LEDE = ("Newest first.", "Lo más reciente arriba.")
-LOG = [
- (("Dec 4, 2026", "4 de dic. de 2026"), [
-  ("The leak was repaired by cutting out the damaged piece and gluing in a new one with couplings. It no longer leaks.", "Se arregló el bote: se cortó el pedazo dañado y se pegó uno nuevo con coplings. Ya no bota agua."),
-  ("The valve near the intake was closed for about an hour, then reopened, and water reaches the house.", "La llave junto a la toma se cerró como una hora y se volvió a abrir, y el agua llega a la casa."),
-  ("The intake pipe was wrapped in mesh and capped.", "El tubo de la toma se forró con malla y se le puso tapón."),
-  ("An open side stub at the stream crossing was found and plugged with a branch for now; it gets a glued cap next.", "En el cruce del arroyo apareció un tubito abierto a un lado; por ahora tiene una rama metida, y lo próximo es pegarle un tapón."),
-  ("The walk up the hill was tracked with GPS.", "La subida por la loma se grabó con GPS.")]),
- (("Dec 2 and 3, 2026", "2 y 3 de dic. de 2026"), [
-  ("Trips to the ferretería with the groundskeeper for the leak, intake and tinaco parts. The clear silicone was bought, and a Brown pressure gauge was seen at the store.", "Viajes a la ferretería con el encargado, por las piezas del bote, de la toma y del tinaco. Se compró el silicón transparente y se vio un manómetro marca Brown en la tienda.")]),
- (("Dec 1, 2026", "1 de dic. de 2026"), [
-  ("Following the pipe toward the source, a leak was found in the supply line.", "Siguiendo el tubo loma arriba, se encontró un bote en la línea que trae el agua.")]),
-]
 
 OFFLINE = ("After one visit with signal, this guide and its photos work offline, so it is opened once at the house before the walk up the hill.",
            "Después de abrirla una vez con señal, esta guía y sus fotos funcionan sin internet, así que se abre una vez en la casa antes de subir la loma.")

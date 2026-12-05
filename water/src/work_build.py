@@ -1,10 +1,13 @@
-# Build ../work.html (the step-by-step work guide) from work_content.py.
+# Build ../work.html (the step-by-step work guide) from work_content.py, with the job states, the status and
+# the day-by-day log from site_data.py.
 #   python3 work_build.py
 # One self-contained page: both languages are in the HTML and CSS shows one of them.
 import os, sys, html, struct
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 from work_content import *
+import data_render as DR
+SD = DR.SD
 
 def T(p):
     """Bilingual inline text."""
@@ -259,7 +262,8 @@ def golink(anchor, label):
 
 def step(job, i, s):
     k = '%s-s%d' % (job['id'], i)
-    df = ' data-def' if i in DONE_STEPS.get(job['id'], []) else ''
+    done = DR.steps_done(job['id'])
+    df = ' data-def' if done is None or i in done else ''
     o = ['<li class="stp" id="%s"><div class="sh"><span class="pin">%d</span><h4>%s</h4><label class="tick"><input type="checkbox" data-k="%s" data-step="%s"%s><span>%s</span></label></div>' % (k, i, T(s['t']), k, job['id'], df, T(LBL['done']))]
     o.append('<p class="how">%s</p>' % T(s['how']))
     if s.get('fig'): o.append(F[s['fig']])
@@ -286,11 +290,11 @@ def pager(pid):
     o.append('</div>'); return ''.join(o)
 
 def statchip(jid):
-    cls, txt, log, left = STATUS[jid]
-    return '<span class="chip %s">%s</span>' % (cls or 'p3', T(txt))
+    return '<span class="chip %s">%s</span>' % (DR.job_class(jid), T(DR.job_tag(jid)))
 
 def statbox(jid):
-    cls, txt, log, left = STATUS[jid]
+    j = SD.JOBS[jid]
+    cls, log, left = DR.job_class(jid), j.get('did'), j.get('left')
     if not log: return ''
     o = ['<div class="box stat %s"><h3>%s %s</h3><ul>%s</ul>' % (cls, statchip(jid), T(("What was done", "Lo que se hizo")), ''.join('<li>%s</li>' % T(l) for l in log))]
     if left: o.append('<p class="left">%s</p>' % T(left))
@@ -316,7 +320,7 @@ def job_section(job):
     o.append('<p class="whyj"><b>%s</b> %s</p>' % (T(("Why this job.", "Por qué este trabajo.")), T(job['why'])))
     if job['photos']:
         # a job without a status box shows its photos on the first screen, so those load right away
-        lazy = bool(STATUS[job['id']][2])
+        lazy = bool(SD.JOBS[job['id']].get('did'))
         o.append('<div class="phs n%d">%s</div>' % (len(job['photos']), ''.join(photo(*p, lazy=lazy) for p in job['photos'])))
     o.append(gate(job))
     o.append('<h3>%s</h3><ul class="parts">%s</ul><p class="cap">%s %s</p>' % (T(("Parts for this job", "Piezas para este trabajo")), ''.join(partcard(*p) for p in job['parts']), T(job['tools']), T(("Any photo enlarges with a tap.", "Cualquier foto se agranda al tocarla."))))
@@ -364,16 +368,13 @@ JOBDESC = {
 
 def start_section():
     o = ['<section class="pg" id="start">']
-    now = [
-     ('dn', ("done", "hecho"), ("Job 1, the leak. The damaged piece was cut out and a new one glued in with couplings. Water reaches the house.", "Trabajo 1, el bote de agua. Se cortó el pedazo dañado y se pegó uno nuevo con coplings. A la casa le llega agua.")),
-     ('prg', ("started", "empezado"), ("Job 2, the intake. The inlet pipe has its mesh and its cap. The bucket, the gravel and the dam patch are still to do.", "Trabajo 2, la toma. El tubo de la toma ya tiene su malla y su tapón. Faltan la cubeta, la gravilla y el remiendo de la represita.")),
-     ('bad', ("next trip up", "próxima subida"), ("Cap the open side stub found by the intake. Then a photo and a dry-finger check at the leak repair.", "Taparle la punta al tubito abierto que apareció junto a la toma. Después, una foto y la revisión con el dedo seco en el arreglo del bote.")),
-     ('p3', ("not started", "sin empezar"), ("Jobs 3, 4 and 5: the tinaco, the valves, and the test.", "Trabajos 3, 4 y 5: el tinaco, las llaves y la prueba.")),
-    ]
-    o.append('<div class="box stat"><h2>%s <small>%s</small></h2><ul class="now">%s</ul><p class="gos"><a class="go" href="#stub">%s</a><a class="go" href="#log">%s</a></p></div>' % (
-        T(("Where the work stands", "Cómo va el trabajo")), T(ASOF),
-        ''.join('<li><span class="chip %s">%s</span><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in now),
-        T(("Next: the steps for the side stub", "Lo próximo: los pasos del tubito")), T(("The day-by-day log", "Lo que se hizo, día por día"))))
+    # where the work stands: rows from the job states and the next step in site_data.py
+    now = DR.stand_rows({j['id']: (j['n'], j['short']) for j in JOBS})
+    nl = (SD.STATUS.get('next') or {}).get('link')
+    gos = ('<a class="go" href="#%s">%s</a>' % (nl[0], T(nl[1])) if nl else '') + '<a class="go" href="#log">%s</a>' % T(("The day-by-day log", "Lo que se hizo, día por día"))
+    o.append('<div class="box stat"><h2>%s <small>%s</small></h2><ul class="now">%s</ul><p class="gos">%s</p></div>' % (
+        T(("Where the work stands", "Cómo va el trabajo")), T(DR.day(SD.STATUS['date'], True)),
+        ''.join('<li><span class="chip %s">%s</span><span>%s</span></li>' % (c, T(a), T(b)) for c, a, b in now), gos))
     o.append('<div class="jump"><p>%s</p><ul>%s</ul></div>' % (T(JUMP_LABEL), ''.join('<li><a href="#%s">%s</a></li>' % (a, T(l)) for a, l in JUMP)))
     o.append('<h2>%s</h2><p>%s</p>' % (T(("Five jobs, in this order", "Cinco trabajos, en este orden")), T(("Each job ends with a check. The next job starts only when that check passes, because each one stands on the one before it.", "Cada trabajo termina con una revisión. El siguiente empieza solo cuando esa revisión pasa, porque cada uno se apoya en el anterior."))))
     o.append(F['map'])
@@ -388,8 +389,9 @@ def start_section():
         T(("The whole line, part by part, is on the plan page:", "La línea completa, parte por parte, está en la página del plan:")), MAIN, T(("the line from the stream down", "la línea desde el arroyo para abajo"))))
 
     o.append('<h3>%s</h3><p>%s</p>' % (T(("When the water goes off", "Cuándo se va el agua")), T(("The house has no stored water yet, so every hour with the line shut is an hour without water. The work is grouped to keep those hours few. The water is shut off at the blue-lever valve by the intake.", "La casa todavía no tiene agua guardada, así que cada hora con la línea cerrada es una hora sin agua. El trabajo está agrupado para que esas horas sean pocas. El agua se corta en la llave de palanca azul junto a la toma."))))
+    lt = DR.job_tag('leak')
     tl = [
-     ('ok', ("First outage: done Dec 4", "Primer corte: hecho el 4 de dic."), ("Job 1. The valve was closed for about an hour while the damaged piece was cut out and the new one glued in.", "Trabajo 1. La llave estuvo cerrada como una hora mientras se cortaba el pedazo dañado y se pegaba el nuevo.")),
+     ('ok', ("First outage: %s" % lt[0], "Primer corte: %s" % lt[1]), ("Job 1. The valve was closed for about an hour while the damaged piece was cut out and the new one glued in.", "Trabajo 1. La llave estuvo cerrada como una hora mientras se cortaba el pedazo dañado y se pegaba el nuevo.")),
      ('bad', ("A short outage at the intake, about an hour", "Un corte corto en la toma, como una hora"), ("The side stub is capped and the glue rests. Step 6 of Job 2, when the bucket goes in, can share it once the bucket is in hand.", "Se le tapa la punta al tubito y el pegamento descansa. El paso 6 del Trabajo 2, cuando entra la cubeta, puede ir en el mismo corte si ya hay cubeta.")),
      ('ok', ("No outage", "Sin corte"), ("Job 3. The tinaco is not connected, so it gets repaired at any pace.", "Trabajo 3. El tinaco no está conectado, así que se arregla sin apuro.")),
      ('bad', ("Last outage, half a day or overnight", "Último corte, medio día o una noche"), ("Job 4. Everything that can be glued ahead is glued ahead with the water on. The water goes off only to join the new pipework to the line.", "Trabajo 4. Todo lo que se pueda pegar antes se pega antes, con agua en la casa. El agua se corta solo para empatar la tubería nueva con la línea.")),
@@ -477,8 +479,9 @@ def station_section():
     return ''.join(o)
 
 def log_section():
+    """The day-by-day log, from site_data.py."""
     return '<div class="sub" id="log"><h2>%s</h2><p class="cap">%s</p><ol class="log">%s</ol></div>' % (T(LOG_H), T(LOG_LEDE),
-        ''.join('<li><b>%s</b>%s</li>' % (T(d), bullets(items)) for d, items in LOG))
+        ''.join('<li><b>%s</b>%s</li>' % (T(DR.days(d)), bullets(items)) for d, items in SD.LOG))
 
 CSS = r''':root{--cal:#f4f7f3;--paper:#ffffff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--truper-d:#c2410c;--tubo-d:#1b66cc;--tierra:#d6bf9b;--roca:#a9b3b0;--dry:#9aa7ad;--rule:#c9d3d1;--mut:#44565d;color-scheme:light}
 /* same field-guide language as the plan page: heavy ink lines, one yellow, one orange for trouble; a column for one hand on a phone */
@@ -694,6 +697,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEve
 
 def build():
     import json
+    DR.validate()
     tabs = ''.join('<a class="tab" href="#%s"><i>%s</i><span>%s</span></a>' % (p, '&#9776;' if p == 'start' else ORDER.index(p), T(NAMES[p])) for p in ORDER)
     body = start_section() + ''.join(job_section(j) for j in JOBS)
     page = '''<!DOCTYPE html>
