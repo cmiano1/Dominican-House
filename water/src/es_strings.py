@@ -520,8 +520,8 @@ ES_NEW.update({
  '<b>Saliendo del monte, a la ladera abierta.</b> El tubo va casi todo enterrado, pero se asoma en algunos sitios del camino.',
 '<b>Broken valve.</b> About 765 ft (233 m) below the leak repair, an older ball valve on the line is wrapped in tape and still sprays. The pipe there may be 3/4 in. <span class="chip bad">replace next</span>':
  '<b>Llave rota.</b> Unos 765 pies (233 m) más abajo del arreglo del bote, una llave de bola vieja de la línea está forrada con cinta y sigue echando agua. Puede que ahí el tubo sea de 3/4. <span class="chip bad">lo próximo: cambiarla</span>',
-'<b>Tinaco.</b> About 350 ft (106 m) further on. Offline. A garden hose carries the water on from here.':
- '<b>Tinaco.</b> Unos 350 pies (106 m) más adelante. Fuera de servicio. De aquí en adelante el agua sigue por una manguera de jardín.',
+'<b>Tinaco.</b> About 350 ft (106 m) further on. Offline: its hoses are broken, so the water goes around it. A garden hose carries the water on from here.':
+ '<b>Tinaco.</b> Unos 350 pies (106 m) más adelante. Fuera de servicio: sus mangueras están rotas, así que el agua le pasa por el lado. De aquí en adelante el agua sigue por una manguera de jardín.',
 # The plan
 'The leaks get sealed. A gravel intake goes in and the dam gets patched. The tinaco is repaired and connected on a bypass. A 20 µm and a 5 µm sediment cartridge go ahead of the carbon in the filters. ' + _L('#station', 'Filter station setup'):
  'Se tapan los botes de agua. Se arma la toma con gravilla y se remienda la represita. Se repara el tinaco y se conecta con un bypass. En los filtros, un cartucho de sedimento de 20 micras y uno de 5 micras van antes del de carbón. ' + _L('#station', 'Cómo quedan los filtros'),
