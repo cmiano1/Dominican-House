@@ -76,7 +76,7 @@ STATIONS = {
     2: ('p1', ("stub closed Dec 5", "tubito cerrado el 5 de dic.")),      # upper line
     3: ('p1', ("repaired Dec 4", "arreglado el 4 de dic.")),             # leak
     4: ('off', ("offline", "fuera de servicio")),                         # tinaco
-    5: ('bad', ("bypassed Dec 5", "en bypass desde el 5 de dic.")),         # filters and house: too slow with the cartridges in
+    5: ('ok', ("in use, bypassed for pressure", "en uso, con bypass si hace falta presión")),  # filters and house: bypassed as needed (owner)
 }
 
 # ------------------------------------------------------------------ LOG
@@ -96,8 +96,8 @@ LOG = [
          "El recorrido se grabó con GPS."),
         ("Back at the house, a first bucket test at the back patio tap, through the filters: about 0.45 gal (1.7 L) a minute.",
          "De vuelta en la casa, una primera prueba con la cubeta en la pluma de la galería de atrás, pasando por los filtros: como 0.45 galones (1.7 L) por minuto."),
-        ("The filters were then bypassed: with them in line, the water in the house is too weak to use.",
-         "Después se les hizo bypass a los filtros: con ellos, el agua en la casa sale tan floja que casi no se puede usar.")]),
+        ("Then the filters were bypassed, as is done whenever the house needs pressure: with them in line, the water is almost too weak to use.",
+         "Después se les hizo bypass a los filtros, como se hace cuando en la casa hace falta presión: con ellos, el agua sale tan floja que casi no se puede usar.")]),
     ('2026-12-04', [
         ("The leak was repaired by cutting out the damaged piece and gluing in a new one with couplings. It no longer leaks.",
          "Se arregló el bote: se cortó el pedazo dañado y se pegó uno nuevo con coplings. Ya no bota agua."),
