@@ -13,6 +13,13 @@ Five pages, in `water/`:
 The plan explains the why, the work guide the how, En la casa serves the household, and the journal tells the
 story of the work day by day, with photos and numbers, for the people the progress is shared with.
 
+In front of them sits the **home page**, the repo-root `index.html` (https://cmiano1.github.io/Dominican-House/),
+built by `home_build.py`: what the place is, the house photo, the latest status, four tiles (days of work, leaks
+closed, problems found and fixed, the next job) and three doors, one per audience: following along (family and
+friends), doing the work, and the household (Spanish first). It has no text of its own about the work: the status
+line is the plan page's, the tiles are the journal's own, the next job and its link are the journal's "What's next",
+and the "Updated" date is the journal's latest day, so it changes by itself after a build. See "The home page" below.
+
 Status, job states, station chips, the day-by-day log and the shared numbers live in one file,
 `site_data.py`, and reach the pages through the build. The journal reads them too: its job states, its
 "still to do" list and its climb figure always match the work guide and the plan.
@@ -37,9 +44,13 @@ It runs, in this order, and stops at the first step that fails, saying which one
 6. `casa_build.py`: En la casa.
 7. `journal_build.py`: the journal. After the work guide, because it checks that the work guide anchors
    it links to exist.
-8. `sw_build.py`: the offline cache list. Always last, because it fingerprints the finished pages.
-9. The QA harness (axe, overflow at 320 to 430 px, language carry-over, html-validate), if it is
-   installed: it is looked for at `$WATER_QA`, else `/home/claude/orchestra/qa_check.py`.
+8. `home_build.py`: the home page, the repo-root `index.html`. After the journal, whose numbers it shows,
+   and after every page it links to: it checks that each of its links and pictures resolves (the file, and
+   the `#anchor` in it) and stops if one does not.
+9. `sw_build.py`: the offline cache list. Always last, because it fingerprints the finished pages.
+10. The QA harness (axe, overflow at 320 to 430 px, language carry-over, html-validate), if it is
+   installed: it is looked for at `$WATER_QA`, else `/home/claude/orchestra/qa_check.py`. It checks the
+   five water pages; the home page is not in its list (see "The home page").
 
 The dumps open the English page in a headless browser, so the build needs Python 3 and Playwright
 (`pip install playwright`, then `python3 -m playwright install chromium`).
@@ -112,6 +123,31 @@ What the journal takes from elsewhere, so the pages never disagree:
 - A route map (`journal/route_dec5.jpg`, with `journal/route_dec5_es.jpg` for Spanish when it exists) that is
   not there yet is left out, and the build says so. A Spanish map loads only in Spanish.
 
+## The home page
+
+`home_build.py` writes the repo-root `index.html`, the site's front door, for the curious relative, for the
+friends the link is shared with, and for the project lead while working. Its own words (the title, the few sentences about the
+place, the door titles and the line under each link) are pairs at the top of the file, with the same rules as
+everywhere else. Everything about the work comes from elsewhere, so it never disagrees with the water pages:
+
+- the status line: `STATUS` in `site_data.py`, the same line as the plan page hero;
+- the tiles: the journal's own, as the journal writes them. `TILES` names the three it shows, by their English
+  label; if the journal drops or renames one, the build stops and says so. The fourth tile, the next job, is the
+  journal's "What's next" (`NEXT` in `journal_content.py`, or `STATUS['next']` once that is newer), which also
+  gives the first link of the "Doing the work" door, to the next job's steps;
+- the latest journal entry (date and title) and the "Updated" date at the bottom: the journal's newest day;
+- the length of the pipe: `FACTS['pipe_length']`; the house rule: En la casa's (`casa_content.py`).
+
+So after a work day, the usual edits (`site_data.py`, `journal_content.py`) and `build_all.py` update it too.
+The doors link to the water pages by relative address (`water/journal.html`, `water/work.html#log`...). The
+household's door is written Spanish first: in the English view its English follows each Spanish line.
+
+It has the same bar as the water pages (`sitebar.py`, with no tab current: the brand is current there) and the
+same shared head (`pagehead.py`, page `'home'`), so a language chosen on it carries to the water pages and back.
+It sits outside the offline cache's scope (`water/`): no service worker, no web app manifest, and `sw.js` does
+not list it. The photo is the water site's own `site/house.jpg`. The QA harness checks the five water pages; to
+check the home page with it too, add `'../index.html'` to the harness's page list.
+
 ## Change a shared number: `FACTS`
 
 `FACTS` in `site_data.py` holds the numbers the pages share: the pressure estimate, the height of
@@ -162,8 +198,10 @@ in RD$ and US$ at the rate in `FACTS`.
 - **En la casa**: `casa_content.py`, pairs as on the work guide. The printed cards are Spanish only.
 - **Journal**: `journal_content.py`, pairs as on the work guide (see "Add a day to the journal").
 - **The bar at the top** of every page: `sitebar.py`, five tabs. Below 600 px a label of two or more words
-  breaks at its most even split, so all five fit at 320 px in two lines. **The shared head** (description,
-  preview, early language pick, service worker): `pagehead.py`, one entry per page.
+  breaks at its most even split, so all five fit at 320 px in two lines. The brand, a small house and
+  "Los Mogotes", leads to the home page from every page. **The shared head** (description, preview, early
+  language pick, service worker): `pagehead.py`, one entry per page, the home page included.
+- **Home page**: the pairs at the top of `home_build.py` (see "The home page").
 
 Then run `build_all.py`.
 
@@ -177,15 +215,18 @@ included: any change to a page or a picture makes a new version. A phone picks i
 visit with signal, copies over the files that did not change instead of downloading them again, and
 deletes the old version. Pages are fetched from the network first and fall back to the saved copy
 after 3 seconds. That is why `sw_build.py` runs last, and why `sw.js` changes with every page change.
+The home page, outside `water/`, is not saved: without signal, the brand in the bar does not open it.
 
 ## Publish
 
-Commit the sources and the rebuilt files together, then push the branch GitHub Pages serves:
+Commit the sources and the rebuilt files together, the home page (`index.html` at the repo root) included,
+then push the branch GitHub Pages serves:
 
 ```
-git add -A water README.md
+git add -A water README.md index.html
 git commit -m "Water site: what changed"
 git push origin gh-pages
 ```
 
-The site updates at https://cmiano1.github.io/Dominican-House/water/ a minute or two later.
+The site updates at https://cmiano1.github.io/Dominican-House/ (home) and
+https://cmiano1.github.io/Dominican-House/water/ a minute or two later.

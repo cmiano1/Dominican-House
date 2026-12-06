@@ -1,5 +1,7 @@
-# The bar at the top of every water page, and the page's header landmark (<header class="site">): the brand,
-# the language switch, and the five pages as tabs, the current one joined to the page below.
+# The bar at the top of every water page and of the home page, and the page's header landmark
+# (<header class="site">): the brand, which leads to the home page (a small house before "Los Mogotes"), the
+# language switch, and the five pages as tabs, the current one joined to the page below. On the home page
+# (bar('home')) no tab is current: the brand carries aria-current="page" and a yellow underline instead.
 # Each page's own script handles the buttons (they query '.lang button') and stores the choice in
 # localStorage 'wsg_lang', so the language follows the reader from page to page.
 # Five tabs fit from 320 px up in both languages, in two lines at most. Below 600 px a label of two or more
@@ -9,6 +11,9 @@
 import re
 
 URL = 'https://cmiano1.github.io/Dominican-House/water/'
+HOME = 'https://cmiano1.github.io/Dominican-House/'
+# the house: a roof and walls with a door, drawn in the site's house yellow
+HOUSE = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 0L0 7.6h2.6V16h4.6v-5.4h3.6V16h4.6V7.6H18Z"/></svg>'
 PAGES = [
     ('plan', URL, 'Plan', 'Plan'),
     ('work', URL + 'work.html', 'Work guide', 'Guía de trabajo'),
@@ -20,7 +25,8 @@ PAGES = [
 CSS = ('.site{background:var(--agua);color:#fff}'
        '.site .in{max-width:720px;margin:0 auto;padding:10px 16px 0;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}'
        '.site .brand{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font:700 1.25rem/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}'
-       '.site .brand svg{width:14px;height:18px;flex:none;fill:var(--wat)}'
+       '.site .brand svg{width:18px;height:16px;flex:none;fill:var(--casa)}'
+       '.site .brand[aria-current=page]{text-decoration:underline 3px var(--casa);text-underline-offset:5px}'
        '.site .lang{display:inline-grid;grid-template-columns:1fr 1fr;margin:0;padding:2px;border:2px solid rgba(255,255,255,.6);border-radius:999px;background:transparent}'
        '.site .lang button{font:700 1.05rem/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:6px 12px 7px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}'
        '.site .lang button[aria-pressed=true]{background:var(--casa);color:var(--ink)}'
@@ -50,14 +56,16 @@ def two_lines(label):
 
 
 def bar(cur):
-    assert cur in [p[0] for p in PAGES], cur
+    """The bar for page cur: one of PAGES (its tab is current), or 'home' (the brand is current, no tab is)."""
+    assert cur == 'home' or cur in [p[0] for p in PAGES], cur
     tabs = ''.join('<a class="pg" href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == cur else '', t(two_lines(en), two_lines(es)))
                    for k, u, en, es in PAGES)
     return ('<header class="site"><div class="in">'
-            '<a class="brand" href="%s"><svg viewBox="0 0 14 19" aria-hidden="true"><path d="M7 0C4.4 4.6 0 8.6 0 12a7 7 0 0 0 14 0C14 8.6 9.6 4.6 7 0Z"/></svg>%s</a>'
+            '<a class="brand" href="%s"%s>%s%s</a>'
             '<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button>'
             '<button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div>'
-            '<nav aria-label="Pages / Páginas">%s</nav></div></header>') % (URL, 'Los Mogotes', tabs)
+            '<nav aria-label="Pages / Páginas">%s</nav></div></header>') % (
+        HOME, ' aria-current="page"' if cur == 'home' else '', HOUSE, 'Los Mogotes', tabs)
 
 
 def inject(html, cur):

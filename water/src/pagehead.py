@@ -4,18 +4,27 @@
 #
 # A page build calls, once its HTML is assembled:
 #     import pagehead
-#     html = pagehead.inject(html, 'plan')      # or 'work', 'drink', 'casa', 'journal'
+#     html = pagehead.inject(html, 'plan')      # or 'work', 'drink', 'casa', 'journal', or 'home'
 # The page source holds the marker <!--head--><!--/head--> right after </title>, before the font link,
 # so the early script runs before anything else in the page.
+# 'home' is the site's front door, the repo-root index.html (home_build.py). It sits outside water/, so it gets
+# the same description, preview and early language pick, with its own address, the icons from water/icons/, and
+# no web app manifest or service worker: the offline cache covers water/ only.
 import hashlib, html as _html, os, re
 
 URL = 'https://cmiano1.github.io/Dominican-House/water/'
+HOME = 'https://cmiano1.github.io/Dominican-House/'
 WATER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = 'preview.jpg'   # 1200 x 630, shared by every page
 SITE = 'Agua en Los Mogotes'
+HOME_SITE = 'Los Mogotes'   # og:site_name of the home page, the name in the bar at the top
 
 # page: (file, English description, Spanish og:title, Spanish og:description)
 PAGES = {
+    'home': ('',
+             'A family farm house near Los Mogotes, Villa Altagracia. Its water comes from a stream in the hills through a long pipe, and the system is being fixed one trip at a time. The journal, the plan and the work guide.',
+             'Los Mogotes: la casa de la finca y su agua',
+             'Una casa en la finca de la familia, cerca de Villa Altagracia. El agua le llega de un arroyo en la loma por un tubo largo, y el sistema se va arreglando viaje por viaje. El diario con fotos, el plan y la guía de trabajo.'),
     'plan': ('',
              'The plan for the farm house water at Los Mogotes: the intake, the line, the tinaco, the filters and the parts to buy.',
              'Agua para la casa en Los Mogotes',
@@ -50,7 +59,7 @@ PAGES = {
 # weak signal never shows English halfway), and at the latest after 10 s.
 # The service worker registers only on https (the live site) and on http://localhost (testing), so the
 # QA harness, which serves on 127.0.0.1, runs without it.
-EARLY_JS = (
+_EARLY_LANG = (
     "(function(){var d=document.documentElement,l=null,p=null,s=null;"
     "try{p=new URLSearchParams(location.search).get('lang')}catch(e){}"
     "if(p==='es'||p==='en'){l=p;try{localStorage.setItem('wsg_lang',p);s=localStorage.getItem('wsg_lang')}catch(e){}}"
@@ -61,10 +70,13 @@ EARLY_JS = (
     "history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}"
     "l=l==='es'?'es':'en';d.lang=l==='es'?'es-DO':'en';d.setAttribute('data-l',l);"
     "if(l==='es'){d.classList.add('i18n-wait');var u=function(){d.classList.remove('i18n-wait')},c=setTimeout(u,10000);"
-    "document.addEventListener('DOMContentLoaded',function(){clearTimeout(c);setTimeout(u,1500)})}"
+    "document.addEventListener('DOMContentLoaded',function(){clearTimeout(c);setTimeout(u,1500)})}")
+_EARLY_SW = (
     "if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))"
-    "addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})"
-    "})();")
+    "addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})")
+EARLY_JS = _EARLY_LANG + _EARLY_SW + "})();"
+# The home page is outside the service worker's scope (water/): the same language pick, without the worker.
+EARLY_JS_HOME = _EARLY_LANG + "})();"
 # The hero and main, plus the fixed bottom bar and the page footer, which also carry translated text.
 EARLY_CSS = ('html.i18n-wait .hero,html.i18n-wait main,html.i18n-wait .tabs,'
              'html.i18n-wait body>footer{visibility:hidden}')
@@ -91,16 +103,17 @@ def snippet(page):
     if page not in PAGES:
         raise ValueError('unknown page %r, expected one of %s' % (page, ', '.join(PAGES)))
     file, desc, og_title, og_desc = PAGES[page]
+    home = page == 'home'
     meta = [
         ('name', 'description', desc),
         ('name', 'robots', 'noindex'),
         ('name', 'theme-color', '#0e4f5c'),
-        ('name', 'apple-mobile-web-app-title', 'Agua'),
+        ('name', 'apple-mobile-web-app-title', HOME_SITE if home else 'Agua'),
         ('property', 'og:type', 'website'),
-        ('property', 'og:site_name', SITE),
+        ('property', 'og:site_name', HOME_SITE if home else SITE),
         ('property', 'og:title', og_title),
         ('property', 'og:description', og_desc),
-        ('property', 'og:url', URL + file),
+        ('property', 'og:url', HOME if home else URL + file),
         ('property', 'og:image', URL + PREVIEW + _version(PREVIEW)),
         ('property', 'og:image:type', 'image/jpeg'),
         ('property', 'og:image:width', '1200'),
@@ -111,19 +124,23 @@ def snippet(page):
         ('name', 'twitter:card', 'summary_large_image'),
     ]
     out = ['<meta %s="%s" content="%s">' % (k, n, _a(v)) for k, n, v in meta]
+    ic = 'water/icons/' if home else 'icons/'
     out += [
-        '<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">',
-        '<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">',
-        '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">',
-        '<link rel="manifest" href="manifest.webmanifest">',
+        '<link rel="icon" href="%sfavicon.svg" type="image/svg+xml">' % ic,
+        '<link rel="icon" href="%sicon-32.png" sizes="32x32" type="image/png">' % ic,
+        '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % ic,
+    ]
+    if not home:
+        out.append('<link rel="manifest" href="manifest.webmanifest">')
+    out += [
         '<style>%s</style>' % EARLY_CSS,
-        '<script>%s</script>' % EARLY_JS,
+        '<script>%s</script>' % (EARLY_JS_HOME if home else EARLY_JS),
     ]
     return '<!--head-->\n' + '\n'.join(out) + '\n<!--/head-->'
 
 
 def inject(html, page):
-    """Fill the <!--head--><!--/head--> marker for page 'plan', 'work', 'drink', 'casa' or 'journal'.
+    """Fill the <!--head--><!--/head--> marker for page 'plan', 'work', 'drink', 'casa', 'journal' or 'home'.
     Raises ValueError if the marker is missing (or appears twice). Safe to run again on its own output."""
     marks = MARK.findall(html)
     if len(marks) != 1:

@@ -1,14 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dominican House</title>
-<meta http-equiv="refresh" content="0; url=water/">
-<style>body{font:18px/1.5 system-ui,sans-serif;margin:40px 20px;color:#10242b;background:#f4f7f3}a{color:#1e6fd9}</style>
+<meta name="color-scheme" content="light">
+<title>Los Mogotes: the farm house and its water</title>
+<!--head-->
+<meta name="description" content="A family farm house near Los Mogotes, Villa Altagracia. Its water comes from a stream in the hills through a long pipe, and the system is being fixed one trip at a time. The journal, the plan and the work guide.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e4f5c">
+<meta name="apple-mobile-web-app-title" content="Los Mogotes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Los Mogotes">
+<meta property="og:title" content="Los Mogotes: la casa de la finca y su agua">
+<meta property="og:description" content="Una casa en la finca de la familia, cerca de Villa Altagracia. El agua le llega de un arroyo en la loma por un tubo largo, y el sistema se va arreglando viaje por viaje. El diario con fotos, el plan y la guía de trabajo.">
+<meta property="og:url" content="https://cmiano1.github.io/Dominican-House/">
+<meta property="og:image" content="https://cmiano1.github.io/Dominican-House/water/preview.jpg?v=a619391d08">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agua en Los Mogotes, Villa Altagracia, República Dominicana">
+<meta property="og:locale" content="es_DO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="water/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="water/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="water/icons/apple-touch-icon.png">
+<style>html.i18n-wait .hero,html.i18n-wait main,html.i18n-wait .tabs,html.i18n-wait body>footer{visibility:hidden}</style>
+<script>(function(){var d=document.documentElement,l=null,p=null,s=null;try{p=new URLSearchParams(location.search).get('lang')}catch(e){}if(p==='es'||p==='en'){l=p;try{localStorage.setItem('wsg_lang',p);s=localStorage.getItem('wsg_lang')}catch(e){}}else{try{l=localStorage.getItem('wsg_lang')}catch(e){}if(!l)l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en'}if(p!==null&&(s===p||l!==p))try{var q=location.search.slice(1).split('&').filter(function(x){var k=x.split('=')[0];try{k=decodeURIComponent(k.replace(/\+/g,' '))}catch(e){}return k!=='lang'}).join('&');history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}l=l==='es'?'es':'en';d.lang=l==='es'?'es-DO':'en';d.setAttribute('data-l',l);if(l==='es'){d.classList.add('i18n-wait');var u=function(){d.classList.remove('i18n-wait')},c=setTimeout(u,10000);document.addEventListener('DOMContentLoaded',function(){clearTimeout(c);setTimeout(u,1500)})}})();</script>
+<!--/head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--cal:#f4f7f3;--paper:#fff;--ink:#10242b;--agua:#0e4f5c;--tubo:#1e6fd9;--tubo-d:#1b66cc;--wat:#bfe0f5;--casa:#f2b632;--truper:#d9480f;--truper-d:#c2410c;--rule:#c9d3d1;--mut:#44565d;--dn:#e3f0ee;--fd:#fef1ea;color-scheme:light}
+/* the water pages' look: heavy ink lines, one yellow, orange for trouble, teal for done; a column for one hand */
+*{box-sizing:border-box}
+body{margin:0;background:var(--cal);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+html:not([lang^=es]) [data-t=es],html[lang^=es] [data-t=en]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,.go,.stats b,.stats .k,.links b{font-family:"Barlow Condensed","Arial Narrow","Liberation Sans Narrow","Roboto Condensed","sans-serif-condensed","Avenir Next Condensed",sans-serif}
+h1{font-size:2.3rem;line-height:.98;margin:14px 0 0;color:var(--agua);font-weight:700;text-wrap:balance}
+h2{font-size:1.6rem;line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+p{margin:8px 0}a{color:var(--tubo-d)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--tubo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* what this is */
+.hero{background:var(--paper);border-bottom:3px solid var(--agua);padding:16px 0 20px}
+.photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 45%;border:2px solid var(--ink);border-radius:6px;background:var(--wat)}
+.lede{color:var(--mut);margin:8px 0 0}
+.stat{margin:14px 0 0;padding:8px 12px 9px;background:var(--dn);border-left:6px solid var(--agua);border-radius:0 5px 5px 0;font-weight:700;line-height:1.45}
+.gop{margin:16px 0 0}
+.go{display:inline-block;padding:10px 16px 11px;background:var(--casa);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:1.35rem;line-height:1.1;text-decoration:none}
+.go:hover{background:#f6c75a}
+@media (min-width:600px){.photo{aspect-ratio:2/1;object-position:50% 40%}h1{font-size:2.6rem}}
+/* at a glance: the journal's tiles */
+.glance{margin:24px 0 0}
+.glance h2{color:var(--agua)}
+.stats{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats li{margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:8px 10px 9px;display:flex;flex-direction:column;min-width:0}
+.stats b{font-size:2.3rem;line-height:1;font-weight:700;color:var(--agua)}
+.stats li.long b{font-size:1.65rem;line-height:1.05}
+.stats span{font-weight:700;line-height:1.2;margin-top:3px}
+.stats small{font-size:.95rem;line-height:1.3;color:var(--mut);margin-top:3px;text-wrap:pretty}
+.stats li.good{border-color:var(--agua);box-shadow:inset 0 5px 0 var(--agua)}
+.stats li.found{border-color:var(--truper-d);box-shadow:inset 0 5px 0 var(--truper-d)}.stats li.found b{color:var(--truper-d)}
+.stats li.nx{border-color:var(--truper-d);border-left-width:8px}
+.stats .nx .k{font-size:1.3rem;line-height:1.05;color:var(--truper-d);margin:0}
+.stats .nx b{font:700 1rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);margin-top:5px}
+@media (min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* three doors, one per audience */
+.doors{display:grid;gap:12px;margin:24px 0 0}
+@media (min-width:600px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door.casa{grid-column:1/-1}}
+.door{background:var(--paper);border:2px solid var(--ink);border-top-width:8px;border-radius:6px;padding:10px 12px 4px;min-width:0}
+.door.follow{border-top-color:var(--agua)}.door.work{border-top-color:var(--truper-d)}.door.casa{border-top-color:var(--casa)}
+.door h2{color:var(--agua)}.door.work h2{color:var(--truper-d)}
+.who{margin:4px 0 8px;color:var(--mut);line-height:1.4}
+.gl{display:block;color:var(--mut);font-weight:400}
+h2 .gl{font:400 1rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;margin-top:2px}
+.links{list-style:none;padding:0;margin:0}
+.links li{margin:0;border-top:1px solid var(--rule)}
+.links a{display:block;padding:8px 2px 10px;color:var(--ink);text-decoration:none}
+.links a:hover{background:var(--cal)}
+.links b{display:block;font-size:1.25rem;line-height:1.15;color:var(--tubo-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.links small{display:block;font-size:.95rem;line-height:1.35;color:var(--mut);margin-top:3px}
+.links small.gl,.who .gl{font-style:italic}
+/* the date it was updated */
+body>footer{margin:28px 0 0;padding:12px 0 30px;border-top:3px solid var(--agua);font-size:.95rem;color:var(--mut)}
+@media (max-width:359px){h1{font-size:2.05rem}.stats b{font-size:2rem}.door{padding-left:10px;padding-right:10px}}
+/*site*/.site{background:var(--agua);color:#fff}.site .in{max-width:720px;margin:0 auto;padding:10px 16px 0;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}.site .brand{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font:700 1.25rem/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}.site .brand svg{width:18px;height:16px;flex:none;fill:var(--casa)}.site .brand[aria-current=page]{text-decoration:underline 3px var(--casa);text-underline-offset:5px}.site .lang{display:inline-grid;grid-template-columns:1fr 1fr;margin:0;padding:2px;border:2px solid rgba(255,255,255,.6);border-radius:999px;background:transparent}.site .lang button{font:700 1.05rem/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:6px 12px 7px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}.site .lang button[aria-pressed=true]{background:var(--casa);color:var(--ink)}.site nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,auto);gap:4px}@media (min-width:600px){.site .pg br{display:none}}.site .pg{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px 4px 8px;border-radius:7px 7px 0 0;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font:700 1.12rem/1.02 "Barlow Condensed","Arial Narrow",sans-serif;text-wrap:balance}.site .pg:hover{background:rgba(255,255,255,.24)}.site .pg[aria-current=page]{background:var(--paper);color:var(--agua);box-shadow:inset 0 4px 0 var(--casa)}.site a:focus-visible,.site button:focus-visible{outline:3px solid var(--casa);outline-offset:2px}.site [data-t=es],html[lang^=es] .site [data-t=en]{display:none}html[lang^=es] .site [data-t=es]{display:inline}@media (max-width:380px){.site .lang button{padding:6px 9px 7px}.site .pg{padding-left:2px;padding-right:2px}}@media (max-width:359px){.site .in{padding:8px 12px 0;gap:8px}.site nav{gap:3px}.site .pg{font-size:1rem;padding:7px 2px 8px}.site .brand{font-size:1.05rem}.site .lang button{padding:5px 7px 6px;font-size:.98rem}}/*/site*/
+</style>
 </head>
 <body>
-<h1>Dominican House</h1>
-<p><a href="water/">Water for the house at Los Mogotes</a></p>
+<!--site--><header class="site"><div class="in"><a class="brand" href="https://cmiano1.github.io/Dominican-House/" aria-current="page"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 0L0 7.6h2.6V16h4.6v-5.4h3.6V16h4.6V7.6H18Z"/></svg>Los Mogotes</a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div><nav aria-label="Pages / Páginas"><a class="pg" href="https://cmiano1.github.io/Dominican-House/water/"><span data-t="en">Plan</span><span data-t="es" lang="es">Plan</span></a><a class="pg" href="https://cmiano1.github.io/Dominican-House/water/work.html"><span data-t="en">Work <br>guide</span><span data-t="es" lang="es">Guía de <br>trabajo</span></a><a class="pg" href="https://cmiano1.github.io/Dominican-House/water/drinking.html"><span data-t="en">Drinking <br>water</span><span data-t="es" lang="es">Agua de <br>tomar</span></a><a class="pg" href="https://cmiano1.github.io/Dominican-House/water/casa.html"><span data-t="en">At the <br>house</span><span data-t="es" lang="es">En la <br>casa</span></a><a class="pg" href="https://cmiano1.github.io/Dominican-House/water/journal.html"><span data-t="en">Journal</span><span data-t="es" lang="es">Diario</span></a></nav></div></header><!--/site-->
+<main>
+<div class="hero"><div class="wrap"><img class="photo" src="water/site/house.jpg" width="1200" height="903" alt="The house, where the water line ends" data-alt-en="The house, where the water line ends" data-alt-es="La casa, donde termina la línea del agua" decoding="async"><h1><span data-t="en">The farm house at Los Mogotes</span><span data-t="es" lang="es">La casa de la finca en Los Mogotes</span></h1><p class="lede"><span data-t="en">A family farm house near Los Mogotes, Villa Altagracia, in the Dominican Republic. Its water comes from a stream in the hills, through about 1,600 ft (490 m) of pipe. The water system is being fixed one trip at a time, and this site tells how it is going.</span><span data-t="es" lang="es">Una casa en la finca de la familia, cerca de Los Mogotes, Villa Altagracia, en la República Dominicana. El agua le llega de un arroyo en la loma, por unos 1,600 pies (490 m) de tubo. El sistema de agua se va arreglando viaje por viaje, y aquí se cuenta cómo va.</span></p><p class="stat"><span data-t="en">Latest, Dec 5: side stub closed with a small valve; a broken, taped valve found on the slope, still leaking.</span><span data-t="es" lang="es">Lo último, 5 de dic.: el tubito del lado se cerró con una llavecita; en la ladera apareció una llave rota, forrada con cinta, que sigue botando agua.</span></p><p class="gop"><a class="go" href="water/journal.html"><span data-t="en">Read the journal</span><span data-t="es" lang="es">Leer el diario</span> <span aria-hidden="true">&rarr;</span></a></p></div></div><div class="wrap"><section class="glance" aria-labelledby="glance"><h2 id="glance"><span data-t="en">At a glance</span><span data-t="es" lang="es">De un vistazo</span></h2><ul class="stats"><li><b><span data-t="en">6</span><span data-t="es" lang="es">6</span></b><span><span data-t="en">days of work</span><span data-t="es" lang="es">días de trabajo</span></span><small><span data-t="en">Nov 29 to Dec 5</span><span data-t="es" lang="es">del 29 de nov. al 5 de dic.</span></small></li><li class="good"><b><span data-t="en">2</span><span data-t="es" lang="es">2</span></b><span><span data-t="en">leaks closed</span><span data-t="es" lang="es">botes cerrados</span></span><small><span data-t="en">the hole on Dec 4 and the stub on Dec 5</span><span data-t="es" lang="es">el hoyo el 4 de dic. y el tubito el 5 de dic.</span></small></li><li class="found"><b><span data-t="en">5</span><span data-t="es" lang="es">5</span></b><span><span data-t="en">problems found along the way</span><span data-t="es" lang="es">problemas encontrados en el camino</span></span><small><span data-t="en">2 fixed so far</span><span data-t="es" lang="es">2 ya resueltos</span></small></li><li class="nx"><span class="k"><span data-t="en">Next job</span><span data-t="es" lang="es">Próximo trabajo</span></span><b><span data-t="en">Replace the broken valve on the slope: part 2 of Job 1.</span><span data-t="es" lang="es">Cambiar la llave rota de la ladera: la segunda parte del Trabajo 1.</span></b><small><span data-t="en">Next trip up</span><span data-t="es" lang="es">Próxima subida</span></small></li></ul></section><div class="doors"><section class="door follow" aria-labelledby="d-follow"><h2 id="d-follow"><span data-t="en">Following along</span><span data-t="es" lang="es">Para estar al tanto</span></h2><p class="who"><span data-t="en">For family and friends: how the work is going, with photos.</span><span data-t="es" lang="es">Para la familia y los amigos: cómo va el trabajo, con fotos.</span></p><ul class="links"><li><a href="water/journal.html#d-2026-12-05"><b><span data-t="en">Latest in the journal</span><span data-t="es" lang="es">Lo último del diario</span></b><small><span data-t="en">Dec 5, 2026: A valve for the stub, and a broken valve on the slope</span><span data-t="es" lang="es">5 de dic. de 2026: Una llavecita para el tubito, y una llave rota en la ladera</span></small></a></li><li><a href="water/index.html#why"><b><span data-t="en">The plan, in short</span><span data-t="es" lang="es">El plan, en pocas palabras</span></b><small><span data-t="en">Why change it: what goes wrong, and what fixes it</span><span data-t="es" lang="es">Por qué cambiarlo: lo que falla y lo que lo arregla</span></small></a></li><li><a href="water/index.html#system"><b><span data-t="en">The map of the system</span><span data-t="es" lang="es">El mapa del sistema</span></b><small><span data-t="en">Where each part sits, from the stream to the house</span><span data-t="es" lang="es">Dónde está cada parte, del arroyo a la casa</span></small></a></li></ul></section><section class="door work" aria-labelledby="d-work"><h2 id="d-work"><span data-t="en">Doing the work</span><span data-t="es" lang="es">Para hacer el trabajo</span></h2><p class="who"><span data-t="en">For whoever does the work, on the hill and at the store.</span><span data-t="es" lang="es">Para los que hacen el trabajo, en la loma y en la ferretería.</span></p><ul class="links"><li><a href="water/work.html#hillvalve"><b><span data-t="en">The steps: Job 1, part 2</span><span data-t="es" lang="es">Los pasos: Trabajo 1, parte 2</span></b><small><span data-t="en">The next job, step by step</span><span data-t="es" lang="es">El próximo trabajo, paso a paso</span></small></a></li><li><a href="water/work.html"><b><span data-t="en">The work guide</span><span data-t="es" lang="es">La guía de trabajo</span></b><small><span data-t="en">Phase 1, step by step</span><span data-t="es" lang="es">La fase 1, paso a paso</span></small></a></li><li><a href="water/index.html#buy"><b><span data-t="en">The buy list</span><span data-t="es" lang="es">La lista de compras</span></b><small><span data-t="en">What to buy at the ferretería, and how to ask for it</span><span data-t="es" lang="es">Lo que hay que comprar en la ferretería, y cómo pedirlo</span></small></a></li><li><a href="water/work.html#log"><b><span data-t="en">Day-by-day log</span><span data-t="es" lang="es">Lo que se hizo, día por día</span></b><small><span data-t="en">Every work day in a few lines, newest first</span><span data-t="es" lang="es">Cada día de trabajo en pocas líneas, lo más reciente arriba</span></small></a></li></ul></section><section class="door casa" aria-labelledby="d-casa"><h2 id="d-casa"><span lang="es">En la casa</span><small class="gl" data-t="en">At the house</small></h2><p class="who"><span lang="es">Para los que viven en la casa.</span><span class="gl" data-t="en">For the people who live at the house.</span></p><ul class="links"><li><a href="water/casa.html"><b lang="es">En la casa</b><small lang="es">Las posiciones de las llaves y las tarjetas para imprimir</small><small class="gl" data-t="en">At the house: the valve positions and the cards to print</small></a></li><li><a href="water/casa.html#regla"><b lang="es">La regla</b><small lang="es">Nada de la pluma va a la boca ni a la bandeja de hielo.</small><small class="gl" data-t="en">The rule: nothing from the tap goes in a mouth or an ice tray.</small></a></li><li><a href="water/drinking.html"><b lang="es">Agua de tomar</b><small lang="es">Cómo funciona cada tratamiento, y el plan para la casa</small><small class="gl" data-t="en">Drinking water: how each treatment works, and the plan for the house</small></a></li></ul></section></div></div>
+</main>
+<footer><div class="wrap"><p><span data-t="en">Updated Dec 5, 2026.</span><span data-t="es" lang="es">Actualizado el 5 de dic. de 2026.</span> <span data-t="en">The water is the first project on this site.</span><span data-t="es" lang="es">El agua es el primer proyecto de esta página web.</span></p></div></footer>
+<script>(function(){
+const TITLE={"en": "Los Mogotes: the farm house and its water", "es": "Los Mogotes: la casa de la finca y su agua"},root=document.documentElement,$$=s=>[...document.querySelectorAll(s)],ok=l=>l==='es'||l==='en';
+function stored(){try{const s=localStorage.getItem('wsg_lang');return ok(s)?s:null}catch(e){return null}}
+/* the address keeps a ?lang= only on a phone that cannot save the choice: there it follows a switch, so a reload keeps it */
+function follow(l){try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])lang=[^&#]*/,'$1lang='+l)+location.hash)}catch(e){}}
+let lang=root.dataset.l==='es'?'es':'en';
+function setLang(l,save){lang=l==='es'?'es':'en';root.dataset.l=lang;root.lang=lang==='es'?'es-DO':'en';document.title=TITLE[lang];
+ if(save){try{localStorage.setItem('wsg_lang',lang)}catch(e){}follow(lang)}
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+ $$('img[data-alt-en]').forEach(i=>{i.alt=i.getAttribute('data-alt-'+lang)});
+ root.classList.remove('i18n-wait')}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+/* back to this page from the cache, or a switch in another open tab: follow the saved choice */
+addEventListener('pageshow',e=>{const s=stored();if(e.persisted&&s&&s!==lang)setLang(s,false)});
+addEventListener('storage',e=>{if(e.key==='wsg_lang'&&ok(e.newValue)&&e.newValue!==lang)setLang(e.newValue,false)});
+setLang(lang,false);
+})();</script>
 </body>
 </html>
